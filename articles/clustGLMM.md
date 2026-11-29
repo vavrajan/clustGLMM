@@ -449,10 +449,9 @@ prior specification imposing a gamma prior on $`e_0`$, still in line
 with our sparse approach, i.e., putting a lot of mass at small values of
 $`e_0`$.
 
-We summarize our choices for the prior distributions in Table 
-@ref(tab:prior-table). This table also includes the default choices for
-the hyperparameters and indicates the names used in the **clustGLMM**
-package.
+We summarize our choices for the prior distributions in the table below.
+This table also includes the default choices for the hyperparameters and
+indicates the names used in the **clustGLMM** package.
 
 |  | Notation | Distribution | Hyperparameter | **clustGLMM** name | Note |
 |:---|:---|:---|:---|:---|:---|
@@ -660,9 +659,9 @@ approximations.
 
 In the following, we discuss the implementation of the methodology in
 package **clustGLMM** in more detail. An overview of the typical
-workflow and the key functions is given in
-Figure @ref(fig:workflow-diagram). In the following subsections we go
-through each of the steps and discuss it in detail.
+workflow and the key functions is given in the figure below. In the
+following subsections we go through each of the steps and discuss it in
+detail.
 
 ![Typical workflow with \*\*clustGLMM\*\* and key
 functions.](workflow-diagram.png)
@@ -1131,8 +1130,8 @@ for which parameter. There is also the possibility to include a line in
 the plot indicating the true value of the parameter, if known. Function
 [`plot_acceptance()`](https://vavrajan.github.io/clustGLMM/reference/plot_diagnostics.md)
 takes the whole name of the parameter block, see the plausible column
-names of the output `accept` within `clustglmmm` object. Table
-@ref(tab:settings-table) summarizes the key parameter attributes.
+names of the output `accept` within `clustglmmm` object. The table below
+summarizes the key parameter attributes.
 
 |              |   D | g   | y   | yd1 | yd2 | N   | P   | B   | O   | C   | sym | diag |
 |:-------------|----:|:----|:----|:----|:----|:----|:----|:----|:----|:----|:----|:-----|
@@ -1487,15 +1486,14 @@ age.](clustGLMM_files/figure-html/psurvey-outcomes-vs-age-1.png)
 
 The evolution of income, number of trips and satisfaction level by age.
 
-Figure @ref(fig:psurvey-outcomes-vs-age) shows that on aggregate there
-is an increasing trend in the numerical outcome `income`, that also the
-average number of trips changes over time, and that the satisfaction
-distribution is rather stable over time. However, the true data
-generating mechanism consists of three different groups with different
-evolution profiles by age. This heterogeneity is not easily discernible
-from these plots. We will demonstrate that the proposed model is able to
-infer the group structure and the different evolution profiles of these
-underlying groups.
+The plot shows that on aggregate there is an increasing trend in the
+numerical outcome `income`, that also the average number of trips
+changes over time, and that the satisfaction distribution is rather
+stable over time. However, the true data generating mechanism consists
+of three different groups with different evolution profiles by age. This
+heterogeneity is not easily discernible from these plots. We will
+demonstrate that the proposed model is able to infer the group structure
+and the different evolution profiles of these underlying groups.
 
 ### Preparing inputs
 
@@ -1646,10 +1644,9 @@ components.](clustGLMM_files/figure-html/psurvey-mcmc-burnin-plot-ng-1.png)
 Traceplots - component occupancy numbers during MCMC sampling for the 10
 components.
 
-Figure @ref(fig:psurvey-mcmc-burnin-plot-ng) clearly shows that some of
-the 10 components are immediately emptied and that 3 non-empty
-components remain in the end. Next, we inspect the acceptance rates
-using:
+The plot clearly shows that some of the 10 components are immediately
+emptied and that 3 non-empty components remain in the end. Next, we
+inspect the acceptance rates using:
 
 ``` r
 
@@ -1772,27 +1769,26 @@ errors for income
 Trace plots - cluster occupancy numbers (left) and precision of the
 errors for income (right).
 
-Figure @ref(fig:psurvey-mcmc-ng-prec-num) contains the default output of
-the `plot` method on the left-hand side. The plot indicates that the
-three filled components slightly change in size over the iterations, but
-in general their size is rather stable. This indicates that the sampler
-has already converged to a specific clustering solution and this chain
-is suitable for cluster-specific inference. If, by contrast, still
-strong changes in size were observable or, in particular, if the
-emptying of some components was still discernible, one should consider
-continuing sampling and dropping iterations where superfluous components
-are not emptied yet.
+The plot contains the default output of the `plot` method on the
+left-hand side. The plot indicates that the three filled components
+slightly change in size over the iterations, but in general their size
+is rather stable. This indicates that the sampler has already converged
+to a specific clustering solution and this chain is suitable for
+cluster-specific inference. If, by contrast, still strong changes in
+size were observable or, in particular, if the emptying of some
+components was still discernible, one should consider continuing
+sampling and dropping iterations where superfluous components are not
+emptied yet.
 
 Even if the trace plots of the component sizes indicate that the
 stationary distribution is obtained, this might not be the case for
 other model parameters. One can check the trace plot of each model
-parameter by specifying the `what` argument in a suitable way. Figure
-@ref(fig:psurvey-mcmc-ng-prec-num) on the right showcases this output
-for the precision parameter of the error for the numeric outcome
-`income`. The possible parameter names are explained on the man page
-obtained using
+parameter by specifying the `what` argument in a suitable way. The plot
+on the right showcases this output for the precision parameter of the
+error for the numeric outcome `income`. The possible parameter names are
+explained on the man page obtained using
 [`help("default_save")`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md).
-See also Table 2 in the supplementary material.
+See also the table summarizing the prior distributions.
 
 One might also be interested in focusing on a single specific scalar
 model parameter and inspect all four implemented plot types: trace plot,
@@ -1820,10 +1816,9 @@ for income.](clustGLMM_files/figure-html/psurvey-mcmc-beta-3-num-1.png)
 The four implemented plots - regression coefficient for squared age for
 income.
 
-The plots in Figure @ref(fig:psurvey-mcmc-beta-3-num) show that the
-effect of the squared age on income in component 3 differs from zero,
-indicating that the effect of age on income is nonlinear in this
-component.
+The plots show that the effect of the squared age on income in component
+3 differs from zero, indicating that the effect of age on income is
+nonlinear in this component.
 
 ### Within-chain post-processing
 
@@ -1980,9 +1975,8 @@ color.](clustGLMM_files/figure-html/psurvey-mcmc-pp-beta-num-1-1.png)
 The regression coefficients of income - posterior kernel density
 estimates, clusters distinguished by color.
 
-Figure @ref(fig:psurvey-mcmc-pp-beta-num-1) clearly demonstrates that
-one cluster differs from the other two that seem to be rather similar,
-in regard to `income`.
+The plot clearly demonstrates that one cluster differs from the other
+two that seem to be rather similar, in regard to `income`.
 
 With `which = "accept"` we can inspect, how changing the `tuning`
 parameters affected the acceptance rates for each group of model
@@ -2054,9 +2048,8 @@ print(sum_mcmc, which = "latent_param", pattern = "^naY_income")
 We also plot the kernel density estimates of the posterior distributions
 of the missing values. We add a dashed seegrean line indicating the true
 value to the plot as well as dotted black lines to indicate the 2.5% and
-the 97.5% quantiles of the posterior distributions. Figure
-@ref(fig:psurvey-mcmc-naY-income) shows that the true values are always
-covered by these 95% credible intervals.
+the 97.5% quantiles of the posterior distributions. The plot shows that
+the true values are always covered by these 95% credible intervals.
 
 ``` r
 
@@ -2297,9 +2290,8 @@ added.](clustGLMM_files/figure-html/psurvey-final-clustering-1.png)
 Estimated clustering of the data. Colors refer to clusters, smoothed
 mean function is added.
 
-Figure @ref(fig:psurvey-final-clustering) clearly shows the differences
-between the clusters which were not visible in Figure
-@ref(fig:psurvey-outcomes-vs-age). Note that using the true cluster
+The plot clearly shows the differences between the clusters which were
+not visible in the aggregate plot. Note that using the true cluster
 labels available in `data("psurvey_latent", package = "clustGLMM")`, we
 would essentially obtain the same differences up to label permutation.
 
@@ -2417,13 +2409,12 @@ Posterior quantiles (2.5%, 50%, 97.5%) of clustering probabilities
 (dynamically in time) for newly observed respondent.
 
 As more and more observations for this new respondent are available the
-clustering probabilities evolve in time as depicted in Figure
-@ref(fig:psurvey-probability-new-data-plot). The high income at young
-age lead to rather high clustering probabilities for one cluster, which
-shifts to another cluster due to the steady income growth and the high
-number of trips and level of satisfaction. These results also indicate
-how the clustering uncertainty decreases with more information being
-available for the individual.
+clustering probabilities evolve in time as depicted in the plot. The
+high income at young age lead to rather high clustering probabilities
+for one cluster, which shifts to another cluster due to the steady
+income growth and the high number of trips and level of satisfaction.
+These results also indicate how the clustering uncertainty decreases
+with more information being available for the individual.
 
 ## Summary
 

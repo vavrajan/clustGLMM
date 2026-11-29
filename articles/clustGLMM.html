@@ -50,7 +50,7 @@
 
 
 
-<script src="clustGLMM_files/kePrint-0.0.1/kePrint.js"></script><link href="clustGLMM_files/lightable-0.0.1/lightable.css" rel="stylesheet">
+
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>The R Package clustGLMM - Clustering Longitudinal Data of Mixed Type</h1>
@@ -601,233 +601,150 @@ we use a hierarchical prior specification imposing a gamma prior on
 still in line with our sparse approach, i.e., putting a lot of mass at
 small values of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>0</mn></msub><annotation encoding="application/x-tex">e_0</annotation></semantics></math>.</p>
-<p>We summarize our choices for the prior distributions in Table 
-@ref(tab:prior-table). This table also includes the default choices for
-the hyperparameters and indicates the names used in the
+<p>We summarize our choices for the prior distributions in the table
+below. This table also includes the default choices for the
+hyperparameters and indicates the names used in the
 <strong>clustGLMM</strong> package.</p>
 <table class="table">
-<caption>
-Overview of prior distributions and their hyperparameters including the
-default values.
-</caption>
-<thead><tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Notation
-</th>
-<th style="text-align:left;">
-Distribution
-</th>
-<th style="text-align:left;">
-Hyperparameter
-</th>
-<th style="text-align:left;">
-<strong>clustGLMM</strong> name
-</th>
-<th style="text-align:left;">
-Note
-</th>
+<caption>Overview of prior distributions and their hyperparameters
+including the default values.</caption>
+<colgroup>
+<col width="10%">
+<col width="11%">
+<col width="15%">
+<col width="9%">
+<col width="19%">
+<col width="32%">
+</colgroup>
+<thead><tr class="header">
+<th align="left"></th>
+<th align="left">Notation</th>
+<th align="left">Distribution</th>
+<th align="left">Hyperparameter</th>
+<th align="left">
+<strong>clustGLMM</strong> name</th>
+<th align="left">Note</th>
 </tr></thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Fixed effects
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖭</mi><mi>𝗎</mi><mi>𝗆</mi></mrow><annotation encoding="application/x-tex">\mathsf{Num}</annotation></semantics></math>)
-</td>
-<td style="text-align:left;">
+<tr class="odd">
+<td align="left">Fixed effects
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖭</mi><mi>𝗎</mi><mi>𝗆</mi></mrow><annotation encoding="application/x-tex">\mathsf{Num}</annotation></semantics></math>)</td>
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>β</mi><mrow><mi>l</mi><mi>r</mi></mrow><mi>F</mi></msubsup><annotation encoding="application/x-tex">\beta_{lr}^F</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>β</mi><mrow><mi>l</mi><mi>r</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\beta_{lr}^{(g)}</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖭</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>τ</mi><mi>r</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msubsup><mi>s</mi><mrow><mi>𝖭</mi><mi>𝗎</mi><mi>𝗆</mi></mrow><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{N}(0,\tau_r^{-1} s_{\mathsf{Num}}^2)</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>𝖭</mi><mi>𝗎</mi><mi>𝗆</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_{\mathsf{Num}} = 1</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖭</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>τ</mi><mi>r</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msubsup><mi>s</mi><mrow><mi>𝖭</mi><mi>𝗎</mi><mi>𝗆</mi></mrow><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{N}(0,\tau_r^{-1} s_{\mathsf{Num}}^2)</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>𝖭</mi><mi>𝗎</mi><mi>𝗆</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_{\mathsf{Num}} = 1</annotation></semantics></math></td>
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚋</mi><mi>𝚎</mi><mi>𝚝</mi><mi>𝚊</mi><mi mathvariant="monospace">_</mi><mi>𝚗</mi><mi>𝚞</mi><mi>𝚖</mi><mi mathvariant="monospace">_</mi><mi>𝚏</mi><mi>𝚒</mi><mi>𝚡</mi><mi mathvariant="monospace">_</mi><mi>𝚜</mi><mi>𝚍</mi></mrow><annotation encoding="application/x-tex">\mathtt{beta\_num\_fix\_sd}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚋</mi><mi>𝚎</mi><mi>𝚝</mi><mi>𝚊</mi><mi mathvariant="monospace">_</mi><mi>𝚗</mi><mi>𝚞</mi><mi>𝚖</mi><mi mathvariant="monospace">_</mi><mi>𝚜</mi><mi>𝚍</mi></mrow><annotation encoding="application/x-tex">\mathtt{beta\_num\_sd}</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
-or with
+<td align="left">or with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>τ</mi><mi>r</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\tau_r^{(g)}</annotation></semantics></math>,
-for conjugacy
-</td>
+for conjugacy</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Error precision
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\tau_r</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>τ</mi></msub><mo>,</mo><msub><mi>b</mi><mi>τ</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma(a_\tau,b_\tau)</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
+<tr class="even">
+<td align="left">Error precision</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\tau_r</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>τ</mi></msub><mo>,</mo><msub><mi>b</mi><mi>τ</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma(a_\tau,b_\tau)</annotation></semantics></math></td>
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>τ</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_\tau = 1</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>τ</mi></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">b_\tau = 10</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚙</mi><mi>𝚛</mi><mi>𝚎</mi><mi>𝚌</mi><mi mathvariant="monospace">_</mi><mi>𝚗</mi><mi>𝚞</mi><mi>𝚖</mi><mi mathvariant="monospace">_</mi><mi>𝚜</mi><mi>𝚑</mi><mi>𝚙</mi></mrow><annotation encoding="application/x-tex">\mathtt{prec\_num\_shp}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚙</mi><mi>𝚛</mi><mi>𝚎</mi><mi>𝚌</mi><mi mathvariant="monospace">_</mi><mi>𝚗</mi><mi>𝚞</mi><mi>𝚖</mi><mi mathvariant="monospace">_</mi><mi>𝚛</mi><mi>𝚝</mi><mi>𝚎</mi></mrow><annotation encoding="application/x-tex">\mathtt{prec\_num\_rte}</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
-or for
+<td align="left">or for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>τ</mi><mi>r</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\tau_r^{(g)}</annotation></semantics></math>
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Fixed effects (other)
-</td>
-<td style="text-align:left;">
+<tr class="odd">
+<td align="left">Fixed effects (other)</td>
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>β</mi><mrow><mi>l</mi><mi>r</mi></mrow><mi>F</mi></msubsup><annotation encoding="application/x-tex">\beta_{lr}^F</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>β</mi><mrow><mi>l</mi><mi>r</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\beta_{lr}^{(g)}</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖭</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>s</mi><mi>r</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{N}(0,s_r^2)</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>r</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_{r} = 1</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖭</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>s</mi><mi>r</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{N}(0,s_r^2)</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>r</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_{r} = 1</annotation></semantics></math></td>
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚋</mi><mi>𝚎</mi><mi>𝚝</mi><mi>𝚊</mi><mi mathvariant="monospace">_</mi><mi>𝚝</mi><mi>𝚢</mi><mi>𝚙</mi><mi>𝚎</mi><mi mathvariant="monospace">_</mi><mi>𝚏</mi><mi>𝚒</mi><mi>𝚡</mi><mi mathvariant="monospace">_</mi><mi>𝚜</mi><mi>𝚍</mi></mrow><annotation encoding="application/x-tex">\mathtt{beta\_type\_fix\_sd}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚋</mi><mi>𝚎</mi><mi>𝚝</mi><mi>𝚊</mi><mi mathvariant="monospace">_</mi><mi>𝚝</mi><mi>𝚢</mi><mi>𝚙</mi><mi>𝚎</mi><mi mathvariant="monospace">_</mi><mi>𝚜</mi><mi>𝚍</mi></mrow><annotation encoding="application/x-tex">\mathtt{beta\_type\_sd}</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>r</mi></msub><annotation encoding="application/x-tex">s_r</annotation></semantics></math>
-specific to type not each outcome
-</td>
+specific to type not each outcome</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Ordered intercepts
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐜</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\mathbf{c}_r</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-transformed
+<tr class="even">
+<td align="left">Ordered intercepts</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐜</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\mathbf{c}_r</annotation></semantics></math></td>
+<td align="left">transformed
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>𝖣</mi><mi>𝗂</mi><mi>𝗋</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{Dir}(\alpha)</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha = 1</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚊</mi><mi>𝚙</mi><mi>𝚒</mi><mi mathvariant="monospace">_</mi><mi>𝚙</mi><mi>𝚛</mi><mi>𝚒</mi><mi>𝚘</mi><mi>𝚛</mi></mrow><annotation encoding="application/x-tex">\mathtt{api\_prior}</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-for
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha = 1</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚊</mi><mi>𝚙</mi><mi>𝚒</mi><mi mathvariant="monospace">_</mi><mi>𝚙</mi><mi>𝚛</mi><mi>𝚒</mi><mi>𝚘</mi><mi>𝚛</mi></mrow><annotation encoding="application/x-tex">\mathtt{api\_prior}</annotation></semantics></math></td>
+<td align="left">for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>π</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msup><mrow><mi>𝗅</mi><mi>𝗈</mi><mi>𝗀</mi><mi>𝗂</mi><mi>𝗍</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><msubsup><mi>c</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mrow><mi>𝗅</mi><mi>𝗈</mi><mi>𝗀</mi><mi>𝗂</mi><mi>𝗍</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><msubsup><mi>c</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pi_{r,k}^{(g)} = \mathsf{logit}^{-1}(c_{r,k-1}^{(g)}) - \mathsf{logit}^{-1}(c_{r,k}^{(g)})</annotation></semantics></math>
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Random effects
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐛</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{b}_i</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝖭</mi><msup><mi>d</mi><mi>R</mi></msup></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>𝚺</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{N}_{d^R}(0,\boldsymbol{\Sigma})</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-</td>
-<td style="text-align:left;">
-</td>
-<td style="text-align:left;">
-or with
+<tr class="odd">
+<td align="left">Random effects</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐛</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{b}_i</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝖭</mi><msup><mi>d</mi><mi>R</mi></msup></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>𝚺</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{N}_{d^R}(0,\boldsymbol{\Sigma})</annotation></semantics></math></td>
+<td align="left"></td>
+<td align="left"></td>
+<td align="left">or with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>𝚺</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\boldsymbol{\Sigma}^{(g)}</annotation></semantics></math>
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Precision matrix
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>𝚺</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\boldsymbol{\Sigma}^{-1}</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝖶</mi><msup><mi>d</mi><mi>R</mi></msup></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ν</mi><mn>0</mn></msub><mo>+</mo><msup><mi>d</mi><mi>R</mi></msup><mo>,</mo><mi>ℚ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{W}_{d^R}(\nu_0+d^R, \mathbb{Q})</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\nu_0=1</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝙸</mi><mi>𝚗</mi><mi>𝚟</mi><mi>𝚂</mi><mi>𝚒</mi><mi>𝚐</mi><mi>𝚖</mi><mi>𝚊</mi><mi mathvariant="monospace">_</mi><mi>𝚍</mi><mi>𝚏</mi></mrow><annotation encoding="application/x-tex">\mathtt{InvSigma\_df}</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-or for
+<tr class="even">
+<td align="left">Precision matrix</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>𝚺</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\boldsymbol{\Sigma}^{-1}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝖶</mi><msup><mi>d</mi><mi>R</mi></msup></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ν</mi><mn>0</mn></msub><mo>+</mo><msup><mi>d</mi><mi>R</mi></msup><mo>,</mo><mi>ℚ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{W}_{d^R}(\nu_0+d^R, \mathbb{Q})</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\nu_0=1</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝙸</mi><mi>𝚗</mi><mi>𝚟</mi><mi>𝚂</mi><mi>𝚒</mi><mi>𝚐</mi><mi>𝚖</mi><mi>𝚊</mi><mi mathvariant="monospace">_</mi><mi>𝚍</mi><mi>𝚏</mi></mrow><annotation encoding="application/x-tex">\mathtt{InvSigma\_df}</annotation></semantics></math></td>
+<td align="left">or for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝚺</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>:=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>𝚺</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\boldsymbol{\Sigma}^{-(g)} := \left(\boldsymbol{\Sigma}^{(g)}\right)^{-1}</annotation></semantics></math>
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Inverse scale matrix
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℚ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\mathbb{Q}^{-1}</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝖶</mi><msup><mi>d</mi><mi>R</mi></msup></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ν</mi><mn>1</mn></msub><mo>+</mo><msup><mi>d</mi><mi>R</mi></msup><mo>,</mo><mi>v</mi><mi>𝕀</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{W}_{d^R}(\nu_1+d^R, v\mathbb{I})</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
+<tr class="odd">
+<td align="left">Inverse scale matrix</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℚ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\mathbb{Q}^{-1}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝖶</mi><msup><mi>d</mi><mi>R</mi></msup></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ν</mi><mn>1</mn></msub><mo>+</mo><msup><mi>d</mi><mi>R</mi></msup><mo>,</mo><mi>v</mi><mi>𝕀</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{W}_{d^R}(\nu_1+d^R, v\mathbb{I})</annotation></semantics></math></td>
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\nu_1=1</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">v=100</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝙸</mi><mi>𝚗</mi><mi>𝚟</mi><mi>𝚀</mi><mi mathvariant="monospace">_</mi><mi>𝚍</mi><mi>𝚏</mi></mrow><annotation encoding="application/x-tex">\mathtt{InvQ\_df}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝙸</mi><mi>𝚗</mi><mi>𝚟</mi><mi>𝚅</mi></mrow><annotation encoding="application/x-tex">\mathtt{InvV}</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
-or for
+<td align="left">or for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℚ</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>:=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ℚ</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbb{Q}^{-(g)} := \left(\mathbb{Q}^{(g)}\right)^{-1}</annotation></semantics></math>
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Component sizes
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>g</mi></msub><annotation encoding="application/x-tex">w_g</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>𝖣</mi><mi>𝗂</mi><mi>𝗋</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{Dir}(e_0)</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-</td>
-<td style="text-align:left;">
-</td>
-<td style="text-align:left;">
-symmetric,
+<tr class="even">
+<td align="left">Component sizes</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>g</mi></msub><annotation encoding="application/x-tex">w_g</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>𝖣</mi><mi>𝗂</mi><mi>𝗋</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{Dir}(e_0)</annotation></semantics></math></td>
+<td align="left"></td>
+<td align="left"></td>
+<td align="left">symmetric,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>0</mn></msub><annotation encoding="application/x-tex">e_0</annotation></semantics></math>
-randomized
-</td>
+randomized</td>
 </tr>
-<tr>
-<td style="text-align:left;">
-Sparsity
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>0</mn></msub><annotation encoding="application/x-tex">e_0</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>e</mi></msub><mo>,</mo><msub><mi>b</mi><mi>e</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma(a_e,b_e)</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>e</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>b</mi><mi>e</mi></msub><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">a_e = 1, b_e = 100</annotation></semantics></math>
-</td>
-<td style="text-align:left;">
+<tr class="odd">
+<td align="left">Sparsity</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>0</mn></msub><annotation encoding="application/x-tex">e_0</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>e</mi></msub><mo>,</mo><msub><mi>b</mi><mi>e</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma(a_e,b_e)</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>e</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>b</mi><mi>e</mi></msub><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">a_e = 1, b_e = 100</annotation></semantics></math></td>
+<td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚎</mi><mn>𝟶</mn><mi mathvariant="monospace">_</mi><mi>𝚜</mi><mi>𝚑</mi><mi>𝚙</mi></mrow><annotation encoding="application/x-tex">\mathtt{e0\_shp}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚎</mi><mn>𝟶</mn><mi mathvariant="monospace">_</mi><mi>𝚛</mi><mi>𝚝</mi><mi>𝚎</mi></mrow><annotation encoding="application/x-tex">\mathtt{e0\_rte}</annotation></semantics></math>
 </td>
-<td style="text-align:left;">
-sparse finite mixture with
+<td align="left">sparse finite mixture with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>e</mi></msub><mi>/</mi><msub><mi>b</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">a_e/b_e</annotation></semantics></math>
-low
-</td>
+low</td>
 </tr>
 </tbody>
 </table>
@@ -1057,9 +974,9 @@ approximations.</p>
 </h2>
 <p>In the following, we discuss the implementation of the methodology in
 package <strong>clustGLMM</strong> in more detail. An overview of the
-typical workflow and the key functions is given in
-Figure @ref(fig:workflow-diagram). In the following subsections we go
-through each of the steps and discuss it in detail.</p>
+typical workflow and the key functions is given in the figure below. In
+the following subsections we go through each of the steps and discuss it
+in detail.</p>
 <div class="figure">
 <img src="workflow-diagram.png" class="r-plt" alt="Typical workflow with **clustGLMM** and key functions." width="100%"><p class="caption">
 Typical workflow with <strong>clustGLMM</strong> and key functions.
@@ -1565,8 +1482,7 @@ possibility to include a line in the plot indicating the true value of
 the parameter, if known. Function <code><a href="../reference/plot_diagnostics.html">plot_acceptance()</a></code> takes
 the whole name of the parameter block, see the plausible column names of
 the output <code>accept</code> within <code>clustglmmm</code> object.
-Table @ref(tab:settings-table) summarizes the key parameter
-attributes.</p>
+The table below summarizes the key parameter attributes.</p>
 <table class="table">
 <caption>Information on the model parameters stored in : D = 0 indicates
 scalar, D = 1 vector, D = 2 matrix. g indicates group-specificity (?
@@ -2410,15 +2326,15 @@ default of no group assignment is used.</p>
 The evolution of income, number of trips and satisfaction level by age.
 </p>
 </div>
-<p>Figure @ref(fig:psurvey-outcomes-vs-age) shows that on aggregate
-there is an increasing trend in the numerical outcome
-<code>income</code>, that also the average number of trips changes over
-time, and that the satisfaction distribution is rather stable over time.
-However, the true data generating mechanism consists of three different
-groups with different evolution profiles by age. This heterogeneity is
-not easily discernible from these plots. We will demonstrate that the
-proposed model is able to infer the group structure and the different
-evolution profiles of these underlying groups.</p>
+<p>The plot shows that on aggregate there is an increasing trend in the
+numerical outcome <code>income</code>, that also the average number of
+trips changes over time, and that the satisfaction distribution is
+rather stable over time. However, the true data generating mechanism
+consists of three different groups with different evolution profiles by
+age. This heterogeneity is not easily discernible from these plots. We
+will demonstrate that the proposed model is able to infer the group
+structure and the different evolution profiles of these underlying
+groups.</p>
 <div class="section level3">
 <h3 id="subsec:psurvey-prepare-inputs">Preparing inputs<a class="anchor" aria-label="anchor" href="#subsec:psurvey-prepare-inputs"></a>
 </h3>
@@ -2534,10 +2450,9 @@ Traceplots - component occupancy numbers during MCMC sampling for the 10
 components.
 </p>
 </div>
-<p>Figure @ref(fig:psurvey-mcmc-burnin-plot-ng) clearly shows that some
-of the 10 components are immediately emptied and that 3 non-empty
-components remain in the end. Next, we inspect the acceptance rates
-using:</p>
+<p>The plot clearly shows that some of the 10 components are immediately
+emptied and that 3 non-empty components remain in the end. Next, we
+inspect the acceptance rates using:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">mcmc_burnin</span><span class="op">)</span>, which <span class="op">=</span> <span class="st">"accept"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## -----------------------------------------------------------------------</span></span>
@@ -2639,25 +2554,25 @@ Trace plots - cluster occupancy numbers (left) and precision of the
 errors for income (right).
 </p>
 </div>
-<p>Figure @ref(fig:psurvey-mcmc-ng-prec-num) contains the default output
-of the <code>plot</code> method on the left-hand side. The plot
-indicates that the three filled components slightly change in size over
-the iterations, but in general their size is rather stable. This
-indicates that the sampler has already converged to a specific
-clustering solution and this chain is suitable for cluster-specific
-inference. If, by contrast, still strong changes in size were observable
-or, in particular, if the emptying of some components was still
-discernible, one should consider continuing sampling and dropping
-iterations where superfluous components are not emptied yet.</p>
+<p>The plot contains the default output of the <code>plot</code> method
+on the left-hand side. The plot indicates that the three filled
+components slightly change in size over the iterations, but in general
+their size is rather stable. This indicates that the sampler has already
+converged to a specific clustering solution and this chain is suitable
+for cluster-specific inference. If, by contrast, still strong changes in
+size were observable or, in particular, if the emptying of some
+components was still discernible, one should consider continuing
+sampling and dropping iterations where superfluous components are not
+emptied yet.</p>
 <p>Even if the trace plots of the component sizes indicate that the
 stationary distribution is obtained, this might not be the case for
 other model parameters. One can check the trace plot of each model
 parameter by specifying the <code>what</code> argument in a suitable
-way. Figure @ref(fig:psurvey-mcmc-ng-prec-num) on the right showcases
-this output for the precision parameter of the error for the numeric
-outcome <code>income</code>. The possible parameter names are explained
-on the man page obtained using <code><a href="../reference/default_varying.html">help("default_save")</a></code>. See
-also Table 2 in the supplementary material.</p>
+way. The plot on the right showcases this output for the precision
+parameter of the error for the numeric outcome <code>income</code>. The
+possible parameter names are explained on the man page obtained using
+<code><a href="../reference/default_varying.html">help("default_save")</a></code>. See also the table summarizing the
+prior distributions.</p>
 <p>One might also be interested in focusing on a single specific scalar
 model parameter and inspect all four implemented plot types: trace plot,
 kernel density estimate, empirical cumulative distribution function
@@ -2682,10 +2597,9 @@ The four implemented plots - regression coefficient for squared age for
 income.
 </p>
 </div>
-<p>The plots in Figure @ref(fig:psurvey-mcmc-beta-3-num) show that the
-effect of the squared age on income in component 3 differs from zero,
-indicating that the effect of age on income is nonlinear in this
-component.</p>
+<p>The plots show that the effect of the squared age on income in
+component 3 differs from zero, indicating that the effect of age on
+income is nonlinear in this component.</p>
 </div>
 <div class="section level3">
 <h3 id="subsec:psurvey-post-processing">Within-chain post-processing<a class="anchor" aria-label="anchor" href="#subsec:psurvey-post-processing"></a>
@@ -2826,9 +2740,9 @@ The regression coefficients of income - posterior kernel density
 estimates, clusters distinguished by color.
 </p>
 </div>
-<p>Figure @ref(fig:psurvey-mcmc-pp-beta-num-1) clearly demonstrates that
-one cluster differs from the other two that seem to be rather similar,
-in regard to <code>income</code>.</p>
+<p>The plot clearly demonstrates that one cluster differs from the other
+two that seem to be rather similar, in regard to
+<code>income</code>.</p>
 <p>With <code>which = "accept"</code> we can inspect, how changing the
 <code>tuning</code> parameters affected the acceptance rates for each
 group of model parameters:</p>
@@ -2888,8 +2802,8 @@ distributions for the 3 missing values for <code>income</code>:</p>
 distributions of the missing values. We add a dashed seegrean line
 indicating the true value to the plot as well as dotted black lines to
 indicate the 2.5% and the 97.5% quantiles of the posterior
-distributions. Figure @ref(fig:psurvey-mcmc-naY-income) shows that the
-true values are always covered by these 95% credible intervals.</p>
+distributions. The plot shows that the true values are always covered by
+these 95% credible intervals.</p>
 <div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span><span class="op">)</span>, mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">y</span> <span class="op">&lt;-</span> <span class="st">"income"</span></span>
@@ -3157,28 +3071,11 @@ Estimated clustering of the data. Colors refer to clusters, smoothed
 mean function is added.
 </p>
 </div>
-<p>Figure @ref(fig:psurvey-final-clustering) clearly shows the
-differences between the clusters which were not visible in Figure
-@ref(fig:psurvey-outcomes-vs-age). Note that using the true cluster
+<p>The plot clearly shows the differences between the clusters which
+were not visible in the aggregate plot. Note that using the true cluster
 labels available in
 <code>data("psurvey_latent", package = "clustGLMM")</code>, we would
 essentially obtain the same differences up to label permutation.</p>
-<!-- Overall, the results may be interpreted in the following way: Group 3 -->
-<!-- (blue) represents respondents who started to work earlier compared to -->
-<!-- members of the other groups, presumably because they did not pursue a -->
-<!-- university degree. That might explain their higher income at the age -->
-<!-- 18-23 years and the slower growth of their income later in their -->
-<!-- life. They start going on trips at an earlier age than other groups, -->
-<!-- but due to their lower income they cannot go as often at older age. -->
-<!-- Groups 1 (red) and also 2 (green) represent respondents who have a low -->
-<!-- income at young age but then have a steep increase in income after an -->
-<!-- age of 25 years. This might be due to them staying longer in education -->
-<!-- and earning a university degree. Comparing these two groups further -->
-<!-- indicates that respondents in group 1 travel a lot, in particular -->
-<!-- between 25 and 30 years and again after an age of 35 years while also -->
-<!-- showing an increase in satisfaction levels. By contrast, respondents -->
-<!-- in group 2 rarely go on trips after the age of 20 years and show a -->
-<!-- reduction in level of satisfaction when they grow older. -->
 <p>So far we considered the classification of respondents based on the
 sampled indicators. Alternatively, the posterior distribution of the
 clustering probabilities
@@ -3276,13 +3173,12 @@ Posterior quantiles (2.5%, 50%, 97.5%) of clustering probabilities
 </p>
 </div>
 <p>As more and more observations for this new respondent are available
-the clustering probabilities evolve in time as depicted in Figure
-@ref(fig:psurvey-probability-new-data-plot). The high income at young
-age lead to rather high clustering probabilities for one cluster, which
-shifts to another cluster due to the steady income growth and the high
-number of trips and level of satisfaction. These results also indicate
-how the clustering uncertainty decreases with more information being
-available for the individual.</p>
+the clustering probabilities evolve in time as depicted in the plot. The
+high income at young age lead to rather high clustering probabilities
+for one cluster, which shifts to another cluster due to the steady
+income growth and the high number of trips and level of satisfaction.
+These results also indicate how the clustering uncertainty decreases
+with more information being available for the individual.</p>
 </div>
 </div>
 </div>
@@ -3316,21 +3212,6 @@ parameters which are constant across groups. In this case, no
 identification is required, but package <strong>clustGLMM</strong> is
 still useful to fit the model and perform posterior inference for
 parameters constant across groups.</p>
-<!-- Although we consider our implementation to be very flexible, there -->
-<!-- some potential limitations for the user. For example, the prior -->
-<!-- distributions (i.e., their hyperparameters) are restricted to be the -->
-<!-- same for all components and within each type of outcome. Currently, -->
-<!-- differences are only possible for different outcome types, which may -->
-<!-- be insufficient for some applications. A similar problem holds for the -->
-<!-- model parameters $\tau$ (the error precision of numeric outcomes) and -->
-<!-- $c$ (the ordered intercepts for ordered outcomes), their -->
-<!-- group-specificity is applied uniformly to all outcomes. Cluster -->
-<!-- identification could be also resolved with a semi-supervised approach -->
-<!-- where labels of some individuals are assumed to be known in -->
-<!-- advance. Finally, there is also a limitation in the parameterization -->
-<!-- of each outcome type: we do not allow for different link functions or -->
-<!-- families. However, we opted for these simplifications to obtain a -->
-<!-- suitable trade-off between flexibility and ease of use. -->
 </div>
 <div class="section level2">
 <h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
