@@ -269,12 +269,12 @@ Pursuing a conditional conjugate specification, we use the Inverse Wishart distr
 
 We select the prior on the component sizes assuming that the number of clusters is not known and that a *sparse finite mixture* approach [@Malsiner-Walli-etal2016] is pursued to determine a suitable number of clusters. In particular, we specify an overfitting mixture, where the number of components is clearly larger than the foreseen number of clusters in the data, and assign a symmetric Dirichlet distribution to the component sizes with a small value for the parameter $e_0$. The lower the value of $e_0$, the higher the probability that only a few components get substantial weight while the remaining components have negligible size. We use this prior setting to determine the suitable number of clusters by focusing on the number of non-empty components. To reduce the impact of a specific choice of $e_0$, we  use a hierarchical prior specification imposing a gamma prior on $e_0$, still in line with our sparse approach, i.e., putting a lot of mass at small values of $e_0$. 
 
-We summarize our choices for the prior distributions in Table\ 
-\@ref(tab:prior-table). This table also includes the default choices
-for the hyperparameters and indicates the names used in the
-**clustGLMM** package.
+We summarize our choices for the prior distributions in the table
+below. This table also includes the default choices for the
+hyperparameters and indicates the names used in the **clustGLMM**
+package.
 
-```{r prior-table, tab.cap = "Overview of prior distributions and their hyperparameters including the default values."}
+```{r prior-table}
 ptab <- data.frame(Notation = c("$\\beta_{lr}^F$, $\\beta_{lr}^{(g)}$",
                                 "$\\tau_r$",
                                 "$\\beta_{lr}^F$, $\\beta_{lr}^{(g)}$",
@@ -330,11 +330,8 @@ ptab <- data.frame(Notation = c("$\\beta_{lr}^F$, $\\beta_{lr}^{(g)}$",
                                  "Component sizes",
                                  "Sparsity"),
                    check.names = FALSE)
-if (requireNamespace("kableExtra", quietly = TRUE) & requireNamespace("dplyr", quietly = TRUE)) {
-  kable(ptab, booktabs = TRUE, escape = FALSE) |> kableExtra::landscape()
-}else{
-  kable(ptab, booktabs = TRUE, escape = FALSE)
-}
+cap_text <- "Overview of prior distributions and their hyperparameters including the default values."
+kable(ptab, booktabs = TRUE, escape = FALSE, caption = cap_text)
 ```
 
 # Inference {#sec:inference}
@@ -424,7 +421,7 @@ These approximations have to be done for all considered cluster labels $g$ and f
 
 In the following, we discuss the implementation of the methodology
 in package **clustGLMM** in more detail. An overview of the typical workflow and
-the key functions is given in Figure\ \@ref(fig:workflow-diagram). In
+the key functions is given in the figure below. In
 the following subsections we go through each of the steps and discuss
 it in detail.
 
@@ -646,7 +643,7 @@ By default, `plot(mcmc)` produces trace plots of the cluster occupancy numbers w
 For all other specifications, the  `plot` method for `"clustglmm"` objects plots all chains together into one plot but using only a single model parameter. If this is also desired for `what = "ng"`, set `ng_trace_chain_split = FALSE`. <!-- In addition, the `plot` method is also able to arrange plots for parameters of the same purpose, e.g., all regression coefficients for certain type of outcome. -->
 
 In case a univariate parameter is of interest, `plot_diagnostics()` displays the four plots consisting of ACF, ECDF, kernel density and trace plot on a $2 \times 2$ grid. To select the univariate parameter properly, one needs to provide (if applicable) `what` (the name of the parameter), `yspec` (to which outcome it belongs), `gspec` (to which group it corresponds) and `dimspec` (the specific dimension). The `settings` matrix provides the information on what has to be supplied for which parameter. There is also the possibility to include a line in the plot indicating the true value of the parameter, if known. Function `plot_acceptance()` takes the whole name of the parameter block, see the plausible column names of the output `accept` within `clustglmmm` object. 
-Table \@ref(tab:settings-table) summarizes the key parameter attributes.
+The table below summarizes the key parameter attributes.
 
 ```{r get-some-mcmc, echo = FALSE, results = FALSE, eval = TRUE, message = FALSE}
 data("longitudinal_mixed_type_data")
@@ -813,7 +810,7 @@ plot_num_vs_x_grouped(psurvey, "ntrips", x = "age", id = "i", add_lowess = TRUE)
 plot_cat_vs_x_grouped(psurvey, "satisfaction", x = "age") 
 ```
 
-Figure \@ref(fig:psurvey-outcomes-vs-age) shows that on aggregate
+The plot shows that on aggregate
 there is an increasing trend in the numerical outcome `income`, that
 also the average number of trips changes over time, and that the
 satisfaction distribution is rather stable over time. However, the
@@ -942,7 +939,7 @@ how `ng` changes separately for each component by setting
 plot(mcmc_burnin, ng_trace_chain_split = FALSE)
 ```
 
-Figure \@ref(fig:psurvey-mcmc-burnin-plot-ng) clearly shows that some
+The plot clearly shows that some
 of the `r mcmc_burnin$G[1]` components are immediately emptied and that
 `r length(unique(mcmc_burnin$last[[1]]$U))` non-empty components remain
 in the end. Next, we inspect the acceptance rates using:
@@ -1001,7 +998,7 @@ plot(mcmc, ng_trace_chain_split = TRUE, setparmfrow = FALSE)
 plot(mcmc, what = "prec_num", yspec = "income", setparmfrow = FALSE)
 ```
 
-Figure \@ref(fig:psurvey-mcmc-ng-prec-num) contains the default output
+The plot contains the default output
 of the `plot` method on the left-hand side. The plot indicates that
 the three filled components slightly change in size over the
 iterations, but in general their size is rather stable. This indicates
@@ -1015,12 +1012,12 @@ dropping iterations where superfluous components are not emptied yet.
 Even if the trace plots of the component sizes indicate that the
 stationary distribution is obtained, this might not be the case for
 other model parameters. One can check the trace plot of each model
-parameter by specifying the `what` argument in a suitable way. Figure
-\@ref(fig:psurvey-mcmc-ng-prec-num) on the right showcases this output
-for the precision parameter of the error for the numeric outcome
-`income`.  The possible parameter names are explained on the man page
-obtained using `help("default_save")`. See also Table 2 in the
-supplementary material.
+parameter by specifying the `what` argument in a suitable way. The
+plot on the right showcases this output for the precision parameter of
+the error for the numeric outcome `income`.  The possible parameter
+names are explained on the man page obtained using
+`help("default_save")`. See also the table summarizing the prior
+distributions.
 
 One might also be interested in focusing on a single specific scalar
 model parameter and inspect all four implemented plot types: trace
@@ -1043,7 +1040,7 @@ plot_diagnostics(mcmc, what = "beta_num", yspec = "income", dimspec = 3, gspec =
                  burnin = 0, thin = 2)
 ```
 
-The plots in Figure \@ref(fig:psurvey-mcmc-beta-3-num) show that the
+The plots show that the
 effect of the squared age on income in component 3 
 differs from zero, indicating that the effect of age on income is
 nonlinear in this component.
@@ -1154,7 +1151,7 @@ specification `"clusters_..."` for `which` argument in the `plot` method.
 plot(mcmc_pp, what = "beta_num", yspec = "income", which = "clusters_kerneldensity")
 ```
 
-Figure \@ref(fig:psurvey-mcmc-pp-beta-num-1) clearly demonstrates that
+The plot clearly demonstrates that
 one cluster differs from the other two that seem to be rather similar,
 in regard to `income`.
 
@@ -1190,7 +1187,7 @@ We also plot the kernel density estimates of the posterior
 distributions of the missing values. We add a dashed seegrean line
 indicating the true value to the plot as well as dotted black lines to
 indicate the 2.5% and the 97.5% quantiles of the posterior
-distributions. Figure \@ref(fig:psurvey-mcmc-naY-income) shows that the true values
+distributions. The plot shows that the true values
 are always covered by these 95% credible intervals.
 
 ```{r psurvey-mcmc-naY-income, echo=TRUE, results=TRUE, fig.align="center", fig.width=10, fig.height=4, fig.cap="Predictive distribution for missing outcome values of `income`.", fig.pos="H", out.width="100%"}
@@ -1468,29 +1465,11 @@ plot_num_vs_x_grouped(psurvey, "ntrips", x = "age",  id = "i", group = "Ucluster
 plot_cat_vs_x_grouped(psurvey, "satisfaction", x = "age", group = "Uclustering")
 ```
 
-Figure \@ref(fig:psurvey-final-clustering) clearly shows the differences
-between the clusters which were not visible in Figure
-\@ref(fig:psurvey-outcomes-vs-age).  Note that using the true cluster labels
-available in `data("psurvey_latent", package = "clustGLMM")`, we would
-essentially obtain the same differences up to label permutation.
-
-<!-- Overall, the results may be interpreted in the following way: Group 3 -->
-<!-- (blue) represents respondents who started to work earlier compared to -->
-<!-- members of the other groups, presumably because they did not pursue a -->
-<!-- university degree. That might explain their higher income at the age -->
-<!-- 18-23 years and the slower growth of their income later in their -->
-<!-- life. They start going on trips at an earlier age than other groups, -->
-<!-- but due to their lower income they cannot go as often at older age. -->
-
-<!-- Groups 1 (red) and also 2 (green) represent respondents who have a low -->
-<!-- income at young age but then have a steep increase in income after an -->
-<!-- age of 25 years. This might be due to them staying longer in education -->
-<!-- and earning a university degree. Comparing these two groups further -->
-<!-- indicates that respondents in group 1 travel a lot, in particular -->
-<!-- between 25 and 30 years and again after an age of 35 years while also -->
-<!-- showing an increase in satisfaction levels. By contrast, respondents -->
-<!-- in group 2 rarely go on trips after the age of 20 years and show a -->
-<!-- reduction in level of satisfaction when they grow older. -->
+The plot clearly shows the differences between the clusters which were
+not visible in the aggregate plot.  Note that using the true cluster
+labels available in `data("psurvey_latent", package = "clustGLMM")`,
+we would essentially obtain the same differences up to label
+permutation.
 
 So far we considered the classification of respondents based on the
 sampled indicators. Alternatively, the posterior distribution of the
@@ -1583,8 +1562,7 @@ legend("topleft", legend = 1:3, title = "Cluster", col = COL, lwd = 3, lty = 1, 
 ```
 
 As more and more observations for this new respondent are available
-the clustering probabilities evolve in time as depicted in Figure
-\@ref(fig:psurvey-probability-new-data-plot). The high income at young
+the clustering probabilities evolve in time as depicted in the plot. The high income at young
 age lead to rather high clustering probabilities for one cluster, which
 shifts to another cluster due to the steady income growth and the high
 number of trips and level of satisfaction. These results also indicate
@@ -1622,22 +1600,6 @@ parameters which are constant across groups. In this case, no
 identification is required, but package **clustGLMM** is still
 useful to fit the model and perform posterior inference for parameters
 constant across groups.
-
-<!-- Although we consider our implementation to be very flexible, there -->
-<!-- some potential limitations for the user. For example, the prior -->
-<!-- distributions (i.e., their hyperparameters) are restricted to be the -->
-<!-- same for all components and within each type of outcome. Currently, -->
-<!-- differences are only possible for different outcome types, which may -->
-<!-- be insufficient for some applications. A similar problem holds for the -->
-<!-- model parameters $\tau$ (the error precision of numeric outcomes) and -->
-<!-- $c$ (the ordered intercepts for ordered outcomes), their -->
-<!-- group-specificity is applied uniformly to all outcomes. Cluster -->
-<!-- identification could be also resolved with a semi-supervised approach -->
-<!-- where labels of some individuals are assumed to be known in -->
-<!-- advance. Finally, there is also a limitation in the parameterization -->
-<!-- of each outcome type: we do not allow for different link functions or -->
-<!-- families. However, we opted for these simplifications to obtain a -->
-<!-- suitable trade-off between flexibility and ease of use. -->
 
 # References
 
