@@ -5,3 +5,6 @@
 ^work/
 ^README\.Rmd$
 ^_pkgdown.yml$
+^.github$
+^docs$
+^pkgdown$
