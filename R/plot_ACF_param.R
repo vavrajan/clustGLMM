@@ -2,7 +2,7 @@ plot_ACF_param <-
   function(mcmc, what="ng", yspec, burnin = 0, thin = 1, iterations, lag.max = 30, chains, setparmfrow = TRUE, allclusters = FALSE){
 
     if (setparmfrow) {
-        opar <- par(no.readonly = TRUE)
+        opar <- par()["mfrow"]
         on.exit(par(opar))
     }
     

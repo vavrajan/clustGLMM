@@ -7,9 +7,8 @@ plot_ng_trace_chain_split <- function(mcmc,
   
   if(missing(chains)){chains = mcmc$chains}
   if(setparmfrow){
-    opar <- par(no.readonly = TRUE)
+    opar <- par(mfrow = nice_nrow_ncol(length(chains)))
     on.exit(par(opar))
-    par(mfrow = nice_nrow_ncol(length(chains)))
   }
   
   if(missing(COL)){

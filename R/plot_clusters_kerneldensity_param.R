@@ -2,7 +2,7 @@ plot_clusters_kerneldensity_param <-
   function(mcmc, what, whichg, yspec, burnin = 0, thin = 1, iterations, chains, setparmfrow=TRUE){
 
     if (setparmfrow) {  
-        opar <- par(no.readonly = TRUE)
+        opar <- par()["mfrow"]
         on.exit(par(opar))
     }
         

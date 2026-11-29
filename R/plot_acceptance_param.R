@@ -4,7 +4,7 @@ function(mcmc, what = "e0",
          setparmfrow = TRUE, allclusters = FALSE,
          adjust.ylim = 0, which.b = 1:min(mcmc$n, 20)){
   if (setparmfrow) {        
-    opar <- par(no.readonly = TRUE)
+    opar <- par()["mfrow"]
     on.exit(par(opar))
   }
   
