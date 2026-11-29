@@ -40,7 +40,7 @@
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plot_num_vs_x_grouped</span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"y"</span>, x <span class="op">=</span> <span class="st">"x"</span>, <span class="va">group</span>, id <span class="op">=</span> <span class="st">"i"</span>, <span class="va">units</span>, </span>
 <span>                      <span class="va">xbreaks</span>, add_lowess <span class="op">=</span> <span class="cn">TRUE</span>, alpha <span class="op">=</span> <span class="fl">0.7</span>,</span>
-<span>                      legend_placement <span class="op">=</span> <span class="st">"topright"</span><span class="op">)</span></span>
+<span>                      legend_placement <span class="op">=</span> <span class="st">"topright"</span>, <span class="va">xlim</span>, <span class="va">ylim</span><span class="op">)</span></span>
 <span><span class="fu">plot_cat_vs_x_grouped</span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"y"</span>, x <span class="op">=</span> <span class="st">"x"</span>, <span class="va">group</span>, </span>
 <span>                      <span class="va">xbreaks</span>, main <span class="op">=</span> <span class="cn">NA</span>, margin <span class="op">=</span> <span class="fl">0.05</span>, reverse <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -87,6 +87,9 @@ If missing, all observations are given the label "0" plotted with <code><a href=
 
   <dt id="arg-legend-placement">legend_placement<a class="anchor" aria-label="anchor" href="#arg-legend-placement"></a></dt>
 <dd><p>a string describing the position of legend (see <code><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></code>) or <code>NULL</code> to omit the legend.</p></dd>
+
+  <dt id="arg-xlim-ylim">xlim, ylim<a class="anchor" aria-label="anchor" href="#arg-xlim-ylim"></a></dt>
+<dd><p>the x and y limits of the plot; suitable defaults which cover the data range are used if not specified.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -154,15 +157,15 @@ Then, for each group label in <code>group</code> (including group 0 = unclassifi
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ynum</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ynum$fixed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~f</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ynum$group</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~x</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ynum$random</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ynum$offset</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] ""</span>
@@ -171,15 +174,15 @@ Then, for each group label in <code>group</code> (including group 0 = unclassifi
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ypoi</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ypoi$fixed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~f</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ypoi$group</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~x</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ypoi$random</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ypoi$offset</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] ""</span>
@@ -188,15 +191,15 @@ Then, for each group label in <code>group</code> (including group 0 = unclassifi
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ybin</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ybin$fixed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~f</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ybin$group</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~x</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ybin$random</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ybin$offset</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] ""</span>
@@ -205,15 +208,15 @@ Then, for each group label in <code>group</code> (including group 0 = unclassifi
 <span class="r-out co"><span class="r-pr">#&gt;</span> $yord</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $yord$fixed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~f</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $yord$group</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~x</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $yord$random</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $yord$offset</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] ""</span>
@@ -222,15 +225,15 @@ Then, for each group label in <code>group</code> (including group 0 = unclassifi
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ycat</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ycat$fixed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~f</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ycat$group</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~x</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ycat$random</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c9a68b2d80&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x59bc93d941f8&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ycat$offset</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] ""</span>

@@ -9,7 +9,7 @@ covariate with respect to some grouping, e.g. clustering found by
 ``` r
 plot_num_vs_x_grouped(data, y = "y", x = "x", group, id = "i", units, 
                       xbreaks, add_lowess = TRUE, alpha = 0.7,
-                      legend_placement = "topright")
+                      legend_placement = "topright", xlim, ylim)
 plot_cat_vs_x_grouped(data, y = "y", x = "x", group, 
                       xbreaks, main = NA, margin = 0.05, reverse = FALSE)
 ```
@@ -76,6 +76,11 @@ plot_cat_vs_x_grouped(data, y = "y", x = "x", group,
   a string describing the position of legend (see
   [`legend`](https://rdrr.io/r/graphics/legend.html)) or `NULL` to omit
   the legend.
+
+- xlim, ylim:
+
+  the x and y limits of the plot; suitable defaults which cover the data
+  range are used if not specified.
 
 ## Details
 
@@ -154,15 +159,15 @@ formula
 #> $ynum
 #> $ynum$fixed
 #> ~f
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ynum$group
 #> ~x
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ynum$random
 #> ~1
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ynum$offset
 #> [1] ""
@@ -171,15 +176,15 @@ formula
 #> $ypoi
 #> $ypoi$fixed
 #> ~f
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ypoi$group
 #> ~x
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ypoi$random
 #> ~1
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ypoi$offset
 #> [1] ""
@@ -188,15 +193,15 @@ formula
 #> $ybin
 #> $ybin$fixed
 #> ~f
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ybin$group
 #> ~x
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ybin$random
 #> ~1
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ybin$offset
 #> [1] ""
@@ -205,15 +210,15 @@ formula
 #> $yord
 #> $yord$fixed
 #> ~f
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $yord$group
 #> ~x
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $yord$random
 #> ~1
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $yord$offset
 #> [1] ""
@@ -222,15 +227,15 @@ formula
 #> $ycat
 #> $ycat$fixed
 #> ~f
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ycat$group
 #> ~x
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ycat$random
 #> ~1
-#> <environment: 0x61c9a68b2d80>
+#> <environment: 0x59bc93d941f8>
 #> 
 #> $ycat$offset
 #> [1] ""
