@@ -1,0 +1,367 @@
+---
+title: "PBC analysis using clustGLMM"
+author: "Jan Vávra, Bettina Grün, Gertraud Malsiner-Walli, Arnošt Komárek"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+bibliography: "../RJ-clustGLMM/RJ-clustGLMM.bib"
+vignette: >
+  %\VignetteIndexEntry{PBC analysis using clustGLMM}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, 
+                      fig.path = "figure-pbc/", fig.align = "center", 
+                      fig.width = 7, fig.height = 4,
+                      collapse = TRUE, comment = "#>")
+options(width = 104, digits = 4)
+```
+
+In this vignette we analyze the PBC data using package **clustGLMM**
+assuming that the number of clusters is known.  This dataset has been
+analyzed in @KomarekKomarkovaJSS14mixAK and @Vavra-etal2024 using
+mixtures of GLMMs and both indicated the presence of two clusters.  We
+thus fit two groups specifying the mixture model fitted also in
+@Vavra-etal2024.
+
+The list of packages required for this analysis is:
+
+```{r pacakges}
+library("survival")
+library("mixAK")
+library("clustGLMM")
+```
+
+## PBC910
+
+The sequential PBC data can be found as `pbcseq` in package
+`survival`.  We restrict ourselves only to patients who survived the
+first 910 days (2.5 years). This subset was also considered in
+@KomarekKomarkovaJSS14mixAK and is contained in the dataset `PBC910`
+in package `mixAK`.  Because we need more columns than `PBC910`
+provides we create our data from objet `pbcseq` but take only the same
+rows as `PBC910`.
+
+```{r pbc-data}
+data("PBC910", package = "mixAK")
+data("pbc", package = "survival")
+data <- merge(PBC910, pbcseq, by = c("id", "day", "platelet", "spiders"))
+```
+
+We thus have the following number of observations and variables as well as subjects:
+```{r pbc-data-2}
+dim(data)
+(n <- length(unique(data$id)))      
+```
+
+We prepare the outcomes for analysis by transforming some of the variables:
+
+```{r data-transformations}
+data$ord_edema <- factor(data$edema, ordered = TRUE)
+data$lalbumin <- log(data$albumin)
+data$time <- data$day / 365.24
+data$age <- data$age / 10
+```
+
+The analysis in @Vavra-etal2024 used the following outcome variables:
+
+* numeric serum bilirubin and albumin (both on log-scales),
+
+* binary indicators of blood vessel malformations in the skin
+  (`spiders`) and presence of hepatomegaly or enlarged liver
+  (`hepato`),
+
+* ordinal `edema` (0 = no edema, 0.5 = untreated or succesfully
+  treated, 1 = edema despite diuretic therapy).
+
+We create the `family` argument to declare the type of the considered
+outcomes for analysis with `clustGLMM`:
+
+```{r family}
+family <- c(lbili = "num", lalbumin = "num", 
+            spiders = "bin", hepato = "bin",
+            ord_edema = "ord")
+```
+
+We specify the same formulas for analysis for all outcomes.  The fixed
+effects part is an additive model with linear effect of `time` and
+`age` adjusted for different `sex`.  All these effects are assumed to
+be group-specific.  Finally, outcomes are joined via random
+intercepts.
+
+```{r formula}
+formula <- list()
+for (y in names(family)) {
+  formula[[y]] <- list(fixed = ~ 1,
+                       group = ~ time + age + sex,
+                       random = ~ 1)
+}
+```
+
+Below we show the summary of the variables considered within this
+analysis:
+
+```{r data-summary}
+summary(data[, c("time", "age", "sex", names(family))])
+```
+
+We see that some of the outcome values are missing.  However, for
+`clustGLMM` there is no need to omit these rows from the analysis as
+long as the missing values are only among the modelled outcomes.
+
+Now we examine how does the outcomes evolve in time:
+
+```{r plot-pbc-vs-time}
+layout(matrix(c(1, 1, 1, 2, 2, 2, 
+                3, 3, 4, 4, 5, 5), nrow = 2, byrow = TRUE))
+par(mar = c(4, 4, 1, 0.5))
+plot_num_vs_x_grouped(data, y = "lbili", x = "time", id = "id")
+plot_num_vs_x_grouped(data, y = "lalbumin", x = "time", id = "id")
+plot_cat_vs_x_grouped(data, y = "spiders", x = "time", main = "spiders")
+plot_cat_vs_x_grouped(data, y = "hepato", x = "time", main = "hepato")
+plot_cat_vs_x_grouped(data, y = "ord_edema", x = "time", main = "ord_edema")
+```
+
+## Sampling MCMC using `clustGLMM`
+
+Some of the key inputs for `clustGLMM` are already prepared (`family`,
+`formula`), but there are still some key settings to be specified.
+Other than the regression coefficient parameters of the model may also
+be set to be group-specific.  The default setting is provided by
+
+```{r varying}
+(varying <- default_varying())
+```
+
+Only the precision of the errors of numeric outcomes and ordered
+intercepts are considered to be group-specific parameters by default.
+We set the precision matrix (`InvSigma`) of the vector of random
+intercepts to be group-specific as well, but keep its Wishart prior
+scale matrix `InvQ` common to all groups.  Missing outcome values will
+be always predicted for the current cluster the individual is assigned
+to.
+
+```{r varying-InvSigma}
+varying["InvSigma"] <- TRUE
+```
+
+Next, we can choose which parameters are returned.  We make just one
+change compared to the default setting and that is to save the
+predicted missing values.
+
+```{r save}
+save <- default_save()
+save["naY"] <- TRUE
+```
+
+For `tuning` we will use the default settings using `experience =
+TRUE` and for `param` the default setting when the number of clusters
+is assumed known and thus no sparsity inducing priors are required for
+the weights, except that we change the rate parameter of the precision
+for the noise term in the linear regression:
+
+```{r tuning}
+tuning <- default_tuning(experience = TRUE)
+param <- default_param(sparse = FALSE)
+param[["prec_num_rte"]] <- 1
+```
+
+We assume that we want to extract 2 clusters.  We also apply
+standardization of covariates and outcomes to ensure that priors are
+truly non-informative.  We run three randomly initialized chains for
+initial 1000 iterations.
+
+```{r clustGLMM-burnin}
+G <- 2
+nchains <- 3
+set.seed(12345678)
+mcmc_burnin <- clustGLMM(formula = formula, id = "id", family = family, data = data,
+                         G = G, nchains = nchains, iter = 1000, 
+                         varying = varying, save = save, tuning = tuning, param = param,
+                         standardize = TRUE)
+```
+
+The default `plot` output informs us about the evolution of number of
+patients within each cluster separately for the three chains:
+
+```{r plot-mcmc-burnin}
+plot(mcmc_burnin)
+```
+
+We also explore the log-likelihood values:
+
+```{r plot-mcmc-burnin-loglik}
+plot(mcmc_burnin, "loglik")
+```
+
+Next, we explore the acceptance rates:
+```{r mcmc-burnin-accept}
+print(summary(mcmc_burnin), which = "accept")
+```
+
+We decide to adjust the proposal distributions:
+```{r adjust-tuning}
+tuning <- default_tuning(const_proposal_e0 = 4, 
+                         const_proposal_beta_bin = 1.2, 
+                         const_proposal_beta_ord = 1.5, 
+                         const_proposal_a_ord = 2.5,
+                         const_proposal_b = 1.2, 
+                         df_proposal_b = 20)
+```
+
+We continue to sample from the initial values set to
+`mcmc_burnin$last` and sample $2\,000$ iterations using the new tuning
+setting.
+
+```{r clustGLMM-burnin2}
+set.seed(12345678)
+mcmc_burnin2 <- clustGLMM(formula = formula, id = "id", family = family, data = data,
+                          G = G, nchains = nchains, iter = 2000, 
+                          inits = mcmc_burnin$last,
+                          varying = varying, save = save, tuning = tuning, param = param,
+                          standardize = TRUE)
+```
+
+We explore again the acceptance rates obtained after chaing the tuning
+parameters:
+
+```{r mcmc-burnin2-accept}
+print(summary(mcmc_burnin2), which = "accept")
+```
+
+Then we inspect some trace plots to assess convergence:
+
+```{r plot-mcmc-burnin2}
+plot(mcmc_burnin2)
+```
+
+We continue to sample further $10\,000$ iterations starting from the
+last draw.
+
+```{r clustGLMM}
+mcmc <- clustGLMM(formula = formula, id = "id", family = family, data = data,
+                  G = G, nchains = nchains, iter = 10000, 
+                  inits = mcmc_burnin2$last,
+                  varying = varying, save = save, tuning = tuning, param = param, 
+                  standardize = TRUE)
+```
+
+We inspect again trace plots. First we inspect the log-likelihood
+which is a label-invariant quantity:
+
+```{r plot-mcmc-loglik}
+plot(mcmc, "loglik")
+```
+
+Then we inspect the trace plot of the number of patients within each
+cluster where each plot shows results for one chain:
+
+```{r plot-mcmc-ng}
+plot(mcmc, ng_trace_chain_split = FALSE)
+```
+
+This plot clearly indicates that the labels are switched between the
+three chains. We post-process the chains to resolve this issue:
+
+```{r post-processing}
+mcmc_pp <- post_processing(mcmc)
+mcmc_pp
+```
+
+The output indicates that label switching could be successfully resolved. 
+However, we still need to align the meaning across chains:
+```{r permute-mcmc-labels}
+mcmc_pp <- permute_cluster_labels(mcmc_pp) # automatically determined permutations
+```
+
+Now we can check some diagnostic tools for convergence provided by `coda` package:
+```{r gelman-geweke-diagnostics}
+codamcmc <- as_coda(mcmc_pp)
+codamcmc_beta <- codamcmc[, grep("^beta", colnames(codamcmc[[1]])), drop=F]
+(gel <- coda::gelman.diag(codamcmc_beta))
+(gew <- coda::geweke.diag(codamcmc_beta))
+codamcmc_ord <- codamcmc[, grep("^c_ord", colnames(codamcmc[[1]])), drop=F]
+(gel <- coda::gelman.diag(codamcmc_ord))
+(gew <- coda::geweke.diag(codamcmc_ord))
+codamcmc_sdSigma <- codamcmc[, grep("^sdSigma", colnames(codamcmc[[1]])), drop=F]
+(gel <- coda::gelman.diag(codamcmc_ord))
+(gew <- coda::geweke.diag(codamcmc_ord))
+codamcmc_corSigma <- codamcmc[, grep("^corSigma", colnames(codamcmc[[1]])), drop=F]
+(gel <- coda::gelman.diag(codamcmc_ord))
+(gew <- coda::geweke.diag(codamcmc_ord))
+```
+
+
+We then continue to assess convergence and inspect some
+trace plots:
+
+```{r plot-mcmc_pp-traceplots}
+plot(mcmc_pp, ng_trace_chain_split = FALSE)
+plot(mcmc_pp, "prec_num")
+plot(mcmc_pp, "beta_ord")
+plot(mcmc_pp, "c_ord")
+plot(mcmc_pp, "w")
+```
+
+We can also perform further diagnostics and inspect the
+auto-correlation in the MCMC draws of a  parameter:
+
+```{r plot-mcmc_pp-ACF}
+plot(mcmc_pp, "beta_ord", which = "ACF", thin = 1)
+plot(mcmc_pp, "beta_ord", which = "ACF", thin = 10)
+```
+
+Also the cluster-specific distribution of parameters can be summarized
+chain-specific using kernel density plot:
+
+```{r plot-mcmc_pp-clusters-kde}
+ch <- 1
+plot(mcmc_pp, "beta_bin", "clusters_kerneldensity", chain = ch)
+```
+
+We also inspect the summary of the fitted model based on the MCMC draws:
+
+```{r summary}
+mcmc_pp_summary <- summary(mcmc_pp, thin = 5)
+print(sum_mcmc, which = "latent_param", pattern = "^naY")
+print(mcmc_pp_summary, which = "clust_param", chain = 1:nchains)
+print(mcmc_pp_summary, which = "group_param",
+      pattern = "beta_num_.*2]$", chains = 1:nchains)
+```
+
+We classify subjects based on chain `ch = ` `r ch` of the fitted model:
+```{r Uclustering}
+data[, "Uclustering"] <- mcmc_pp$clustering[as.character(data$id), ch]
+```
+
+We visualize the data and include the classification information:
+
+```{r plot-pbc-vs-time-clustered, fig.height = 6}
+layout(matrix(c(1, 1, 1, 2, 2, 2, 
+                3, 3, 4, 4, 5, 5), nrow = 2, byrow = TRUE))
+par(mar = c(4, 4, 1, 0.5))
+plot_num_vs_x_grouped(data, y = "lbili", x = "time", group = "Uclustering", id = "id")
+plot_num_vs_x_grouped(data, y = "lalbumin", x = "time", group = "Uclustering", id = "id")
+plot_cat_vs_x_grouped(data, y = "spiders", x = "time", group = "Uclustering", main = "spiders")
+plot_cat_vs_x_grouped(data, y = "hepato", x = "time", group = "Uclustering", main = "hepato")
+plot_cat_vs_x_grouped(data, y = "ord_edema", x = "time", group = "Uclustering", main = "ord_edema")
+```
+
+Finally, we evaluate how the survival curves (beyond 910 days) 
+differ between the two groups based on the subject classifications:
+
+```{r sruvival-beyond-910}
+clustering <- data[!duplicated(data$id),]
+clustering_counts <- table(clustering$Uclustering)
+clustering_counts
+prop.table(clustering_counts)
+
+fit <- survfit(Surv((fu.days - 910) / 365.25, status == 2) ~ Uclustering,
+               data = clustering)
+plot(fit, col = rainbow_hcl(2, c = 80, l = 70, alpha = 0.7),
+     xlab = "Follow-up period after day 910 [years]",
+     ylab = "Survival probability")
+```
+
+# References
