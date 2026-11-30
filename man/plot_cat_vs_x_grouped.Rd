@@ -10,7 +10,7 @@ Functions that work with longitudinal data and plot the outcomes vs a covariate 
 \usage{
 plot_num_vs_x_grouped(data, y = "y", x = "x", group, id = "i", units, 
                       xbreaks, add_lowess = TRUE, alpha = 0.7,
-                      legend_placement = "topright")
+                      legend_placement = "topright", xlim, ylim)
 plot_cat_vs_x_grouped(data, y = "y", x = "x", group, 
                       xbreaks, main = NA, margin = 0.05, reverse = FALSE)
 }
@@ -54,6 +54,12 @@ a Boolean whether to reverse the order of ordinal categories; if \code{TRUE} 0 o
 }
   \item{legend_placement}{
 a string describing the position of legend (see \code{\link[graphics]{legend}}) or \code{NULL} to omit the legend.
+}
+  \item{xlim}{
+adjust range of x-axis, see \code{par}. Range of \code{x} values within \code{data} by default.
+}
+  \item{ylim}{
+adjust range of y-axis, see \code{par}. Range of \code{y} values within \code{data} by default.
 }
 }
 \details{
