@@ -55,11 +55,8 @@ a Boolean whether to reverse the order of ordinal categories; if \code{TRUE} 0 o
   \item{legend_placement}{
 a string describing the position of legend (see \code{\link[graphics]{legend}}) or \code{NULL} to omit the legend.
 }
-  \item{xlim}{
-adjust range of x-axis, see \code{par}. Range of \code{x} values within \code{data} by default.
-}
-  \item{ylim}{
-adjust range of y-axis, see \code{par}. Range of \code{y} values within \code{data} by default.
+  \item{xlim, ylim}{
+the x and y limits of the plot; suitable defaults which cover the data range are used if not specified.
 }
 }
 \details{

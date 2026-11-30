@@ -206,9 +206,9 @@ print(summary(mcmc_burnin), which = "accept")
 And we decide to adjust the proposal distributions:
 ```{r adjust-tuning}
 tuning <- default_tuning(const_proposal_e0 = 3.5, 
-                         const_proposal_beta_poi = 1.5, const_proposal_beta_poi_fix = 1.2,
+                         const_proposal_beta_poi = 2.2, const_proposal_beta_poi_fix = 1.5,
                          const_proposal_beta_bin = 2, const_proposal_beta_bin_fix = 1.5,
-                         const_proposal_beta_ord = 3, const_proposal_beta_ord_fix = 1.5,
+                         const_proposal_beta_ord = 3.3, const_proposal_beta_ord_fix = 1.7,
                          const_proposal_a_ord = 1.5, 
                          df_proposal_b = 20)
 ```
@@ -247,7 +247,7 @@ Now we sample next $10\,000$ iterations.
 
 ```{r clustGLMM}
 set.seed(42)
-tuning$integer$times_proposal <- 10
+tuning$integer$times_proposal <- 1
 # mcmc <- clustGLMM(formula = formula, id = "id", family = family, data = data,
 #                   G = 2, nchains = 4, iter = 10000, 
 #                   inits = mcmc_burnin$last,
@@ -255,51 +255,68 @@ tuning$integer$times_proposal <- 10
 #                   standardize = TRUE)
 load(file.path("mcmc_inits_last.RData"))
 mcmc <- clustGLMM(formula = formula, id = "id", family = family, data = data,
-                  G = 2, nchains = 4, iter = 10000,
+                  G = 2, nchains = 4, iter = 100000,
                   inits = last,
                   varying = varying, save = save, tuning = tuning, param = param,
                   standardize = TRUE)
 inits <- mcmc$inits
 last <- mcmc$last
 save(inits, last, file = file.path(getwd(), "mcmc_inits_last.RData"))
-# mcmc <- permute_cluster_labels(mcmc, perm = list(1:2, 2:1))
+save(mcmc, file = file.path(getwd(), "mcmc.RData"))
+# mcmc <- permute_cluster_labels(mcmc, perm = list(1:2, 1:2, 2:1, 2:1))
 ```
 
 ```{r plot-mcmc}
 plot(mcmc)
 ```
+```{r}
+codamcmc <- as_coda(mcmc)
+codamcmc_beta <- codamcmc[, grep("^beta", colnames(codamcmc[[1]])), drop=F]
+(gel <- coda::gelman.diag(codamcmc_beta))
+(gew <- coda::geweke.diag(codamcmc_beta))
+codamcmc_ord <- codamcmc[, grep("^c_ord", colnames(codamcmc[[1]])), drop=F]
+(gel <- coda::gelman.diag(codamcmc_ord))
+(gew <- coda::geweke.diag(codamcmc_ord))
+codamcmc_sdSigma <- codamcmc[, grep("^sdSigma", colnames(codamcmc[[1]])), drop=F]
+(gel <- coda::gelman.diag(codamcmc_ord))
+(gew <- coda::geweke.diag(codamcmc_ord))
+codamcmc_corSigma <- codamcmc[, grep("^corSigma", colnames(codamcmc[[1]])), drop=F]
+(gel <- coda::gelman.diag(codamcmc_ord))
+(gew <- coda::geweke.diag(codamcmc_ord))
+```
+
 
 ```{r plot-mcmc-traceplots}
-plot(mcmc, "beta_num")
-plot(mcmc, "beta_num_fix")
-plot(mcmc, "prec_num")
-plot(mcmc, "beta_poi")
-plot(mcmc, "beta_poi_fix")
-plot(mcmc, "beta_bin")
-plot(mcmc, "beta_bin_fix")
-plot(mcmc, "beta_ord")
-plot(mcmc, "beta_ord_fix")
-plot(mcmc, "c_ord")
-plot(mcmc, "sdSigma")
-plot(mcmc, "corSigma")
-plot(mcmc, "w")
-plot(mcmc, "loglik")
+plot(mcmc, "beta_num", thin = 10)
+plot(mcmc, "beta_num_fix", thin = 10)
+plot(mcmc, "prec_num", thin = 10)
+plot(mcmc, "beta_poi", thin = 10)
+plot(mcmc, "beta_poi_fix", thin = 10)
+plot(mcmc, "beta_bin", thin = 10)
+plot(mcmc, "beta_bin_fix", thin = 10)
+plot(mcmc, "beta_ord", thin = 10)
+plot(mcmc, "beta_ord_fix", thin = 10)
+plot(mcmc, "c_ord", thin = 10)
+plot(mcmc, "sdSigma", thin = 10)
+plot(mcmc, "corSigma", thin = 10)
+plot(mcmc, "w", thin = 10)
+plot(mcmc, "loglik", thin = 10)
 ```
 
 ```{r plot-mcmc-ACF}
 plot(mcmc, "beta_num", which = "ACF", thin = 10)
 plot(mcmc, "beta_num_fix", which = "ACF", thin = 10)
-plot(mcmc, "prec_num", which = "ACF")
-plot(mcmc, "beta_poi", which = "ACF")
-plot(mcmc, "beta_poi_fix", which = "ACF")
-plot(mcmc, "beta_bin", which = "ACF")
-plot(mcmc, "beta_bin_fix", which = "ACF")
-plot(mcmc, "beta_ord", which = "ACF")
-plot(mcmc, "beta_ord_fix", which = "ACF")
-plot(mcmc, "c_ord", which = "ACF")
-plot(mcmc, "sdSigma", which = "ACF")
-plot(mcmc, "corSigma", which = "ACF")
-plot(mcmc, "w", which = "ACF")
+plot(mcmc, "prec_num", which = "ACF", thin = 10)
+plot(mcmc, "beta_poi", which = "ACF", thin = 10)
+plot(mcmc, "beta_poi_fix", which = "ACF", thin = 10)
+plot(mcmc, "beta_bin", which = "ACF", thin = 10)
+plot(mcmc, "beta_bin_fix", which = "ACF", thin = 10)
+plot(mcmc, "beta_ord", which = "ACF", thin = 10)
+plot(mcmc, "beta_ord_fix", which = "ACF", thin = 10)
+plot(mcmc, "c_ord", which = "ACF", thin = 10)
+plot(mcmc, "sdSigma", which = "ACF", thin = 10)
+plot(mcmc, "corSigma", which = "ACF", thin = 10)
+plot(mcmc, "w", which = "ACF", thin = 10)
 ```
 
 
@@ -469,8 +486,6 @@ for(s in c("m", "f")){
   }
 }
 
-plot_num_vs_x_grouped(data, y = y, x = "month", 
-                      group = paste0("Uclustering",ch), id = "id", add_lowess = FALSE)
 for(ch in mcmc$chains){
   pred <- list()
   for(y in c(mcmc$Nums, mcmc$Pois)){
@@ -492,7 +507,7 @@ for(ch in mcmc$chains){
                               y = y, x = "month",  
                               group = paste0("Uclustering",ch), 
                               id = "id", add_lowess = FALSE, 
-                              ylim = range(data[,y]))
+                              ylim = range(data[,y], na.rm = T))
         matplot(newdata[[s]][[as.character(t)]]$month, 
                 pred[[y]][[s]][[as.character(t)]]$fit, 
                 type = "l", col = COL, lwd = 2, lty = 1, add = TRUE)
