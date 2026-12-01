@@ -23,7 +23,7 @@ We restrict ourselves only to patients who survived the first 910 days
 (2.5 years). This subset was also considered in Komárek and Komárková
 (2014) and is contained in the dataset `PBC910` in package `mixAK`.
 Because we need more columns than `PBC910` provides we create our data
-from objet `pbcseq` but take only the same rows as `PBC910`.
+from object `pbcseq` but take only the same rows as `PBC910`.
 
 ``` r
 
@@ -406,48 +406,48 @@ codamcmc_beta <- codamcmc[, grep("^beta", colnames(codamcmc[[1]])), drop=F]
 #> Potential scale reduction factors:
 #> 
 #>                          Point est. Upper C.I.
-#> beta_num_lbili(1)[1]           1.07       1.20
+#> beta_num_lbili(1)[1]           1.02       1.04
 #> beta_num_lbili(1)[2]           1.02       1.07
-#> beta_num_lbili(1)[3]           1.07       1.20
-#> beta_num_lbili(1)[4]           1.09       1.30
-#> beta_num_lalbumin(1)[1]        1.04       1.13
-#> beta_num_lalbumin(1)[2]        1.02       1.06
-#> beta_num_lalbumin(1)[3]        1.01       1.02
-#> beta_num_lalbumin(1)[4]        1.10       1.29
-#> beta_num_lbili(2)[1]           1.11       1.30
-#> beta_num_lbili(2)[2]           1.06       1.20
-#> beta_num_lbili(2)[3]           1.07       1.16
-#> beta_num_lbili(2)[4]           1.38       2.05
-#> beta_num_lalbumin(2)[1]        1.02       1.07
-#> beta_num_lalbumin(2)[2]        1.03       1.09
-#> beta_num_lalbumin(2)[3]        1.02       1.05
-#> beta_num_lalbumin(2)[4]        1.06       1.20
-#> beta_bin_spiders(1)[1]         1.02       1.05
-#> beta_bin_spiders(1)[2]         1.01       1.04
-#> beta_bin_spiders(1)[3]         1.01       1.03
-#> beta_bin_spiders(1)[4]         1.02       1.03
-#> beta_bin_hepato(1)[1]          1.03       1.07
-#> beta_bin_hepato(1)[2]          1.15       1.43
-#> beta_bin_hepato(1)[3]          1.06       1.19
-#> beta_bin_hepato(1)[4]          1.04       1.13
-#> beta_bin_spiders(2)[1]         1.04       1.12
-#> beta_bin_spiders(2)[2]         1.00       1.00
-#> beta_bin_spiders(2)[3]         1.07       1.20
-#> beta_bin_spiders(2)[4]         1.08       1.25
-#> beta_bin_hepato(2)[1]          1.06       1.16
-#> beta_bin_hepato(2)[2]          1.07       1.21
-#> beta_bin_hepato(2)[3]          1.01       1.02
-#> beta_bin_hepato(2)[4]          1.18       1.52
-#> beta_ord_ord_edema(1)[1]       1.02       1.05
-#> beta_ord_ord_edema(1)[2]       1.05       1.17
-#> beta_ord_ord_edema(1)[3]       1.08       1.25
-#> beta_ord_ord_edema(2)[1]       1.00       1.01
-#> beta_ord_ord_edema(2)[2]       1.05       1.15
-#> beta_ord_ord_edema(2)[3]       1.03       1.08
+#> beta_num_lbili(1)[3]           1.02       1.08
+#> beta_num_lbili(1)[4]           1.02       1.08
+#> beta_num_lalbumin(1)[1]        1.03       1.12
+#> beta_num_lalbumin(1)[2]        1.01       1.02
+#> beta_num_lalbumin(1)[3]        1.02       1.07
+#> beta_num_lalbumin(1)[4]        1.26       1.71
+#> beta_num_lbili(2)[1]           1.08       1.23
+#> beta_num_lbili(2)[2]           1.12       1.37
+#> beta_num_lbili(2)[3]           1.04       1.05
+#> beta_num_lbili(2)[4]           1.32       1.87
+#> beta_num_lalbumin(2)[1]        1.09       1.28
+#> beta_num_lalbumin(2)[2]        1.01       1.05
+#> beta_num_lalbumin(2)[3]        1.04       1.14
+#> beta_num_lalbumin(2)[4]        1.49       2.26
+#> beta_bin_spiders(1)[1]         1.08       1.25
+#> beta_bin_spiders(1)[2]         1.04       1.12
+#> beta_bin_spiders(1)[3]         1.07       1.23
+#> beta_bin_spiders(1)[4]         1.01       1.04
+#> beta_bin_hepato(1)[1]          1.02       1.04
+#> beta_bin_hepato(1)[2]          1.03       1.10
+#> beta_bin_hepato(1)[3]          1.02       1.02
+#> beta_bin_hepato(1)[4]          1.01       1.04
+#> beta_bin_spiders(2)[1]         1.03       1.12
+#> beta_bin_spiders(2)[2]         1.03       1.10
+#> beta_bin_spiders(2)[3]         1.01       1.03
+#> beta_bin_spiders(2)[4]         1.03       1.09
+#> beta_bin_hepato(2)[1]          1.01       1.05
+#> beta_bin_hepato(2)[2]          1.01       1.03
+#> beta_bin_hepato(2)[3]          1.01       1.03
+#> beta_bin_hepato(2)[4]          1.03       1.11
+#> beta_ord_ord_edema(1)[1]       1.01       1.04
+#> beta_ord_ord_edema(1)[2]       1.02       1.05
+#> beta_ord_ord_edema(1)[3]       1.10       1.31
+#> beta_ord_ord_edema(2)[1]       1.03       1.09
+#> beta_ord_ord_edema(2)[2]       1.03       1.09
+#> beta_ord_ord_edema(2)[3]       1.08       1.24
 #> 
 #> Multivariate psrf
 #> 
-#> 1.72
+#> 2.23
 (gew <- coda::geweke.diag(codamcmc_beta))
 #> [[1]]
 #> 
@@ -455,25 +455,25 @@ codamcmc_beta <- codamcmc[, grep("^beta", colnames(codamcmc[[1]])), drop=F]
 #> Fraction in 2nd window = 0.5 
 #> 
 #>     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] 
-#>                 -0.74816                  1.21783                  1.43395                 -0.64216 
+#>                -1.375485                -0.713916                 1.560988                -0.159166 
 #>  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] 
-#>                 -2.08956                  0.96954                 -1.06313                  5.66773 
+#>                -3.383490                -0.007946                -1.094643                 8.597551 
 #>     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] 
-#>                  3.19946                 -0.08769                 -4.56840                 -0.47202 
+#>                 4.816174                 0.587441                -5.818604                -1.427513 
 #>  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] 
-#>                  0.14288                 -1.78744                  0.64530                 -1.06085 
+#>                 1.045257                 0.311000                -0.267164                -1.459564 
 #>   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] 
-#>                  0.94765                  0.94490                 -0.26575                 -1.22650 
+#>                 0.789539                -0.249355                 1.471736                -3.571639 
 #>    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] 
-#>                  0.14255                 -6.80028                  1.51793                 -2.16402 
+#>                 1.496803                -2.359089                -0.006138                -1.821605 
 #>   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] 
-#>                  0.72586                 -0.85949                 -1.30534                  0.38798 
+#>                -1.374186                -0.387652                 1.325730                 1.000699 
 #>    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] 
-#>                 -0.37382                  3.33769                  0.05123                  0.56009 
+#>                -1.534889                 0.198256                 1.814903                -0.229890 
 #> beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] 
-#>                  5.54968                  0.54764                 -3.77233                 -4.98656 
+#>                 2.695703                -0.186394                -6.764603                -5.538565 
 #> beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] 
-#>                  1.24238                  1.11444 
+#>                 1.280464                 1.905925 
 #> 
 #> 
 #> [[2]]
@@ -482,25 +482,25 @@ codamcmc_beta <- codamcmc[, grep("^beta", colnames(codamcmc[[1]])), drop=F]
 #> Fraction in 2nd window = 0.5 
 #> 
 #>     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] 
-#>                  1.09267                 -7.97444                 -0.76897                 -1.53901 
+#>                  -0.5956                  -0.5485                   1.5231                   0.5125 
 #>  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] 
-#>                 -1.59264                  3.13121                  1.18264                  1.94663 
+#>                   1.6184                   6.7066                  -1.8581                  -0.6601 
 #>     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] 
-#>                 -0.03172                  7.11601                  1.42083                 -3.68070 
+#>                   0.6155                   2.5157                  -1.9468                   1.7204 
 #>  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] 
-#>                  0.95608                 -2.40947                 -5.04087                  3.05738 
+#>                   2.2534                  -9.6038                  -0.3126                  -6.2050 
 #>   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] 
-#>                  0.21746                  1.83026                 -0.60600                 -0.31169 
+#>                   2.4447                  -1.4554                  -1.5828                  -0.8574 
 #>    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] 
-#>                  0.83138                  0.84695                 -0.97275                 -1.35089 
+#>                  -2.7643                   1.8458                   2.0323                   1.1208 
 #>   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] 
-#>                  0.07635                  0.88188                  1.05116                 -3.38710 
+#>                  -1.5033                   1.6646                  -0.7995                   4.4897 
 #>    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] 
-#>                  3.26742                 -1.50049                 -0.24540                 -2.44569 
+#>                  -1.1198                  -2.5404                  -0.6823                   3.1776 
 #> beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] 
-#>                 -0.11416                 -0.91559                 -3.20781                  1.43832 
+#>                   5.9333                   0.5739                  -0.7749                  -2.2420 
 #> beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] 
-#>                  1.07921                 -0.43506 
+#>                   0.8266                   2.8261 
 #> 
 #> 
 #> [[3]]
@@ -509,38 +509,38 @@ codamcmc_beta <- codamcmc[, grep("^beta", colnames(codamcmc[[1]])), drop=F]
 #> Fraction in 2nd window = 0.5 
 #> 
 #>     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] 
-#>                  -3.8099                  12.1602                   1.9100                   6.2279 
+#>                  0.66027                 -1.06463                 -0.75238                 -0.17925 
 #>  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] 
-#>                   1.2763                  -5.3476                   1.3471                  -2.3916 
+#>                 -3.30334                  0.18480                  1.56080                  2.17033 
 #>     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] 
-#>                   0.3231                  -7.4111                   0.0340                  -0.8762 
+#>                  3.53622                  1.35728                 -2.38924                 -2.10867 
 #>  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] 
-#>                  -1.5065                   4.4411                   0.5939                   1.4153 
+#>                 -3.64879                 -1.08838                  3.97638                  0.30165 
 #>   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] 
-#>                   0.7127                  -0.3596                  -0.9106                   0.1012 
+#>                  1.24953                  0.01042                 -0.91005                 -0.48872 
 #>    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] 
-#>                  -1.7113                   0.7156                  -0.3397                   2.8805 
+#>                  1.13706                  3.82632                 -0.39294                 -3.11308 
 #>   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] 
-#>                   0.9241                   0.7487                  -1.1045                   0.9890 
+#>                 -0.12503                 -0.46957                 -0.75448                  2.01511 
 #>    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] 
-#>                   2.1960                  -2.8911                  -2.9795                   1.2203 
+#>                  0.64312                 -4.15267                 -1.78595                  3.21238 
 #> beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] 
-#>                  -3.6255                  -0.5772                   1.6739                   3.4561 
+#>                 -2.38844                  0.47445                  2.04090                 -0.17013 
 #> beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] 
-#>                   0.5530                  -1.4280
+#>                 -3.00462                 -0.91938
 codamcmc_ord <- codamcmc[, grep("^c_ord", colnames(codamcmc[[1]])), drop=F]
 (gel <- coda::gelman.diag(codamcmc_ord))
 #> Potential scale reduction factors:
 #> 
 #>                       Point est. Upper C.I.
-#> c_ord_ord_edema(1)[1]       1.10       1.31
-#> c_ord_ord_edema(1)[2]       1.10       1.30
-#> c_ord_ord_edema(2)[1]       1.04       1.14
-#> c_ord_ord_edema(2)[2]       1.06       1.18
+#> c_ord_ord_edema(1)[1]       1.04       1.07
+#> c_ord_ord_edema(1)[2]       1.03       1.05
+#> c_ord_ord_edema(2)[1]       1.03       1.09
+#> c_ord_ord_edema(2)[2]       1.05       1.15
 #> 
 #> Multivariate psrf
 #> 
-#> 1.09
+#> 1.07
 (gew <- coda::geweke.diag(codamcmc_ord))
 #> [[1]]
 #> 
@@ -548,7 +548,7 @@ codamcmc_ord <- codamcmc[, grep("^c_ord", colnames(codamcmc[[1]])), drop=F]
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               -0.3923               -0.1194                1.9702                2.0777 
+#>                -2.203                -1.664                 2.190                 1.757 
 #> 
 #> 
 #> [[2]]
@@ -557,7 +557,7 @@ codamcmc_ord <- codamcmc[, grep("^c_ord", colnames(codamcmc[[1]])), drop=F]
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               -1.4495               -1.7217                0.7064                1.0178 
+#>                0.3019                0.3341                1.5267                0.8795 
 #> 
 #> 
 #> [[3]]
@@ -566,20 +566,20 @@ codamcmc_ord <- codamcmc[, grep("^c_ord", colnames(codamcmc[[1]])), drop=F]
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               0.77507               0.71795               0.02035              -0.42014
+#>                0.8728                1.3313               -2.3855               -3.1614
 codamcmc_sdSigma <- codamcmc[, grep("^sdSigma", colnames(codamcmc[[1]])), drop=F]
 (gel <- coda::gelman.diag(codamcmc_ord))
 #> Potential scale reduction factors:
 #> 
 #>                       Point est. Upper C.I.
-#> c_ord_ord_edema(1)[1]       1.10       1.31
-#> c_ord_ord_edema(1)[2]       1.10       1.30
-#> c_ord_ord_edema(2)[1]       1.04       1.14
-#> c_ord_ord_edema(2)[2]       1.06       1.18
+#> c_ord_ord_edema(1)[1]       1.04       1.07
+#> c_ord_ord_edema(1)[2]       1.03       1.05
+#> c_ord_ord_edema(2)[1]       1.03       1.09
+#> c_ord_ord_edema(2)[2]       1.05       1.15
 #> 
 #> Multivariate psrf
 #> 
-#> 1.09
+#> 1.07
 (gew <- coda::geweke.diag(codamcmc_ord))
 #> [[1]]
 #> 
@@ -587,7 +587,7 @@ codamcmc_sdSigma <- codamcmc[, grep("^sdSigma", colnames(codamcmc[[1]])), drop=F
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               -0.3923               -0.1194                1.9702                2.0777 
+#>                -2.203                -1.664                 2.190                 1.757 
 #> 
 #> 
 #> [[2]]
@@ -596,7 +596,7 @@ codamcmc_sdSigma <- codamcmc[, grep("^sdSigma", colnames(codamcmc[[1]])), drop=F
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               -1.4495               -1.7217                0.7064                1.0178 
+#>                0.3019                0.3341                1.5267                0.8795 
 #> 
 #> 
 #> [[3]]
@@ -605,20 +605,20 @@ codamcmc_sdSigma <- codamcmc[, grep("^sdSigma", colnames(codamcmc[[1]])), drop=F
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               0.77507               0.71795               0.02035              -0.42014
+#>                0.8728                1.3313               -2.3855               -3.1614
 codamcmc_corSigma <- codamcmc[, grep("^corSigma", colnames(codamcmc[[1]])), drop=F]
 (gel <- coda::gelman.diag(codamcmc_ord))
 #> Potential scale reduction factors:
 #> 
 #>                       Point est. Upper C.I.
-#> c_ord_ord_edema(1)[1]       1.10       1.31
-#> c_ord_ord_edema(1)[2]       1.10       1.30
-#> c_ord_ord_edema(2)[1]       1.04       1.14
-#> c_ord_ord_edema(2)[2]       1.06       1.18
+#> c_ord_ord_edema(1)[1]       1.04       1.07
+#> c_ord_ord_edema(1)[2]       1.03       1.05
+#> c_ord_ord_edema(2)[1]       1.03       1.09
+#> c_ord_ord_edema(2)[2]       1.05       1.15
 #> 
 #> Multivariate psrf
 #> 
-#> 1.09
+#> 1.07
 (gew <- coda::geweke.diag(codamcmc_ord))
 #> [[1]]
 #> 
@@ -626,7 +626,7 @@ codamcmc_corSigma <- codamcmc[, grep("^corSigma", colnames(codamcmc[[1]])), drop
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               -0.3923               -0.1194                1.9702                2.0777 
+#>                -2.203                -1.664                 2.190                 1.757 
 #> 
 #> 
 #> [[2]]
@@ -635,7 +635,7 @@ codamcmc_corSigma <- codamcmc[, grep("^corSigma", colnames(codamcmc[[1]])), drop
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               -1.4495               -1.7217                0.7064                1.0178 
+#>                0.3019                0.3341                1.5267                0.8795 
 #> 
 #> 
 #> [[3]]
@@ -644,7 +644,7 @@ codamcmc_corSigma <- codamcmc[, grep("^corSigma", colnames(codamcmc[[1]])), drop
 #> Fraction in 2nd window = 0.5 
 #> 
 #> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] 
-#>               0.77507               0.71795               0.02035              -0.42014
+#>                0.8728                1.3313               -2.3855               -3.1614
 ```
 
 We then continue to assess convergence and inspect some trace plots:
@@ -726,17 +726,17 @@ print(mcmc_pp_summary, which = "latent_param", pattern = "^naY")
 #> -----------------------------------------------------------------------
 #> Latent variables:
 #>                Observation 2.5% 25% 50%   Mean 75% 97.5%
-#> naY_spiders[1]  52, id=113    0   1   1 0.9305   1     1
-#> naY_spiders[2] 188, id=152    0   0   0 0.1735   0     1
-#> naY_spiders[3] 399, id=215    0   0   1 0.5815   1     1
-#> naY_spiders[4] 683, id=311    0   0   0 0.1010   0     1
-#> naY_spiders[5]  771, id=53    0   0   1 0.5490   1     1
-#> naY_hepato[1]   52, id=113    0   1   1 0.9000   1     1
-#> naY_hepato[2]  188, id=152    0   1   1 0.8845   1     1
-#> naY_hepato[3]  399, id=215    0   1   1 0.8680   1     1
-#> naY_hepato[4]  641, id=298    0   1   1 0.8155   1     1
-#> naY_hepato[5]  683, id=311    0   0   0 0.1775   0     1
-#> naY_hepato[6]   771, id=53    0   1   1 0.9610   1     1
+#> naY_spiders[1]  52, id=113    0   1   1 0.9185   1     1
+#> naY_spiders[2] 188, id=152    0   0   0 0.1515   0     1
+#> naY_spiders[3] 399, id=215    0   0   1 0.5565   1     1
+#> naY_spiders[4] 683, id=311    0   0   0 0.1060   0     1
+#> naY_spiders[5]  771, id=53    0   0   1 0.5235   1     1
+#> naY_hepato[1]   52, id=113    0   1   1 0.8730   1     1
+#> naY_hepato[2]  188, id=152    0   1   1 0.9065   1     1
+#> naY_hepato[3]  399, id=215    0   1   1 0.8490   1     1
+#> naY_hepato[4]  641, id=298    0   1   1 0.8390   1     1
+#> naY_hepato[5]  683, id=311    0   0   0 0.1945   0     1
+#> naY_hepato[6]   771, id=53    0   1   1 0.9550   1     1
 print(mcmc_pp_summary, which = "clust_param", chain = 1:nchains)
 #> -----------------------------------------------------------------------
 #> Chain 1
@@ -747,9 +747,9 @@ print(mcmc_pp_summary, which = "clust_param", chain = 1:nchains)
 #> Clustering-related parameters:
 #>         2.5%    25%    50%   Mean    75%  97.5%
 #> Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000
-#> e0    1.3397 2.8735 3.9930 4.3098 5.3546 9.3426
-#> w(1)  0.3028 0.3521 0.3766 0.3772 0.4037 0.4503
-#> w(2)  0.5497 0.5963 0.6234 0.6228 0.6479 0.6972
+#> e0    1.2496 2.7951 3.9967 4.2009 5.2579 8.7748
+#> w(1)  0.2972 0.3442 0.3687 0.3686 0.3938 0.4384
+#> w(2)  0.5616 0.6062 0.6313 0.6314 0.6558 0.7028
 #> 
 #> -----------------------------------------------------------------------
 #> Chain 2
@@ -760,9 +760,9 @@ print(mcmc_pp_summary, which = "clust_param", chain = 1:nchains)
 #> Clustering-related parameters:
 #>         2.5%    25%    50%   Mean    75%  97.5%
 #> Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000
-#> e0    1.2379 2.7693 3.9165 4.2272 5.2129 9.3741
-#> w(1)  0.3184 0.3589 0.3815 0.3832 0.4071 0.4597
-#> w(2)  0.5403 0.5929 0.6185 0.6168 0.6411 0.6816
+#> e0    1.3026 2.8441 4.0179 4.2935 5.4583 8.6758
+#> w(1)  0.3102 0.3567 0.3813 0.3824 0.4067 0.4555
+#> w(2)  0.5445 0.5933 0.6187 0.6176 0.6433 0.6898
 #> 
 #> -----------------------------------------------------------------------
 #> Chain 3
@@ -773,9 +773,9 @@ print(mcmc_pp_summary, which = "clust_param", chain = 1:nchains)
 #> Clustering-related parameters:
 #>         2.5%    25%    50%   Mean    75%  97.5%
 #> Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000
-#> e0    1.2908 2.8326 4.0023 4.3330 5.4359 9.2678
-#> w(1)  0.3421 0.3819 0.4061 0.4069 0.4315 0.4766
-#> w(2)  0.5234 0.5685 0.5939 0.5931 0.6181 0.6579
+#> e0    1.2621 2.9860 4.2247 4.4355 5.6023 9.0841
+#> w(1)  0.3192 0.3619 0.3877 0.3888 0.4141 0.4647
+#> w(2)  0.5353 0.5859 0.6123 0.6112 0.6381 0.6808
 print(mcmc_pp_summary, which = "group_param",
       pattern = "beta_num_.*2]$", chains = 1:nchains)
 #> -----------------------------------------------------------------------
@@ -785,14 +785,14 @@ print(mcmc_pp_summary, which = "group_param",
 #> Summary of the parameter estimates
 #> -----------------------------------------------------------------------
 #> Parameters specific for cluster g=1:
-#>                         Effect     2.5%      25%      50%     Mean      75%    97.5%
-#> beta_num_lbili(1)[2]      time  0.11375  0.16410  0.19139  0.19235  0.22051  0.27171
-#> beta_num_lalbumin(1)[2]   time -0.04589 -0.03447 -0.02803 -0.02787 -0.02164 -0.00933
+#>                         Effect     2.5%      25%      50%     Mean      75%     97.5%
+#> beta_num_lbili(1)[2]      time  0.11169  0.16167  0.18728  0.18884  0.21753  0.267983
+#> beta_num_lalbumin(1)[2]   time -0.04666 -0.03436 -0.02811 -0.02778 -0.02155 -0.007137
 #> 
 #> Parameters specific for cluster g=2:
-#>                         Effect      2.5%      25%      50%     Mean      75%     97.5%
-#> beta_num_lbili(2)[2]      time  0.008018  0.02846  0.03935  0.03972  0.05101  0.071338
-#> beta_num_lalbumin(2)[2]   time -0.023836 -0.01833 -0.01541 -0.01547 -0.01251 -0.007576
+#>                         Effect     2.5%      25%      50%     Mean      75%    97.5%
+#> beta_num_lbili(2)[2]      time  0.01276  0.03158  0.04288  0.04328  0.05443  0.07588
+#> beta_num_lalbumin(2)[2]   time -0.02430 -0.01878 -0.01585 -0.01584 -0.01294 -0.00742
 #> 
 #> -----------------------------------------------------------------------
 #> Chain 2
@@ -801,14 +801,14 @@ print(mcmc_pp_summary, which = "group_param",
 #> Summary of the parameter estimates
 #> -----------------------------------------------------------------------
 #> Parameters specific for cluster g=1:
-#>                         Effect     2.5%      25%      50%     Mean      75%    97.5%
-#> beta_num_lbili(1)[2]      time  0.11743  0.16842  0.19308  0.19394  0.21979  0.27468
-#> beta_num_lalbumin(1)[2]   time -0.04791 -0.03467 -0.02832 -0.02839 -0.02196 -0.01041
+#>                         Effect     2.5%      25%     50%     Mean     75%  97.5%
+#> beta_num_lbili(1)[2]      time  0.11739  0.16904  0.1953  0.19574  0.2226  0.274
+#> beta_num_lalbumin(1)[2]   time -0.04797 -0.03504 -0.0287 -0.02884 -0.0225 -0.011
 #> 
 #> Parameters specific for cluster g=2:
 #>                         Effect      2.5%      25%      50%     Mean      75%     97.5%
-#> beta_num_lbili(2)[2]      time  0.007254  0.02645  0.03719  0.03712  0.04744  0.066523
-#> beta_num_lalbumin(2)[2]   time -0.023797 -0.01825 -0.01529 -0.01520 -0.01220 -0.006373
+#> beta_num_lbili(2)[2]      time  0.003471  0.02591  0.03700  0.03676  0.04776  0.068655
+#> beta_num_lalbumin(2)[2]   time -0.023603 -0.01798 -0.01521 -0.01505 -0.01205 -0.006636
 #> 
 #> -----------------------------------------------------------------------
 #> Chain 3
@@ -817,14 +817,14 @@ print(mcmc_pp_summary, which = "group_param",
 #> Summary of the parameter estimates
 #> -----------------------------------------------------------------------
 #> Parameters specific for cluster g=1:
-#>                         Effect     2.5%      25%      50%     Mean      75%     97.5%
-#> beta_num_lbili(1)[2]      time  0.12370  0.17244  0.19958  0.19830  0.22342  0.272403
-#> beta_num_lalbumin(1)[2]   time -0.04396 -0.03274 -0.02656 -0.02653 -0.02037 -0.008896
+#>                         Effect     2.5%      25%      50%     Mean      75%   97.5%
+#> beta_num_lbili(1)[2]      time  0.12709  0.17474  0.20080  0.20094  0.22695  0.2785
+#> beta_num_lalbumin(1)[2]   time -0.04963 -0.03651 -0.03011 -0.03029 -0.02385 -0.0120
 #> 
 #> Parameters specific for cluster g=2:
-#>                         Effect      2.5%      25%      50%     Mean      75%     97.5%
-#> beta_num_lbili(2)[2]      time -0.003862  0.01997  0.03084  0.03039  0.04172  0.062995
-#> beta_num_lalbumin(2)[2]   time -0.025127 -0.01938 -0.01623 -0.01636 -0.01326 -0.007937
+#>                         Effect       2.5%      25%      50%     Mean      75%     97.5%
+#> beta_num_lbili(2)[2]      time  0.0002211  0.02037  0.03132  0.03145  0.04148  0.062538
+#> beta_num_lalbumin(2)[2]   time -0.0229264 -0.01735 -0.01458 -0.01445 -0.01149 -0.005845
 ```
 
 We classify subjects based on chain `ch =` 1 of the fitted model:
@@ -860,11 +860,11 @@ clustering_counts <- table(clustering$Uclustering)
 clustering_counts
 #> 
 #>   1   2 
-#>  93 167
+#>  91 169
 prop.table(clustering_counts)
 #> 
-#>      1      2 
-#> 0.3577 0.6423
+#>    1    2 
+#> 0.35 0.65
 
 fit <- survfit(Surv((fu.days - 910) / 365.24, status == 2) ~ Uclustering,
                data = clustering)
