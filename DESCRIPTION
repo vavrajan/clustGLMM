@@ -21,5 +21,5 @@ URL: https://vavrajan.github.io/clustGLMM/
 BugReports: https://github.com/vavrajan/clustGLMM/issues
 Imports: coda, colorspace, gaussquad, graphics, grDevices, HDInterval, MASS, methods, mvtnorm, nnet, RcppHungarian, splines, stats, utils
 Depends: R (>= 4.0.0)
-Suggests: knitr, rmarkdown, bookdown, kableExtra, dplyr, DiagrammeR, DiagrammeRsvg, rsvg, mclust, testthat, survival (>= 3.0.0)
+Suggests: knitr, rmarkdown, bookdown, kableExtra, dplyr, DiagrammeR, DiagrammeRsvg, rsvg, mclust, testthat, survival, mixAK (>= 3.0.0)
 VignetteBuilder: knitr
