@@ -3,7 +3,7 @@ title: "PBC analysis using clustGLMM"
 author: "Jan Vávra, Bettina Grün, Gertraud Malsiner-Walli, Arnošt Komárek"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
-bibliography: "../RJ-clustGLMM/RJ-clustGLMM.bib"
+bibliography: "clustGLMM.bib"
 vignette: >
   %\VignetteIndexEntry{PBC analysis using clustGLMM}
   %\VignetteEngine{knitr::rmarkdown}
@@ -357,7 +357,7 @@ clustering_counts <- table(clustering$Uclustering)
 clustering_counts
 prop.table(clustering_counts)
 
-fit <- survfit(Surv((fu.days - 910) / 365.25, status == 2) ~ Uclustering,
+fit <- survfit(Surv((fu.days - 910) / 365.24, status == 2) ~ Uclustering,
                data = clustering)
 plot(fit, col = rainbow_hcl(2, c = 80, l = 70, alpha = 0.7),
      xlab = "Follow-up period after day 910 [years]",
