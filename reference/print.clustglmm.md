@@ -107,15 +107,15 @@ formula
 #> $ynum
 #> $ynum$fixed
 #> ~f
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ynum$group
 #> ~x
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ynum$random
 #> ~1
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ynum$offset
 #> [1] ""
@@ -124,15 +124,15 @@ formula
 #> $ypoi
 #> $ypoi$fixed
 #> ~f
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ypoi$group
 #> ~x
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ypoi$random
 #> ~1
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ypoi$offset
 #> [1] ""
@@ -141,15 +141,15 @@ formula
 #> $ybin
 #> $ybin$fixed
 #> ~f
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ybin$group
 #> ~x
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ybin$random
 #> ~1
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ybin$offset
 #> [1] ""
@@ -158,15 +158,15 @@ formula
 #> $yord
 #> $yord$fixed
 #> ~f
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $yord$group
 #> ~x
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $yord$random
 #> ~1
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $yord$offset
 #> [1] ""
@@ -175,15 +175,15 @@ formula
 #> $ycat
 #> $ycat$fixed
 #> ~f
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ycat$group
 #> ~x
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ycat$random
 #> ~1
-#> <environment: 0x60a4c30fc8f8>
+#> <environment: 0x603921486018>
 #> 
 #> $ycat$offset
 #> [1] ""

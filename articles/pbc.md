@@ -866,7 +866,7 @@ prop.table(clustering_counts)
 #>      1      2 
 #> 0.3577 0.6423
 
-fit <- survfit(Surv((fu.days - 910) / 365.25, status == 2) ~ Uclustering,
+fit <- survfit(Surv((fu.days - 910) / 365.24, status == 2) ~ Uclustering,
                data = clustering)
 plot(fit, col = rainbow_hcl(2, c = 80, l = 70, alpha = 0.7),
      xlab = "Follow-up period after day 910 [years]",
