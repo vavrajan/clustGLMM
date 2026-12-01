@@ -324,7 +324,7 @@ We also inspect the summary of the fitted model based on the MCMC draws:
 
 ```{r summary}
 mcmc_pp_summary <- summary(mcmc_pp, thin = 5)
-print(sum_mcmc, which = "latent_param", pattern = "^naY")
+print(mcmc_pp_summary, which = "latent_param", pattern = "^naY")
 print(mcmc_pp_summary, which = "clust_param", chain = 1:nchains)
 print(mcmc_pp_summary, which = "group_param",
       pattern = "beta_num_.*2]$", chains = 1:nchains)
