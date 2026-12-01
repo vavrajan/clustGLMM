@@ -40,7 +40,7 @@ The sequential PBC data can be found as `pbcseq` in package
 first 910 days (2.5 years). This subset was also considered in
 @KomarekKomarkovaJSS14mixAK and is contained in the dataset `PBC910`
 in package `mixAK`.  Because we need more columns than `PBC910`
-provides we create our data from objet `pbcseq` but take only the same
+provides we create our data from object `pbcseq` but take only the same
 rows as `PBC910`.
 
 ```{r pbc-data}
