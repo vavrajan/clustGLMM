@@ -172,7 +172,7 @@ standardization of covariates and outcomes to ensure that priors are
 truly non-informative.  We run three randomly initialized chains for
 initial 1000 iterations.
 
-```{r clustGLMM-burnin}
+```{r clustGLMM-burnin, echo = TRUE, eval = TRUE}
 G <- 2
 nchains <- 3
 set.seed(12345678)
@@ -181,6 +181,24 @@ mcmc_burnin <- clustGLMM(formula = formula, id = "id", family = family, data = d
                          varying = varying, save = save, tuning = tuning, param = param,
                          standardize = TRUE)
 ```
+
+```{r clustGLMM-burnin-loadsave, echo = FALSE, eval = FALSE}
+G <- 2
+nchains <- 3
+
+if(file.exists("pbc_burnin.rda")){
+  load(file = "pbc_burnin.rda")
+}else{
+  set.seed(12345678)
+  mcmc_burnin <- clustGLMM(formula = formula, id = "id", family = family, data = data,
+                           G = G, nchains = nchains, iter = 1000, 
+                           varying = varying, save = save, tuning = tuning, param = param,
+                           standardize = TRUE)
+  save(mcmc_burnin, file = "pbc_burnin.rda")
+}
+```
+
+
 
 The default `plot` output informs us about the evolution of number of
 patients within each cluster separately for the three chains:
@@ -214,13 +232,27 @@ We continue to sample from the initial values set to
 `mcmc_burnin$last` and sample $2\,000$ iterations using the new tuning
 setting.
 
-```{r clustGLMM-burnin2}
+```{r clustGLMM-burnin2, echo = TRUE, eval = TRUE}
 set.seed(12345678)
 mcmc_burnin2 <- clustGLMM(formula = formula, id = "id", family = family, data = data,
                           G = G, nchains = nchains, iter = 2000, 
                           inits = mcmc_burnin$last,
                           varying = varying, save = save, tuning = tuning, param = param,
                           standardize = TRUE)
+```
+
+```{r clustGLMM-burnin2-loadsave, echo = FALSE, eval = FALSE}
+if(file.exists("pbc_burnin2.rda")){
+  load(file = "pbc_burnin2.rda")
+}else{
+  set.seed(12345678)
+  mcmc_burnin2 <- clustGLMM(formula = formula, id = "id", family = family, data = data,
+                            G = G, nchains = nchains, iter = 2000, 
+                            inits = mcmc_burnin$last,
+                            varying = varying, save = save, tuning = tuning, param = param,
+                            standardize = TRUE)
+  save(mcmc_burnin2, file = "pbc_burnin2.rda")
+}
 ```
 
 We explore again the acceptance rates obtained after chaing the tuning
@@ -239,12 +271,26 @@ plot(mcmc_burnin2)
 We continue to sample further $10\,000$ iterations starting from the
 last draw.
 
-```{r clustGLMM}
+```{r clustGLMM, echo = TRUE, eval = TRUE}
 mcmc <- clustGLMM(formula = formula, id = "id", family = family, data = data,
                   G = G, nchains = nchains, iter = 10000, 
                   inits = mcmc_burnin2$last,
                   varying = varying, save = save, tuning = tuning, param = param, 
                   standardize = TRUE)
+```
+
+```{r clustGLMM-loadsave, echo = FALSE, eval = FALSE}
+if(file.exists("pbc_mcmc.rda")){
+  load(file = "pbc_mcmc.rda")
+}else{
+  set.seed(12345678)
+  mcmc <- clustGLMM(formula = formula, id = "id", family = family, data = data,
+                  G = G, nchains = nchains, iter = 10000, 
+                  inits = mcmc_burnin2$last,
+                  varying = varying, save = save, tuning = tuning, param = param, 
+                  standardize = TRUE)
+  save(mcmc, file = "pbc_mcmc.rda")
+}
 ```
 
 We inspect again trace plots. First we inspect the log-likelihood
