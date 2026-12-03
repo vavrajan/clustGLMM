@@ -19,7 +19,7 @@ options(width = 104, digits = 4)
 ```
 
 In this vignette we analyze the PBC data using package **clustGLMM**
-assuming that the number of clusters is known.  This dataset has been
+assuming that the number of clusters is known. This dataset has been
 analyzed in @KomarekKomarkovaJSS14mixAK and @Vavra-etal2024 using
 mixtures of GLMMs and both indicated the presence of two clusters.  We
 thus fit two groups specifying the mixture model fitted also in
