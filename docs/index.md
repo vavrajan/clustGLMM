@@ -29,10 +29,8 @@ The stable version of `clustGLMM` is available on
 [CRAN](https://CRAN.R-project.org/package=clustGLMM) and can be
 installed using:
 
-``` r
-
-install.packages("clustGLMM")
-```
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"clustGLMM"``)`
 
 ## License
 
@@ -43,82 +41,66 @@ The package is available under the [General Public License version
 
 Package and data can be loaded via:
 
-``` r
-
-library("clustGLMM")
-data("psurvey", package = "clustGLMM")
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`"clustGLMM"`](https://vavrajan.github.io/clustGLMM/)`)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"psurvey"``, package ``=`` ``"clustGLMM"``)`
 
 First, the inputs are prepared:
 
-``` r
-
-family <- c(income = "num", ntrips = "poi", satisfaction = "ord") 
-formula <- list()
-formula[["income"]] <- list(fixed = ~ 0, group = ~ age + I(age^2), random = ~ 1)
-for (y in c("ntrips", "satisfaction")) {
-  formula[[y]] <- list(fixed = ~ 0, group = ~ age, random = ~ 1)
-}
-varying <- default_varying(prec_num = FALSE)
-param <- default_param(prec_num_rte = 15, e0_rte = 200)  
-```
+\
+`family`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``income ``=`` ``"num"``, ntrips ``=`` ``"poi"``, satisfaction ``=`` ``"ord"``)`` `\
+`formula`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+`formula``[[``"income"``]``]`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``fixed ``=`` ``~`` ``0``, group ``=`` ``~`` ``age`` ``+`` `[`I`](https://rdrr.io/r/base/AsIs.html)`(``age``^``2``)``, random ``=`` ``~`` ``1``)`\
+`for`` ``(``y`` ``in`` `[`c`](https://rdrr.io/r/base/c.html)`(``"ntrips"``, ``"satisfaction"``)``)`` ``{`\
+`  ``formula``[[``y``]``]`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``fixed ``=`` ``~`` ``0``, group ``=`` ``~`` ``age``, random ``=`` ``~`` ``1``)`\
+`}`\
+`varying`` ``<-`` `[`default_varying`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``prec_num ``=`` ``FALSE``)`\
+`param`` ``<-`` `[`default_param`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``prec_num_rte ``=`` ``15``, e0_rte ``=`` ``200``)``  `
 
 Then, MCMC sampling is performed:
 
-``` r
-
-set.seed(12345678)
-mcmc_burnin <- clustGLMM(formula, id = "i", family, data = psurvey, G = 10, 
-                         varying = varying, param = param, iter = 1000)
-```
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345678``)`\
+`mcmc_burnin`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula``, id ``=`` ``"i"``, ``family``, data ``=`` ``psurvey``, G ``=`` ``10``, `\
+`                         varying ``=`` ``varying``, param ``=`` ``param``, iter ``=`` ``1000``)`
 
 To assess convergence, the occupance numbers of the components over the
 iterations is inspected:
 
-``` r
-
-plot(mcmc_burnin, ng_trace_chain_split = FALSE)
-```
+\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc_burnin``, ng_trace_chain_split ``=`` ``FALSE``)`
 
 ![](reference/figures/README-inspect_burnin-1.png)
 
 The tuning parameters are changed before continuing the MCMC sampling to
 reduce acceptance rates:
 
-``` r
-
-tuning <- default_tuning(const_proposal_e0 = 4.5, const_proposal_beta_poi = 2,  
-  const_proposal_beta_ord = 4, const_proposal_a_ord = 2.2, const_proposal_b = 1.5)
-```
+\
+`tuning`` ``<-`` `[`default_tuning`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``const_proposal_e0 ``=`` ``4.5``, const_proposal_beta_poi ``=`` ``2``,  `\
+`  const_proposal_beta_ord ``=`` ``4``, const_proposal_a_ord ``=`` ``2.2``, const_proposal_b ``=`` ``1.5``)`
 
 Then, MCMC sampling is continued:
 
-``` r
-
-set.seed(1234)
-mcmc <- clustGLMM(formula, id = "i", family, data = psurvey, G = 10, 
-                  varying = varying, param = param, iter = 1000, 
-                  inits = mcmc_burnin$last)
-```
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``1234``)`\
+`mcmc`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula``, id ``=`` ``"i"``, ``family``, data ``=`` ``psurvey``, G ``=`` ``10``, `\
+`                  varying ``=`` ``varying``, param ``=`` ``param``, iter ``=`` ``1000``, `\
+`                  inits ``=`` ``mcmc_burnin``$``last``)`
 
 Again visual diagnostics are inspected to assess convergence:
 
-``` r
-
-par(mfrow = c(1, 2))
-plot(mcmc, ng_trace_chain_split = TRUE, setparmfrow = FALSE)
-plot(mcmc, what = "prec_num", yspec = "income", setparmfrow = FALSE)
-```
+\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``)``)`\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc``, ng_trace_chain_split ``=`` ``TRUE``, setparmfrow ``=`` ``FALSE``)`\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc``, what ``=`` ``"prec_num"``, yspec ``=`` ``"income"``, setparmfrow ``=`` ``FALSE``)`
 
 ![](reference/figures/README-diagnostics-1.png)
 
 Post-processing is performed to obtain an identified model:
 
-``` r
-
-set.seed(123456)
-(mcmc_pp <- post_processing(mcmc))
-```
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``123456``)`\
+`(``mcmc_pp`` ``<-`` `[`post_processing`](https://vavrajan.github.io/clustGLMM/reference/post_processing.md)`(``mcmc``)``)`
 
 ``` R
 ## ###------------------------------------------###
@@ -140,11 +122,9 @@ The posterior distribution of the parameters can be inspected, e.g., the
 parameters of cluster 1 corresponding to the dependent variable
 `ntrips`:
 
-``` r
-
-sum_mcmc <- summary(mcmc_pp, burnin = 0, thin = 1)
-print(sum_mcmc, which = "group_param", clusters = 1, pattern = "ntrips")
-```
+\
+`sum_mcmc`` ``<-`` `[`summary`](https://rdrr.io/r/base/summary.html)`(``mcmc_pp``, burnin ``=`` ``0``, thin ``=`` ``1``)`\
+[`print`](https://rdrr.io/r/base/print.html)`(``sum_mcmc``, which ``=`` ``"group_param"``, clusters ``=`` ``1``, pattern ``=`` ``"ntrips"``)`
 
 ``` R
 ## -----------------------------------------------------------------------
@@ -164,10 +144,8 @@ print(sum_mcmc, which = "group_param", clusters = 1, pattern = "ntrips")
 
 The clustering solution can also be inspected:
 
-``` r
-
-print(mcmc_pp, which = "clustering")
-```
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``mcmc_pp``, which ``=`` ``"clustering"``)`
 
 ``` R
 ## ## Clustering based on sampled indicators:
@@ -187,16 +165,14 @@ print(mcmc_pp, which = "clustering")
 The data is plotted using the identified clustering to cluster the
 observations:
 
-``` r
-
-psurvey$Uclustering <- mcmc_pp$clustering[psurvey$i, 1]
-par(mar = c(4, 4, 1, 0.5), mfrow = c(1, 3))
-plot_num_vs_x_grouped(psurvey, "income", x = "age",  id = "i", group = "Uclustering",
-                      add_lowess = TRUE, legend_placement = "topleft")
-plot_num_vs_x_grouped(psurvey, "ntrips", x = "age",  id = "i", group = "Uclustering",
-                      add_lowess = TRUE, legend_placement = "topleft")
-plot_cat_vs_x_grouped(psurvey, "satisfaction", x = "age", group = "Uclustering")
-```
+\
+`psurvey``$``Uclustering`` ``<-`` ``mcmc_pp``$``clustering``[``psurvey``$``i``, ``1``]`\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``4``, ``1``, ``0.5``)``, mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``3``)``)`\
+[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"income"``, x ``=`` ``"age"``,  id ``=`` ``"i"``, group ``=`` ``"Uclustering"``,`\
+`                      add_lowess ``=`` ``TRUE``, legend_placement ``=`` ``"topleft"``)`\
+[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"ntrips"``, x ``=`` ``"age"``,  id ``=`` ``"i"``, group ``=`` ``"Uclustering"``,`\
+`                      add_lowess ``=`` ``TRUE``, legend_placement ``=`` ``"topleft"``)`\
+[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"satisfaction"``, x ``=`` ``"age"``, group ``=`` ``"Uclustering"``)`
 
 ![](reference/figures/README-visualization-1.png)
 

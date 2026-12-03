@@ -116,18 +116,4 @@ head(psurvey_latent)
 #> 4 1 4 3 3.083579 -0.3504447 0.1348468
 #> 5 1 5 3 3.083579 -0.3504447 0.1348468
 #> 6 1 6 3 3.083579 -0.3504447 0.1348468
-
-### Generate psurvey data
-set.seed(31415)
-n <- 500
-ldata <- generate_psurvey_data(n)
-psurvey1 <- ldata$data[,c("i", "j", "age", "income", "ntrips", "satisfaction")]
-psurvey_latent1 <- ldata$data[,c("i", "j", "g", "b_num", "b_poi", "b_ord")]
-
-data("psurvey", package = "clustGLMM")
-data("psurvey_latent", package = "clustGLMM")
-all.equal(psurvey, psurvey1)
-#> [1] TRUE
-all.equal(psurvey_latent, psurvey_latent1)
-#> [1] TRUE
 ```

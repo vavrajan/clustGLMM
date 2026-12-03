@@ -19,14 +19,14 @@ investigate convergence, identify cluster distributions and classify
 ## Introduction
 
 Clustering longitudinal multivariate data is a key task in many fields,
-including medicine, psychology, and the social sciences, where repeated
-measurements of heterogeneous types are commonly collected for
-individuals. These data usually consist of a combination of continuous,
-count, binary, ordinal, and nominal outcome variables which are
-predicted through explanatory variables. Modeling such data structures
-in a clustering context using a multivariate regression setup requires
-the flexibility to jointly account for individual random effects and
-group-specific heterogeneity.
+including medicine, psychology, and the social sciences, when repeated
+measurements of heterogeneous types are collected for individuals. These
+data usually consist of a combination of continuous, count, binary,
+ordinal, and nominal outcome variables which are predicted through
+explanatory variables. Modeling such data structures in a clustering
+context using a multivariate regression setup requires the flexibility
+to jointly account for individual random effects and group-specific
+heterogeneity.
 
 This indicates the need for a unified, flexible, and extensible
 implementation for clustering mixed-type longitudinal data within a
@@ -52,21 +52,23 @@ longitudinal data with mixed outcome types as described by Vávra et al.
 (2024). The package models the data using a mixture of generalized
 linear mixed models (GLMMs), allowing for a flexible specification of
 outcome distributions and random effects. Inference is performed via
-MCMC sampling, enabling a full posterior characterization of both, model
-parameters and latent cluster assignments.
+MCMC sampling and the outputs are compatible with package **coda**
+(Plummer et al. 2006), enabling a full posterior characterization of
+both, model parameters and latent cluster assignments.
 
-Package **clustGLMM** draws on principles from general-purpose Bayesian
-modeling tools such as **brms** (Bürkner 2017), which provides a
-high-level interface to Bayesian GLMMs via Stan (Stan Development Team
-2025) for MCMC sampling, and **coda** (Plummer et al. 2006) for MCMC
-output analysis. By focusing specifically on clustering, **clustGLMM**
-fills a gap between general-purpose Bayesian modeling tools and more
-specialized latent class or mixture modeling packages, offering a
-practical and extensible solution for researchers working with complex
-longitudinal data. In particular, a number of post-processing procedures
-are provided to inspect and assess the posterior MCMC draws, but also to
-identify cluster distributions and classify observations to allow for a
-convenient use in clustering applications.
+By focusing specifically on clustering, **clustGLMM** fills a gap
+between general-purpose Bayesian modeling tools and more specialized
+latent class or mixture modeling packages, offering a practical and
+extensible solution for researchers working with complex longitudinal
+data. In particular, a number of post-processing procedures are provided
+to inspect and assess the posterior MCMC draws, but also to identify
+cluster distributions and classify observations to allow for a
+convenient use in clustering applications. All computations and graphics
+in this paper have been done with **clustGLMM** version 1.1.0 and R
+version 4.6.2 using R Markdown. The newest release version of
+**clustGLMM** is always available from the Comprehensive R Archive
+Network (CRAN) at <https://CRAN.R-project.org/package=clustGLMM>, an
+up-to-date version of this paper is contained as a package vignette.
 
 ## Methodology
 
@@ -447,10 +449,9 @@ prior specification imposing a gamma prior on $`e_0`$, still in line
 with our sparse approach, i.e., putting a lot of mass at small values of
 $`e_0`$.
 
-We summarize our choices for the prior distributions in Table 
-@ref(tab:prior-table). This table also includes the default choices for
-the hyperparameters and indicates the names used in the **clustGLMM**
-package.
+We summarize our choices for the prior distributions in the table below.
+This table also includes the default choices for the hyperparameters and
+indicates the names used in the **clustGLMM** package.
 
 |  | Notation | Distribution | Hyperparameter | **clustGLMM** name | Note |
 |:---|:---|:---|:---|:---|:---|
@@ -658,9 +659,9 @@ approximations.
 
 In the following, we discuss the implementation of the methodology in
 package **clustGLMM** in more detail. An overview of the typical
-workflow and the key functions is given in
-Figure @ref(fig:workflow-diagram). In the following subsections we go
-through each of the steps and discuss it in detail.
+workflow and the key functions is given in the figure below. In the
+following subsections we go through each of the steps and discuss it in
+detail.
 
 ![Typical workflow with \*\*clustGLMM\*\* and key
 functions.](workflow-diagram.png)
@@ -978,11 +979,14 @@ achieved by adjusting these tuning parameters. However, a faster
 evaluation could also come at the cost of lower acceptance rates. We
 recommend to update the proposal distribution frequently when the
 stationary distribution has not been reached yet. The proposal
-distribution is scaled by `tuning$double$const_proposal_...` where `...`
-stands for any parameter updated via the M-H proposal. Similar to the
-prior hyperparameters, their value is fixed for every underlying
-parameter, e.g., one cannot set different values for two outcomes of the
-same type.
+distribution is scaled by `tuning$double$const_proposal_...` (where
+`...` stands for any parameter updated via the M-H proposal) to achieve
+the desired acceptance rate. Similar to the prior hyperparameters, their
+value is fixed for every underlying parameter, e.g., one cannot set
+different values for two outcomes of the same type. Similarly, there
+exist degrees of freedom `tuning$double$df_proposal_...` for
+multivariate Student-$`t`$ proposal distribution set to `Inf` by default
+(multivariate normal).
 
 Latent variables and model parameters are sampled in the following order
 (using either a Gibbs or M-H sampling step):
@@ -1074,6 +1078,11 @@ id-specific variables are also considered. We thus provide a set of
 plotting functions which provide diagnostic plots for selected specific
 individual parameters related to a given parameter name:
 
+- `plot_acceptance_param` - plots the cumulative mean of acceptance
+  probability for given model parameter sampled through M-H proposal,
+  use `plot_acceptance` for single block of parameters (fixed/group
+  effects for separate outcomes and random effects for all outcomes are
+  proposed jointly).
 - `plot_ACF_param` - plots the auto-correlation function (ACF), use
   `plot_ACF` for a single scalar parameter choice.
 - `plot_ECDF_param` - plots the empirical cumulative distribution
@@ -1118,8 +1127,11 @@ parameter), `yspec` (to which outcome it belongs), `gspec` (to which
 group it corresponds) and `dimspec` (the specific dimension). The
 `settings` matrix provides the information on what has to be supplied
 for which parameter. There is also the possibility to include a line in
-the plot indicating the true value of the parameter, if known. Table
-@ref(tab:settings-table) summarizes the key parameter attributes.
+the plot indicating the true value of the parameter, if known. Function
+[`plot_acceptance()`](https://vavrajan.github.io/clustGLMM/reference/plot_diagnostics.md)
+takes the whole name of the parameter block, see the plausible column
+names of the output `accept` within `clustglmmm` object. The table below
+summarizes the key parameter attributes.
 
 |              |   D | g   | y   | yd1 | yd2 | N   | P   | B   | O   | C   | sym | diag |
 |:-------------|----:|:----|:----|:----|:----|:----|:----|:----|:----|:----|:----|:-----|
@@ -1277,14 +1289,17 @@ cluster-invariant parameters (`"inv_param"`), clustering-related
 parameters (`"clust_param"`, i.e., `Gplus`, `e0` and the component
 sizes), latent variables (`"latent_param"`) and group-specific
 parameters (`"group_param"`, i.e., the cluster-specific regression
-coefficients). Users can specify the groups of parameters which should
-be printed via argument `which`. Argument `which` may specify several
-groups and also include `"mcmc"` (to obtain a chain overview) and
-`"clustering"` (to obtain a clustering overview). The summary of the
-clustering is based on `clustering` and `certainty` in the `"clustglmm"`
-object where all subjects are classified into the cluster with the
-highest certainty. In addition, the posterior distribution of the model
-parameters can also be explored visually using the `plot` method.
+coefficients). The summary table contains also a column with description
+of the effect name restricted to `max_nchar_details` characters. Users
+can specify the groups of parameters which should be printed via
+argument `which`. Argument `which` may specify several groups and also
+include `"mcmc"` (to obtain a chain overview), `"accept"` (acceptance
+summary) and `"clustering"` (to obtain a clustering overview). The
+summary of the clustering is based on `clustering` and `certainty` in
+the `"clustglmm"` object where all subjects are classified into the
+cluster with the highest certainty. In addition, the posterior
+distribution of the model parameters can also be explored visually using
+the `plot` method.
 
 We also provide functions for plotting the outcomes against one of the
 continuous covariates:
@@ -1294,7 +1309,7 @@ and
 The argument `group` specifies the name of a column in `data` which
 partitions the subjects into groups, e.g., the resulting clustering.
 Every cluster is plotted with one of the colors obtained with
-[`colorspace::rainbow_hcl()`](https://colorspace.R-Forge.R-project.org/reference/rainbow_hcl.html)
+[`colorspace::rainbow_hcl()`](https://zeileis.codeberg.page/colorspace/reference/rainbow_hcl.html)
 with the color slate-grey being reserved for label 0 (unclassified).
 
 With `plot_num_vs_x_grouped` the relationship of outcome and continuous
@@ -1380,14 +1395,16 @@ about the use of
 ## Illustrative use of the package
 
 We created an artificial longitudinal dataset `psurvey` and included it
-in package **clustGLMM**. We use this dataset to demonstrate the use of
-the package and illustrate a broad range of the functionality covered.
-The dataset emulates respondents observed repeatedly during their age
-span of 18–40 years. The total number of observations $`n_i`$ per person
-$`i`$ differs and the observation times are uniformly distributed across
-the range of age years 18–40. Variable `age` is the predictor variable
-in the regression models, i.e., we are interested to assess how the
-outcome variables change with age for different groups of respondents.
+in package **clustGLMM** (see
+[`generate_psurvey_data()`](https://vavrajan.github.io/clustGLMM/reference/generate_psurvey_data.md)).
+We use this dataset to demonstrate the use of the package and illustrate
+a broad range of the functionality covered. The dataset emulates
+respondents observed repeatedly during their age span of 18–40 years.
+The total number of observations $`n_i`$ per person $`i`$ differs and
+the observation times are uniformly distributed across the range of age
+years 18–40. Variable `age` is the predictor variable in the regression
+models, i.e., we are interested to assess how the outcome variables
+change with age for different groups of respondents.
 
 We observe three outcomes of different type:
 
@@ -1407,11 +1424,9 @@ between the three groups.
 
 We load the dataset and inspect the first few entries:
 
-``` r
-
-data("psurvey", package = "clustGLMM")
-head(psurvey)
-```
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"psurvey"``, package ``=`` ``"clustGLMM"``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``psurvey``)`
 
     ##   i j  age income ntrips satisfaction
     ## 1 1 1 18.4     95      3            0
@@ -1432,17 +1447,15 @@ be able to show that package **clustGLMM** can also be used when there
 are missing values in the outcome variables, we insert missing values
 into each outcome and use this dataset in the following.
 
-``` r
-
-set.seed(31415)
-nmis <- 3
-na_indices <- na_true_vals <- list()
-for (y in c("income", "ntrips", "satisfaction")) {
-  na_indices[[y]] <- sort(sample(seq_len(nrow(psurvey)), nmis))
-  na_true_vals[[y]] <- psurvey[na_indices[[y]], y]
-  is.na(psurvey[na_indices[[y]], y]) <- TRUE
-}
-```
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``31415``)`\
+`nmis`` ``<-`` ``3`\
+`na_indices`` ``<-`` ``na_true_vals`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+`for`` ``(``y`` ``in`` `[`c`](https://rdrr.io/r/base/c.html)`(``"income"``, ``"ntrips"``, ``"satisfaction"``)``)`` ``{`\
+`  ``na_indices``[[``y``]``]`` ``<-`` `[`sort`](https://rdrr.io/r/base/sort.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``psurvey``)``)``, ``nmis``)``)`\
+`  ``na_true_vals``[[``y``]``]`` ``<-`` ``psurvey``[``na_indices``[[``y``]``]``, ``y``]`\
+`  `[`is.na`](https://rdrr.io/r/base/NA.html)`(``psurvey``[``na_indices``[[``y``]``]``, ``y``]``)`` ``<-`` ``TRUE`\
+`}`
 
 We use functions
 [`plot_num_vs_x_grouped()`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)
@@ -1456,28 +1469,25 @@ classification of observations. We assume that no classification is
 available and leave that argument unspecified which means that the
 default of no group assignment is used.
 
-``` r
-
-par(mar = c(4, 4, 1, 0.5), mfrow = c(1, 3))
-plot_num_vs_x_grouped(psurvey, "income", x = "age", id = "i", add_lowess = TRUE)
-plot_num_vs_x_grouped(psurvey, "ntrips", x = "age", id = "i", add_lowess = TRUE)
-plot_cat_vs_x_grouped(psurvey, "satisfaction", x = "age") 
-```
+\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``4``, ``1``, ``0.5``)``, mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``3``)``)`\
+[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"income"``, x ``=`` ``"age"``, id ``=`` ``"i"``, add_lowess ``=`` ``TRUE``)`\
+[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"ntrips"``, x ``=`` ``"age"``, id ``=`` ``"i"``, add_lowess ``=`` ``TRUE``)`\
+[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"satisfaction"``, x ``=`` ``"age"``)`` `
 
 ![The evolution of income, number of trips and satisfaction level by
 age.](clustGLMM_files/figure-html/psurvey-outcomes-vs-age-1.png)
 
 The evolution of income, number of trips and satisfaction level by age.
 
-Figure @ref(fig:psurvey-outcomes-vs-age) shows that on aggregate there
-is an increasing trend in the numerical outcome `income`, that also the
-average number of trips changes over time, and that the satisfaction
-distribution is rather stable over time. However, the true data
-generating mechanism consists of three different groups with different
-evolution profiles by age. This heterogeneity is not easily discernible
-from these plots. We will demonstrate that the proposed model is able to
-infer the group structure and the different evolution profiles of these
-underlying groups.
+The plot shows that on aggregate there is an increasing trend in the
+numerical outcome `income`, that also the average number of trips
+changes over time, and that the satisfaction distribution is rather
+stable over time. However, the true data generating mechanism consists
+of three different groups with different evolution profiles by age. This
+heterogeneity is not easily discernible from these plots. We will
+demonstrate that the proposed model is able to infer the group structure
+and the different evolution profiles of these underlying groups.
 
 ### Preparing inputs
 
@@ -1490,11 +1500,9 @@ either use `"num"` or `"gaussian"` to indicate that the outcome is
 numeric and a normal distribution should be used, i.e., the following
 two specifications of `family` are equivalent for our example:
 
-``` r
-
-family <- c(income = "num", ntrips = "poi", satisfaction = "ord") 
-family <- c(income = "gaussian", ntrips = "poisson", satisfaction = "cumulative")
-```
+\
+`family`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``income ``=`` ``"num"``, ntrips ``=`` ``"poi"``, satisfaction ``=`` ``"ord"``)`` `\
+`family`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``income ``=`` ``"gaussian"``, ntrips ``=`` ``"poisson"``, satisfaction ``=`` ``"cumulative"``)`
 
 Then, for each outcome a regression model is specified. In particular,
 we assume no fixed effects and group-specific effects of age. We assume
@@ -1502,14 +1510,12 @@ that `ntrips` and `satisfaction` depend linearly on `age`, while for
 `income` also a squared effect of `age` is included. We also include
 random intercepts using `random = ~ 1`.
 
-``` r
-
-formula <- list()
-formula[["income"]] <- list(fixed = ~ 0, group = ~ age + I(age^2), random = ~ 1)
-for (y in c("ntrips", "satisfaction")) {
-  formula[[y]] <- list(fixed = ~ 0, group = ~ age, random = ~ 1)
-}
-```
+\
+`formula`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+`formula``[[``"income"``]``]`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``fixed ``=`` ``~`` ``0``, group ``=`` ``~`` ``age`` ``+`` `[`I`](https://rdrr.io/r/base/AsIs.html)`(``age``^``2``)``, random ``=`` ``~`` ``1``)`\
+`for`` ``(``y`` ``in`` `[`c`](https://rdrr.io/r/base/c.html)`(``"ntrips"``, ``"satisfaction"``)``)`` ``{`\
+`  ``formula``[[``y``]``]`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``fixed ``=`` ``~`` ``0``, group ``=`` ``~`` ``age``, random ``=`` ``~`` ``1``)`\
+`}`
 
 Function
 [`default_varying()`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)
@@ -1517,11 +1523,9 @@ returns a named logical vector indicting for other parameters which
 could potentially be group-specified, whether they are to be fitted
 group-specific. The default values are:
 
-``` r
-
-varying <- default_varying()
-varying
-```
+\
+`varying`` ``<-`` `[`default_varying`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``)`\
+`varying`
 
     ## prec_num    c_ord InvSigma     InvQ      naY 
     ##     TRUE     TRUE    FALSE    FALSE    FALSE
@@ -1531,10 +1535,8 @@ default estimated group-specific. In the following we change that and
 impose the restriction that the standard deviation is the same across
 groups.
 
-``` r
-
-varying["prec_num"] <- FALSE
-```
+\
+`varying``[``"prec_num"``]`` ``<-`` ``FALSE`
 
 Function
 [`default_save()`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)
@@ -1544,21 +1546,18 @@ returned. The default setting implies that both the chains and the
 posterior estimates of the missing values are not returned and this can
 be changed by setting the argument `naY` to `TRUE`.
 
-``` r
-
-save <- default_save(naY = TRUE)
-```
+\
+`save`` ``<-`` `[`default_save`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``naY ``=`` ``TRUE``)`
 
 The default setting of the priors on the model parameters are obtained
 using
 [`default_param()`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md).
-We change the rate of the Gamma prior on the precision of the normal
-prior on the numeric outcome to `15`.
+We change the rate of the gamma prior on the precision of the normal
+prior on the numeric outcome to `15` and increase the rate parameter for
+$`e_0`$ to 200 to induce a sparse solution.
 
-``` r
-
-param <- default_param(prec_num_rte = 15)  
-```
+\
+`param`` ``<-`` `[`default_param`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``prec_num_rte ``=`` ``15``, e0_rte ``=`` ``200``)``  `
 
 In the following, we use the default options for the argument `tuning`
 when calling
@@ -1577,13 +1576,11 @@ specifies the grouping variable for the random effects and `family` the
 distribution of the outcome variables and the data frame to evaluate the
 formula is in `data`.
 
-``` r
-
-set.seed(12345678)
-mcmc_burnin <- clustGLMM(formula, id = "i", family, data = psurvey, G = 10, 
-                         varying = varying, save = save, param = param, nchains = 1, 
-                         iter = 1000, standardize = TRUE, howsave = "data.frame")
-```
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345678``)`\
+`mcmc_burnin`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula``, id ``=`` ``"i"``, ``family``, data ``=`` ``psurvey``, G ``=`` ``10``, `\
+`                         varying ``=`` ``varying``, save ``=`` ``save``, param ``=`` ``param``, nchains ``=`` ``1``, `\
+`                         iter ``=`` ``1000``, standardize ``=`` ``TRUE``, howsave ``=`` ``"data.frame"``)`
 
 The setting for the MCMC sampling is specified by the number of
 components `G`, the number of parallel chains `nchains` and the number
@@ -1615,10 +1612,8 @@ can use the `plot` method for this. We can easily assess how `ng`
 changes separately for each component by setting
 `ng_trace_chain_split = FALSE`.
 
-``` r
-
-plot(mcmc_burnin, ng_trace_chain_split = FALSE)
-```
+\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc_burnin``, ng_trace_chain_split ``=`` ``FALSE``)`
 
 ![Traceplots - component occupancy numbers during MCMC sampling for the
 10
@@ -1627,18 +1622,45 @@ components.](clustGLMM_files/figure-html/psurvey-mcmc-burnin-plot-ng-1.png)
 Traceplots - component occupancy numbers during MCMC sampling for the 10
 components.
 
-Figure @ref(fig:psurvey-mcmc-burnin-plot-ng) clearly shows that some of
-the 10 components are immediately emptied and that 4 non-empty
-components remain in the end. One can continue sampling from the last
-iteration using:
+The plot clearly shows that some of the 10 components are immediately
+emptied and that 3 non-empty components remain in the end. Next, we
+inspect the acceptance rates using:
 
-``` r
+\
+[`print`](https://rdrr.io/r/base/print.html)`(`[`summary`](https://rdrr.io/r/base/summary.html)`(``mcmc_burnin``)``, which ``=`` ``"accept"``)`
 
-set.seed(1234)
-mcmc <- clustGLMM(formula, id = "i", family, data = psurvey, G = 10, 
-                  varying = varying, save = save, param = param, iter = 1000, 
-                  inits = mcmc_burnin$last, nchains = 1, standardize = TRUE)
-```
+    ## -----------------------------------------------------------------------
+    ## Chain 1
+    ## -----------------------------------------------------------------------
+    ## 
+    ## Proposal acceptance rates grouped and summarized by parameters
+    ## -----------------------------------------------------------------------
+    ##                       Min % Mean % Max %
+    ## e0                     72.8  72.80  72.8
+    ## beta_poi_ntrips        53.7  55.71  58.2
+    ## beta_ord_satisfaction  68.0  70.25  71.7
+    ## a_ord_satisfaction     54.4  58.00  61.1
+    ## b                      40.2  45.17  50.1
+
+These rates exceed the usual recommendation, which would suggest to
+target a value between 25–35%. Hence, before continuing the sampling, we
+adapt the `tuning` parameter and inflate the parameters
+$`c_{\boldsymbol{\theta}_l}`$ of the proposal distribution. Increasing
+the default value of 1 flattens the proposal distribution, which induces
+lower acceptance rates:
+
+\
+`tuning`` ``<-`` `[`default_tuning`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``const_proposal_e0 ``=`` ``4.5``, const_proposal_beta_poi ``=`` ``2``,  `\
+`  const_proposal_beta_ord ``=`` ``4``, const_proposal_a_ord ``=`` ``2.2``, const_proposal_b ``=`` ``1.5``)`
+
+We continue sampling from the last iteration using the new `tuning`
+setting:
+
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345``)`\
+`mcmc`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula``, id ``=`` ``"i"``, ``family``, data ``=`` ``psurvey``, G ``=`` ``10``, iter ``=`` ``1000``, `\
+`                  varying ``=`` ``varying``, save ``=`` ``save``, param ``=`` ``param``, tuning ``=`` ``tuning``,`\
+`                  inits ``=`` ``mcmc_burnin``$``last``, nchains ``=`` ``1``, standardize ``=`` ``TRUE``)`
 
 Note that sampling MCMC chains can take several seconds or minutes,
 depending on the size of the dataset, the complexity of the model, the
@@ -1647,10 +1669,8 @@ without specifying any arguments provides an overview on the dataset,
 the defined regression models for the different outcomes and the
 simulation specification used for MCMC sampling.
 
-``` r
-
-print(mcmc)
-```
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``mcmc``)`
 
     ## ###------------------------------------------------------------###
     ## ### Model Based Clustering for Generalized Linear Mixed Models ###
@@ -1690,7 +1710,7 @@ print(mcmc)
     ## MCMC sampling: 
     ## nchains = number of sampled chains: 1
     ## iter = length of the chain: 1000
-    ## Overall acceptance: 45.96% 
+    ## Overall acceptance: 28.56% 
     ## Initialized with given values.
 
 ### Visual diagnostics
@@ -1705,12 +1725,10 @@ parameter to be plotted, e.g., the precision of the numeric outcome, and
 one plot we specify [`par()`](https://rdrr.io/r/graphics/par.html)
 accordingly and set argument `setparmfrow` to `FALSE`.
 
-``` r
-
-par(mfrow = c(1, 2))
-plot(mcmc, ng_trace_chain_split = TRUE, setparmfrow = FALSE)
-plot(mcmc, what = "prec_num", yspec = "income", setparmfrow = FALSE)
-```
+\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``)``)`\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc``, ng_trace_chain_split ``=`` ``TRUE``, setparmfrow ``=`` ``FALSE``)`\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc``, what ``=`` ``"prec_num"``, yspec ``=`` ``"income"``, setparmfrow ``=`` ``FALSE``)`
 
 ![Trace plots - cluster occupancy numbers (left) and precision of the
 errors for income
@@ -1719,27 +1737,26 @@ errors for income
 Trace plots - cluster occupancy numbers (left) and precision of the
 errors for income (right).
 
-Figure @ref(fig:psurvey-mcmc-ng-prec-num) contains the default output of
-the `plot` method on the left-hand side. The plot indicates that the
-three filled components slightly change in size over the iterations, but
-in general their size is rather stable. This indicates that the sampler
-has already converged to a specific clustering solution and this chain
-is suitable for cluster-specific inference. If, by contrast, still
-strong changes in size were observable or, in particular, if the
-emptying of some components was still discernible, one should consider
-continuing sampling and dropping iterations where superfluous components
-are not emptied yet.
+The plot contains the default output of the `plot` method on the
+left-hand side. The plot indicates that the three filled components
+slightly change in size over the iterations, but in general their size
+is rather stable. This indicates that the sampler has already converged
+to a specific clustering solution and this chain is suitable for
+cluster-specific inference. If, by contrast, still strong changes in
+size were observable or, in particular, if the emptying of some
+components was still discernible, one should consider continuing
+sampling and dropping iterations where superfluous components are not
+emptied yet.
 
 Even if the trace plots of the component sizes indicate that the
 stationary distribution is obtained, this might not be the case for
 other model parameters. One can check the trace plot of each model
-parameter by specifying the `what` argument in a suitable way. Figure
-@ref(fig:psurvey-mcmc-ng-prec-num) on the right showcases this output
-for the precision parameter of the error for the numeric outcome
-`income`. The possible parameter names are explained on the man page
-obtained using
+parameter by specifying the `what` argument in a suitable way. The plot
+on the right showcases this output for the precision parameter of the
+error for the numeric outcome `income`. The possible parameter names are
+explained on the man page obtained using
 [`help("default_save")`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md).
-See also Table 2 in the supplementary material.
+See also the table summarizing the prior distributions.
 
 One might also be interested in focusing on a single specific scalar
 model parameter and inspect all four implemented plot types: trace plot,
@@ -1755,11 +1772,9 @@ every plotting function is equipped with an option to trim iterations
 from a burn-in phase and thin the remaining samples to reduce
 auto-correlation.
 
-``` r
-
-plot_diagnostics(mcmc, what = "beta_num", yspec = "income", dimspec = 3, gspec = 3,
-                 burnin = 0, thin = 2)
-```
+\
+[`plot_diagnostics`](https://vavrajan.github.io/clustGLMM/reference/plot_diagnostics.md)`(``mcmc``, what ``=`` ``"beta_num"``, yspec ``=`` ``"income"``, dimspec ``=`` ``3``, gspec ``=`` ``3``,`\
+`                 burnin ``=`` ``0``, thin ``=`` ``2``)`
 
 ![The four implemented plots - regression coefficient for squared age
 for income.](clustGLMM_files/figure-html/psurvey-mcmc-beta-3-num-1.png)
@@ -1767,10 +1782,9 @@ for income.](clustGLMM_files/figure-html/psurvey-mcmc-beta-3-num-1.png)
 The four implemented plots - regression coefficient for squared age for
 income.
 
-The plots in Figure @ref(fig:psurvey-mcmc-beta-3-num) show that the
-effect of the squared age on income in component 3 differs from zero,
-indicating that the effect of age on income is nonlinear in this
-component.
+The plots show that the effect of the squared age on income in component
+3 differs from zero, indicating that the effect of age on income is
+nonlinear in this component.
 
 ### Within-chain post-processing
 
@@ -1792,14 +1806,13 @@ Additionally, draws of parameters sampled from empty components are
 dropped and the remaining draws are relabeled to 1, 2, 3. In addition,
 the labels of each draw are - if possible - permuted according to the
 $`k`$-means clustering solution. Parameter draws where the $`k`$-means
-clustering solution does not induce a permutation are replaced with
-`NA`.
+clustering solution does not induce a permutation are replaced with `NA`
+and the proportion of these draws is referred to as non-permutation rate
+which is used to evaluate the quality of the cluster solution.
 
-``` r
-
-set.seed(123456)
-(mcmc_pp <- post_processing(mcmc))
-```
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``123456``)`\
+`(``mcmc_pp`` ``<-`` `[`post_processing`](https://vavrajan.github.io/clustGLMM/reference/post_processing.md)`(``mcmc``)``)`
 
     ## ###------------------------------------------###
     ## ### Post-processed MCMC samples of clustGLMM ###
@@ -1809,10 +1822,10 @@ set.seed(123456)
     ## -----------------------------------------------------------------------
     ## The new number of components for this chain: $G[1] = 3.
     ## We now have components: 1, 2, 3.
-    ## Number of iterations with 3 components: 548 (54.80 %)
+    ## Number of iterations with 3 components: 998 ( 99.80 %)
     ## Out of them, 0 (0.00 %) did not lead to a permutation when using k-means, these
     ## g-specific parameters are replaced with NA.
-    ## Therefore, 548 (100.00 %) iterations have been permuted and aligned. These are now
+    ## Therefore, 998 (100.00 %) iterations have been permuted and aligned. These are now
     ## eligible for the analysis.
 
 The `print` method of the post-processed MCMC draws summarizes how
@@ -1828,6 +1841,20 @@ the parameters used for clustering, the random initialization used for
 [`kmeans()`](https://rdrr.io/r/stats/kmeans.html) as well as its
 argument specification, which can be changed by setting the arguments
 `cols`, `iter.max` and `nstart`.
+
+Overall, this post-processing step works well in case the data and the
+model specification result in a posterior reflecting a clear group
+structure. This is indicated by the posterior of the number of non-empty
+components having a clear mode and the non-permutation rate being low.
+Inspecting these quantities is recommended to assess the cluster
+solution. If they indicate that a poor cluster solution is extracted,
+modifying the model specification, i.e., the prior parameters or the
+data model, could be considered to guide the cluster extraction and
+improve the cluster solution obtained. Alternatively, one could decide
+to not extract clusters but use the mixture model to account for
+unobserved heterogeneity while focusing inference on cluster-invariant
+parameters using an unidentified model. For more details on the CliPS
+approach see Malsiner-Walli et al. ({in press}).
 
 ### Inference
 
@@ -1852,11 +1879,9 @@ produce a very long output. Hence, we decided to split the summary into
 several parts. We start with the subset of cluster-invariant model
 parameters where the name contains the pattern `"income"`:
 
-``` r
-
-sum_mcmc <- summary(mcmc_pp, burnin = 0, thin = 1)
-print(sum_mcmc, which = "inv_param", pattern = "income")
-```
+\
+`sum_mcmc`` ``<-`` `[`summary`](https://rdrr.io/r/base/summary.html)`(``mcmc_pp``, burnin ``=`` ``0``, thin ``=`` ``1``)`\
+[`print`](https://rdrr.io/r/base/print.html)`(``sum_mcmc``, which ``=`` ``"inv_param"``, pattern ``=`` ``"income"``)`
 
     ## -----------------------------------------------------------------------
     ## Chain 1
@@ -1866,9 +1891,9 @@ print(sum_mcmc, which = "inv_param", pattern = "income")
     ## -----------------------------------------------------------------------
     ## Cluster-invariant parameters:
     ##                    2.5%     25%     50%    Mean     75%   97.5%
-    ## prec_num_income 8.6e-03 8.9e-03   0.009   0.009 9.1e-03 9.4e-03
-    ## sd_num_income   1.0e+01 1.0e+01  10.541  10.539 1.1e+01 1.1e+01
-    ## var_num_income  1.1e+02 1.1e+02 111.113 111.080 1.1e+02 1.2e+02
+    ## prec_num_income 8.6e-03 8.8e-03   0.009   0.009 9.1e-03 9.3e-03
+    ## sd_num_income   1.0e+01 1.0e+01  10.555  10.560 1.1e+01 1.1e+01
+    ## var_num_income  1.1e+02 1.1e+02 111.414 111.533 1.1e+02 1.2e+02
 
 The only cluster-invariant parameter for the outcome `income` is the
 precision of the error. We thus obtain the summary of the posterior of
@@ -1880,10 +1905,8 @@ every group-specific parameter. In the following, we only summarize the
 group-specific parameters for cluster 1 where the parameter names
 contain the pattern `"ntrips"`.
 
-``` r
-
-print(sum_mcmc, which = "group_param", clusters = 1, pattern = "ntrips")
-```
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``sum_mcmc``, which ``=`` ``"group_param"``, clusters ``=`` ``1``, pattern ``=`` ``"ntrips"``)`
 
     ## -----------------------------------------------------------------------
     ## Chain 1
@@ -1892,18 +1915,16 @@ print(sum_mcmc, which = "group_param", clusters = 1, pattern = "ntrips")
     ## Summary of the parameter estimates
     ## -----------------------------------------------------------------------
     ## Parameters specific for cluster g=1:
-    ##                            Effect   2.5%    25%    50%   Mean   75%  97.5%
-    ## beta_poi_ntrips(1)[1] (Intercept) -1.229 -1.132 -1.067 -1.075 -1.02 -0.944
-    ## beta_poi_ntrips(1)[2]         age  0.075  0.077  0.079  0.079  0.08  0.083
+    ##                            Effect  2.5%   25%  50% Mean   75% 97.5%
+    ## beta_poi_ntrips(1)[1] (Intercept) 0.340 0.443 0.49 0.49 0.538 0.641
+    ## beta_poi_ntrips(1)[2]         age 0.016 0.018 0.02 0.02 0.021 0.023
 
 The differences between posterior distributions of parameters across
 different clusters can also easily be visualized using the specification
 `"clusters_..."` for `which` argument in the `plot` method.
 
-``` r
-
-plot(mcmc_pp, what = "beta_num", yspec = "income", which = "clusters_kerneldensity")
-```
+\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc_pp``, what ``=`` ``"beta_num"``, yspec ``=`` ``"income"``, which ``=`` ``"clusters_kerneldensity"``)`
 
 ![The regression coefficients of income - posterior kernel density
 estimates, clusters distinguished by
@@ -1912,17 +1933,37 @@ color.](clustGLMM_files/figure-html/psurvey-mcmc-pp-beta-num-1-1.png)
 The regression coefficients of income - posterior kernel density
 estimates, clusters distinguished by color.
 
-Figure @ref(fig:psurvey-mcmc-pp-beta-num-1) clearly demonstrates that
-one cluster differs from the other two that seem to be rather similar,
-in regard to `income`.
+The plot clearly demonstrates that one cluster differs from the other
+two that seem to be rather similar, in regard to `income`.
+
+With `which = "accept"` we can inspect, how changing the `tuning`
+parameters affected the acceptance rates for each group of model
+parameters:
+
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``sum_mcmc``, which ``=`` ``"accept"``)`
+
+    ## -----------------------------------------------------------------------
+    ## Chain 1
+    ## -----------------------------------------------------------------------
+    ## 
+    ## Proposal acceptance rates grouped and summarized by parameters
+    ## -----------------------------------------------------------------------
+    ##                       Min % Mean % Max %
+    ## e0                    24.85  24.85 24.85
+    ## b                     23.75  28.51 33.87
+    ## beta_poi_ntrips       26.55  28.22 29.76
+    ## beta_ord_satisfaction 27.35  29.83 32.97
+    ## a_ord_satisfaction    23.65  25.68 29.26
+
+Moreover, with `plot(, which = "accept")` we could inspect how the
+acceptance rates evolve over the whole sampling process.
 
 Next we provide the summary of the model parameters related to the
 component weights:
 
-``` r
-
-print(sum_mcmc, which = "clust_param")
-```
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``sum_mcmc``, which ``=`` ``"clust_param"``)`
 
     ## -----------------------------------------------------------------------
     ## Chain 1
@@ -1931,20 +1972,18 @@ print(sum_mcmc, which = "clust_param")
     ## Summary of the parameter estimates
     ## -----------------------------------------------------------------------
     ## Clustering-related parameters:
-    ##          2.5%   25%    50%   Mean    75%  97.5%
-    ## Gplus 3.00000 3.000 3.0000 3.0000 3.0000 3.0000
-    ## e0    0.00333 0.012 0.0187 0.0199 0.0264 0.0409
-    ## w(1)  0.24080 0.267 0.2837 0.2832 0.2979 0.3229
-    ## w(2)  0.37177 0.398 0.4112 0.4124 0.4274 0.4543
-    ## w(3)  0.26414 0.290 0.3044 0.3041 0.3182 0.3457
+    ##          2.5%    25%    50%   Mean    75%  97.5%
+    ## Gplus 3.00000 3.0000 3.0000 3.0000 3.0000 3.0000
+    ## e0    0.00237 0.0072 0.0116 0.0125 0.0164 0.0302
+    ## w(1)  0.36979 0.3995 0.4147 0.4143 0.4290 0.4576
+    ## w(2)  0.25866 0.2841 0.2972 0.2980 0.3116 0.3384
+    ## w(3)  0.24980 0.2747 0.2869 0.2875 0.3003 0.3288
 
 Finally, we might be interested in inspecting the predictive
 distributions for the 3 missing values for `income`:
 
-``` r
-
-print(sum_mcmc, which = "latent_param", pattern = "^naY_income")
-```
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``sum_mcmc``, which ``=`` ``"latent_param"``, pattern ``=`` ``"^naY_income"``)`
 
     ## -----------------------------------------------------------------------
     ## Chain 1
@@ -1954,28 +1993,25 @@ print(sum_mcmc, which = "latent_param", pattern = "^naY_income")
     ## -----------------------------------------------------------------------
     ## Latent variables:
     ##               Observation 2.5% 25% 50% Mean 75% 97.5%
-    ## naY_income[1]   529, i=59  131 155 165  163 172   187
-    ## naY_income[2] 1644, i=181  152 166 174  173 181   196
-    ## naY_income[3] 3982, i=441  124 137 145  145 152   167
+    ## naY_income[1]   529, i=59  130 149 160  160 171   186
+    ## naY_income[2] 1644, i=181  152 165 173  173 180   194
+    ## naY_income[3] 3982, i=441  120 136 143  143 150   164
 
 We also plot the kernel density estimates of the posterior distributions
 of the missing values. We add a dashed seegrean line indicating the true
 value to the plot as well as dotted black lines to indicate the 2.5% and
-the 97.5% quantiles of the posterior distributions. Figure
-@ref(fig:psurvey-mcmc-naY-income) shows that the true values are always
-covered by these 95% credible intervals.
+the 97.5% quantiles of the posterior distributions. The plot shows that
+the true values are always covered by these 95% credible intervals.
 
-``` r
-
-par(mar = c(4, 4, 0.5, 0.5), mfrow = c(1, 3))
-y <- "income"
-for (j in seq_len(nmis)) {
-  plot_kerneldensity(mcmc_pp, what = "naY", yspec = "income", dimspec = j, labcex = 0.8)
-  abline(v = as.numeric(na_true_vals[["income"]][j]), col = "seagreen", lty = 2)
-  abline(v = sum_mcmc$coda_summary[[1]]$quantiles[paste0("naY_income[", j, "]"),
-         c("2.5%", "97.5%")], col = "black", lty = 3)
-}
-```
+\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``4``, ``0.5``, ``0.5``)``, mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``3``)``)`\
+`y`` ``<-`` ``"income"`\
+`for`` ``(``j`` ``in`` `[`seq_len`](https://rdrr.io/r/base/seq.html)`(``nmis``)``)`` ``{`\
+`  `[`plot_kerneldensity`](https://vavrajan.github.io/clustGLMM/reference/plot_diagnostics.md)`(``mcmc_pp``, what ``=`` ``"naY"``, yspec ``=`` ``"income"``, dimspec ``=`` ``j``, labcex ``=`` ``0.8``)`\
+`  `[`abline`](https://rdrr.io/r/graphics/abline.html)`(``v ``=`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(``na_true_vals``[[``"income"``]``]``[``j``]``)``, col ``=`` ``"seagreen"``, lty ``=`` ``2``)`\
+`  `[`abline`](https://rdrr.io/r/graphics/abline.html)`(``v ``=`` ``sum_mcmc``$``coda_summary``[[``1``]``]``$``quantiles``[`[`paste0`](https://rdrr.io/r/base/paste.html)`(``"naY_income["``, ``j``, ``"]"``)``,`\
+`         `[`c`](https://rdrr.io/r/base/c.html)`(``"2.5%"``, ``"97.5%"``)``]``, col ``=`` ``"black"``, lty ``=`` ``3``)`\
+`}`
 
 ![Predictive distribution for missing outcome values of
 \`income\`.](clustGLMM_files/figure-html/psurvey-mcmc-naY-income-1.png)
@@ -1991,10 +2027,8 @@ To understand how to select specific parameters, an overview over the
 sampled parameters and how to address them is helpful. The names can be
 inspected using `str(mcmc$param_names)`:
 
-``` r
-
-str(mcmc$param_names, vec.len = 1)
-```
+\
+[`str`](https://rdrr.io/r/utils/str.html)`(``mcmc``$``param_names``, vec.len ``=`` ``1``)`
 
     ## List of 1
     ##  $ :List of 19
@@ -2032,15 +2066,13 @@ extracted from the `draws` object in the return object by selecting the
 list element of the relevant chain, in this case chain 1, and the
 columns which start with `U` or `w`:
 
-``` r
-
-U <- mcmc$draws[[1]][, grep("^U", colnames(mcmc$draws[[1]]))]
-w <- mcmc$draws[[1]][, grep("^w", colnames(mcmc$draws[[1]]))]
-# or using dplyr
-library("dplyr")
-U <- mcmc$draws[[1]] |> select(starts_with("U"))
-w <- mcmc$draws[[1]] |> select(starts_with("w"))
-```
+\
+`U`` ``<-`` ``mcmc``$``draws``[[``1``]``]``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^U"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``mcmc``$``draws``[[``1``]``]``)``)``]`\
+`w`` ``<-`` ``mcmc``$``draws``[[``1``]``]``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^w"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``mcmc``$``draws``[[``1``]``]``)``)``]`\
+`# or using dplyr`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`"dplyr"`](https://dplyr.tidyverse.org)`)`\
+`U`` ``<-`` ``mcmc``$``draws``[[``1``]``]`` ``|>`` `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(`[`starts_with`](https://tidyselect.r-lib.org/reference/starts_with.html)`(``"U"``)``)`\
+`w`` ``<-`` ``mcmc``$``draws``[[``1``]``]`` ``|>`` `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(`[`starts_with`](https://tidyselect.r-lib.org/reference/starts_with.html)`(``"w"``)``)`
 
 #### Inspecting the posterior predictive distributions
 
@@ -2055,11 +2087,9 @@ default (`type = "link"`) the posterior distribution of the linear
 predictor consisting of both, fixed and group-specific, parameters is
 returned.
 
-``` r
-
-newdata <- data.frame(age = seq(18, 40, by = 0.2))
-pred1 <- predict(mcmc_pp, newdata, y = "ntrips", type = "link")
-```
+\
+`newdata`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``age ``=`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``18``, ``40``, by ``=`` ``0.2``)``)`\
+`pred1`` ``<-`` `[`predict`](https://rdrr.io/r/stats/predict.html)`(``mcmc_pp``, ``newdata``, y ``=`` ``"ntrips"``, type ``=`` ``"link"``)`
 
 The function returns a list of `fit`, `lwr` and `upr` containing the
 posterior mean and equal-tailed credible intervals of prescribed level
@@ -2067,43 +2097,35 @@ for each cluster separately. In addition, predictions of the mean on the
 response scale (`type = "response"`) as well as of the response
 (`type = "posterior_predictive_response"`) might also be obtained.
 
-``` r
-
-pred2 <- predict(mcmc_pp, newdata, y = "ntrips", type = "response") 
-pred3 <- predict(mcmc_pp, newdata, y = "ntrips",                    
-                 type = "posterior_predictive_response")            
-```
+\
+`pred2`` ``<-`` `[`predict`](https://rdrr.io/r/stats/predict.html)`(``mcmc_pp``, ``newdata``, y ``=`` ``"ntrips"``, type ``=`` ``"response"``)`` `\
+`pred3`` ``<-`` `[`predict`](https://rdrr.io/r/stats/predict.html)`(``mcmc_pp``, ``newdata``, y ``=`` ``"ntrips"``,                    `\
+`                 type ``=`` ``"posterior_predictive_response"``)``            `
 
 In the following we plot the cluster-specific predicted values for
 `ntrips`.
 
-``` r
-
-par(mar = c(4, 4, 1, 0.5), mfrow = c(1, 3))
-COL <- colorspace::rainbow_hcl(mcmc_pp$modeGplus[1], c = 80, l = 50)
-
-plot(c(18, 40), c(0, 3), type = "n", xlab = "age", ylab = expression(x * beta))
-for (g in 1:mcmc_pp$modeGplus[1]) {
-  lines(newdata$age, pred1$fit[, g], col = COL[g], lwd = 2)
-  lines(newdata$age, pred1$lwr[, g], col = COL[g], lty = 2, lwd = 1)
-  lines(newdata$age, pred1$upr[, g], col = COL[g], lty = 2, lwd = 1)
-}  
-legend("topleft", legend = 1:mcmc_pp$modeGplus[1], title = "Cluster", 
-       col = COL, lty = 1, lwd = 2, bty = "n")
-plot(c(18, 40), c(0, 8), type = "n", xlab = "age", ylab = expression(exp(x * beta)))
-for (g in 1:mcmc_pp$modeGplus[1]) {
-  lines(newdata$age, pred2$fit[, g], col = COL[g], lwd = 2)
-  lines(newdata$age, pred2$lwr[, g], col = COL[g], lty = 2, lwd = 1)
-  lines(newdata$age, pred2$upr[, g], col = COL[g], lty = 2, lwd = 1)
-}
-plot(c(18, 40), c(0, 20), type = "n", xlab = "age",
-     ylab = expression(Y ~ "~" ~ Pois(exp(x * beta))))
-for (g in 1:mcmc_pp$modeGplus[1]) {
-  lines(newdata$age, pred3$fit[, g], col = COL[g], lwd = 2)
-  lines(newdata$age, pred3$lwr[, g], col = COL[g], lty = 2, lwd = 1)
-  lines(newdata$age, pred3$upr[, g], col = COL[g], lty = 2, lwd = 1)
-}    
-```
+\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``4``, ``2.5``, ``0.5``)``, mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``3``)``)`\
+`COL`` ``<-`` ``colorspace``::`[`rainbow_hcl`](https://zeileis.codeberg.page/colorspace/reference/rainbow_hcl.html)`(``mcmc_pp``$``modeGplus``[``1``]``, c ``=`` ``80``, l ``=`` ``50``)`\
+`add_pred_lines`` ``<-`` ``function``(``pred``)`` ``{`\
+`  `[`matplot`](https://rdrr.io/r/graphics/matplot.html)`(``newdata``$``age``, ``pred``$``fit``, type ``=`` ``"l"``, col ``=`` ``COL``, lwd ``=`` ``2``, lty ``=`` ``1``, add ``=`` ``TRUE``)`\
+`  `[`matplot`](https://rdrr.io/r/graphics/matplot.html)`(``newdata``$``age``, ``pred``$``lwr``, type ``=`` ``"l"``, col ``=`` ``COL``, lwd ``=`` ``1``, lty ``=`` ``2``, add ``=`` ``TRUE``)`\
+`  `[`matplot`](https://rdrr.io/r/graphics/matplot.html)`(``newdata``$``age``, ``pred``$``upr``, type ``=`` ``"l"``, col ``=`` ``COL``, lwd ``=`` ``1``, lty ``=`` ``2``, add ``=`` ``TRUE``)`\
+`}`\
+\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``18``, ``40``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``3``)``, type ``=`` ``"n"``, main ``=`` ``"Linear predictor"``,`\
+`     xlab ``=`` ``"age"``, ylab ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``x`` ``*`` ``beta``)``)`\
+`add_pred_lines``(``pred1``)`\
+[`legend`](https://rdrr.io/r/graphics/legend.html)`(``"topleft"``, legend ``=`` ``1``:``mcmc_pp``$``modeGplus``[``1``]``, title ``=`` ``"Cluster"``, `\
+`       col ``=`` ``COL``, lty ``=`` ``1``, lwd ``=`` ``2``, bty ``=`` ``"n"``)`\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``18``, ``40``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``8``)``, type ``=`` ``"n"``, main ``=`` ``"Mean of the response"``,`\
+`     xlab ``=`` ``"age"``, ylab ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(``x`` ``*`` ``beta``)``)``)`\
+`add_pred_lines``(``pred2``)`\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``18``, ``40``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``20``)``, type ``=`` ``"n"``, `\
+`     main ``=`` ``"Posterior predictive distribution of response"``,`\
+`     xlab ``=`` ``"age"``, ylab ``=`` `[`expression`](https://rdrr.io/r/base/expression.html)`(``Y`` ``~`` ``"~"`` ``~`` ``Pois``(`[`exp`](https://rdrr.io/r/base/Log.html)`(``x`` ``*`` ``beta``)``)``)``)`\
+`add_pred_lines``(``pred3``)`
 
 ![Cluster-specific predictions of \`ntrips\`. Linear predictor (left),
 predicted mean response with 95% credible intervals (middle) and samples
@@ -2120,10 +2142,8 @@ The clustering of the observations is based on the sampled allocation
 indicators. A quick summary of the clustering can be displayed by
 adjusting the `print` statement:
 
-``` r
-
-print(mcmc_pp, which = "clustering")
-```
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``mcmc_pp``, which ``=`` ``"clustering"``)`
 
     ## ## Clustering based on sampled indicators:
     ## -----------------------------------------------------------------------
@@ -2133,10 +2153,10 @@ print(mcmc_pp, which = "clustering")
     ## Empty components: 
     ## Non-empty components: 1, 2, 3
     ##   1   2   3 
-    ## 142 206 152 
+    ## 206 150 144 
     ## Average certainty of assignment to a component: 
     ##     1     2     3 
-    ## 0.975 0.997 0.978
+    ## 0.997 0.978 0.975
 
 The most commonly sampled label for each respondent can be obtained
 using `mcmc_pp$clustering` while the relative frequency of this cluster
@@ -2146,41 +2166,35 @@ dimension equal to the number of respondents times number of chains).
 This clustering can be compared to the true cluster labels which are
 available in the data object `psurvey_latent` using:
 
-``` r
-
-data("psurvey_latent", package = "clustGLMM")
-psurvey1 <- merge(psurvey, psurvey_latent, by = c("i", "j"))
-psurvey1 <- psurvey1[psurvey1$j == 1, ]
-psurvey1[, "Uclustering"] <- mcmc_pp$clustering[psurvey1$i, 1]
-with(psurvey1, table(g, Uclustering))
-```
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"psurvey_latent"``, package ``=`` ``"clustGLMM"``)`\
+`psurvey1`` ``<-`` `[`merge`](https://rdrr.io/r/base/merge.html)`(``psurvey``, ``psurvey_latent``, by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"i"``, ``"j"``)``)`\
+`psurvey1`` ``<-`` ``psurvey1``[``psurvey1``$``j`` ``==`` ``1``, ``]`\
+`psurvey1``[``, ``"Uclustering"``]`` ``<-`` ``mcmc_pp``$``clustering``[``psurvey1``$``i``, ``1``]`\
+[`with`](https://rdrr.io/r/base/with.html)`(``psurvey1``, `[`table`](https://rdrr.io/r/base/table.html)`(``g``, ``Uclustering``)``)`
 
     ##    Uclustering
     ## g     1   2   3
-    ##   1   0 204   0
-    ##   2 140   2   9
-    ##   3   2   0 143
+    ##   1 204   0   0
+    ##   2   2   7 142
+    ##   3   0 143   2
 
-``` r
+\
+[`with`](https://rdrr.io/r/base/with.html)`(``psurvey1``, ``mclust``::`[`classError`](https://mclust-org.github.io/mclust/reference/classError.html)`(``g``, ``Uclustering``)``$``errorRate``)`
 
-with(psurvey1, mclust::classError(g, Uclustering)$errorRate)
-```
-
-    ## [1] 0.026
+    ## [1] 0.022
 
 After suitable relabeling, the misclassification error is indeed very
-low (0.026). To permute the labels and align them with the true labels
+low (0.022). To permute the labels and align them with the true labels
 function
 [`permute_cluster_labels()`](https://vavrajan.github.io/clustGLMM/reference/post_processing.md)
 can be used. This function can also be used to align the cluster labels
 across multiple chains. Using `perm`, we specify how to permute the
 labels.
 
-``` r
-
-perm <- list(c(3, 1, 2))             
-mcmc_perm <- permute_cluster_labels(mcmc_pp, perm = perm)
-```
+\
+`perm`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``3``, ``1``, ``2``)``)``             `\
+`mcmc_perm`` ``<-`` `[`permute_cluster_labels`](https://vavrajan.github.io/clustGLMM/reference/post_processing.md)`(``mcmc_pp``, perm ``=`` ``perm``)`
 
 However, for consistency in the analysis and interpretation of the
 clusters we continue working with the original post-processed MCMC
@@ -2190,16 +2204,14 @@ Finally, we plot the observed data again, but also include the
 information to which cluster each respondent is assigned using argument
 `group`.
 
-``` r
-
-psurvey$Uclustering <- mcmc_pp$clustering[psurvey$i, 1]
-par(mar = c(4, 4, 1, 0.5), mfrow = c(1, 3))
-plot_num_vs_x_grouped(psurvey, "income", x = "age",  id = "i", group = "Uclustering",
-                      add_lowess = TRUE, legend_placement = "topleft")
-plot_num_vs_x_grouped(psurvey, "ntrips", x = "age",  id = "i", group = "Uclustering",
-                      add_lowess = TRUE, legend_placement = "topleft")
-plot_cat_vs_x_grouped(psurvey, "satisfaction", x = "age", group = "Uclustering")
-```
+\
+`psurvey``$``Uclustering`` ``<-`` ``mcmc_pp``$``clustering``[``psurvey``$``i``, ``1``]`\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``4``, ``1``, ``0.5``)``, mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``3``)``)`\
+[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"income"``, x ``=`` ``"age"``,  id ``=`` ``"i"``, group ``=`` ``"Uclustering"``,`\
+`                      add_lowess ``=`` ``TRUE``, legend_placement ``=`` ``"topleft"``)`\
+[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"ntrips"``, x ``=`` ``"age"``,  id ``=`` ``"i"``, group ``=`` ``"Uclustering"``,`\
+`                      add_lowess ``=`` ``TRUE``, legend_placement ``=`` ``"topleft"``)`\
+[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``psurvey``, ``"satisfaction"``, x ``=`` ``"age"``, group ``=`` ``"Uclustering"``)`
 
 ![Estimated clustering of the data. Colors refer to clusters, smoothed
 mean function is
@@ -2208,9 +2220,8 @@ added.](clustGLMM_files/figure-html/psurvey-final-clustering-1.png)
 Estimated clustering of the data. Colors refer to clusters, smoothed
 mean function is added.
 
-Figure @ref(fig:psurvey-final-clustering) clearly shows the differences
-between the clusters which were not visible in Figure
-@ref(fig:psurvey-outcomes-vs-age). Note that using the true cluster
+The plot clearly shows the differences between the clusters which were
+not visible in the aggregate plot. Note that using the true cluster
 labels available in `data("psurvey_latent", package = "clustGLMM")`, we
 would essentially obtain the same differences up to label permutation.
 
@@ -2218,42 +2229,34 @@ So far we considered the classification of respondents based on the
 sampled indicators. Alternatively, the posterior distribution of the
 clustering probabilities $`u_{i,g}`$ could be determined and used to
 obtain clustering probabilities for already observed or new respondents.
-$`u_{i,g}`$ is the probability induced by the model that observation
-$`i`$ belongs to component $`g`$ where the random effects are integrated
-out.
+These clustering probabilities are obtained with
+[`clustering_probabilities_and_deviance()`](https://vavrajan.github.io/clustGLMM/reference/clustering_probabilities_and_deviance.md).
 
-Function
-[`clustering_probabilities_and_deviance()`](https://vavrajan.github.io/clustGLMM/reference/clustering_probabilities_and_deviance.md)
-evaluates these clustering probabilities at carefully chosen iterations
-(which could be parallelized), see @ref(eq:integral-bi-approx).
-
-``` r
-
-pmcmc <- clustering_probabilities_and_deviance(
-    mcmc_pp, data = psurvey, id = "i",
-    start = 1, end = mcmc_pp$iter, thin = 10, chains = 1, NGQ = 1)
-```
+\
+`pmcmc`` ``<-`` `[`clustering_probabilities_and_deviance`](https://vavrajan.github.io/clustGLMM/reference/clustering_probabilities_and_deviance.md)`(``mcmc_pp``, data ``=`` ``psurvey``, id ``=`` ``"i"``,`\
+`    start ``=`` ``1``, end ``=`` ``mcmc_pp``$``iter``, thin ``=`` ``10``, chains ``=`` ``1``, NGQ ``=`` ``1``)`
 
 Using `data = psurvey`, these clustering probabilities are determined
-for all original respondents. We reduce the samples by using only everth
-10-th sample (using thinning with `thin = 10`) and the rather crude
-Laplace approximation (`NGQ = 1`).
+for all respondents. To ensure that this example runs in a couple of
+seconds, we consider only every 10-th iteration (using thinning with
+`thin = 10`) and the rather crude Laplace approximation (`NGQ = 1`). In
+a real application, we suggest to use parallelization to reduce the
+computational burden and pursue a stepwise procedure to determine a
+suitable order comparing the approximations obtained.
 
 We compare the resulting clustering based on the clustering
 probabilities to the clustering obtained based on the sampled indicators
 to see that they align rather well:
 
-``` r
-
-psurvey1[, "clustering"] <- pmcmc$clustering[psurvey1$i, 1]
-with(psurvey1, table(Uclustering, clustering))
-```
+\
+`psurvey1``[``, ``"clustering"``]`` ``<-`` ``pmcmc``$``clustering``[``psurvey1``$``i``, ``1``]`\
+[`with`](https://rdrr.io/r/base/with.html)`(``psurvey1``, `[`table`](https://rdrr.io/r/base/table.html)`(``Uclustering``, ``clustering``)``)`
 
     ##            clustering
     ## Uclustering   1   2   3
-    ##           1 140   1   1
-    ##           2   1 205   0
-    ##           3   6   0 146
+    ##           1 206   0   0
+    ##           2   0 149   1
+    ##           3   0   0 144
 
 In the following, we visualize the posterior distributions of the
 clustering probabilities. We focus on subjects where the uncertainty is
@@ -2264,18 +2267,16 @@ here, since the density reaches extremely high values for one cluster,
 which makes the other two clusters almost flat despite being the two
 competing ones.
 
-``` r
-
-par(mar = c(4, 4, 2.5, 0.5), mfrow = c(1, 4))
-for (i in order(pmcmc$certainty[, 1])[1:4]) {
-  plot_clusters(pmcmc, what = "pUig_int", dimspec = i, 
-                chains = 1, setparmfrow = FALSE, doKern = FALSE, thin = 10)
-  mtext(paste0("true g=", perm[[1]][psurvey1$g[psurvey1$i == i]]), 
-        side = 3, line = 0.5, font = 2, cex = 0.8)
-  legend("bottomright", legend = 1:mcmc_pp$modeGplus[1], title = "Cluster", 
-       col = COL, lty = 1, bty = "n")
-}
-```
+\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``4``, ``2.5``, ``0.5``)``, mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``4``)``)`\
+`for`` ``(``i`` ``in`` `[`order`](https://rdrr.io/r/base/order.html)`(``pmcmc``$``certainty``[``, ``1``]``)``[``1``:``4``]``)`` ``{`\
+`  `[`plot_clusters`](https://vavrajan.github.io/clustGLMM/reference/plot_diagnostics.md)`(``pmcmc``, what ``=`` ``"pUig_int"``, dimspec ``=`` ``i``, `\
+`                chains ``=`` ``1``, setparmfrow ``=`` ``FALSE``, doKern ``=`` ``FALSE``, thin ``=`` ``10``)`\
+`  `[`mtext`](https://rdrr.io/r/graphics/mtext.html)`(`[`paste0`](https://rdrr.io/r/base/paste.html)`(``"true g="``, ``perm``[[``1``]``]``[``psurvey1``$``g``[``psurvey1``$``i`` ``==`` ``i``]``]``)``, `\
+`        side ``=`` ``3``, line ``=`` ``0.5``, font ``=`` ``2``, cex ``=`` ``0.8``)`\
+`  `[`legend`](https://rdrr.io/r/graphics/legend.html)`(``"bottomright"``, legend ``=`` ``1``:``mcmc_pp``$``modeGplus``[``1``]``, title ``=`` ``"Cluster"``, `\
+`       col ``=`` ``COL``, lty ``=`` ``1``, bty ``=`` ``"n"``)`\
+`}`
 
 ![Posterior distribution of clustering probabilities for subjects with
 the lowest certainty
@@ -2296,36 +2297,29 @@ estimated sequentially as the number of observations per respondent
 increases using `dynamic_prob = TRUE`. In this case we use all samples
 and a better approximation with `NGQ = 3`:
 
-``` r
-
-newdata <- data.frame(i = 501, 
-                      age = seq(19, 37, length.out = 10),
-                      income = seq(110, 180, length.out = 10),
-                      ntrips = 0:9,
-                      satisfaction = c(0, 0, 0, 1, 1, 1, 1, 2, 2, 2))
-mcmc_new <- clustering_probabilities_and_deviance(
-    mcmc_pp, data = newdata, id = "i", dynamic_prob = TRUE,
-    start = 1, end = mcmc_pp$iter, thin = 1, NGQ = 3)                                              
-```
+\
+`newdata`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``i ``=`` ``501``, age ``=`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``19``, ``39``, length.out ``=`` ``10``)``,`\
+`    income ``=`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``110``, ``200``, length.out ``=`` ``10``)``, ntrips ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``1``:``5``, each ``=`` ``2``)``,`\
+`    satisfaction ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``, ``0``, ``1``, ``1``, ``1``, ``1``, ``2``, ``2``, ``2``)``)`\
+`mcmc_new`` ``<-`` `[`clustering_probabilities_and_deviance`](https://vavrajan.github.io/clustGLMM/reference/clustering_probabilities_and_deviance.md)`(``mcmc_pp``, data ``=`` ``newdata``, id ``=`` ``"i"``, `\
+`    dynamic_prob ``=`` ``TRUE``, start ``=`` ``1``, end ``=`` ``mcmc_pp``$``iter``, thin ``=`` ``10``, NGQ ``=`` ``3``)``                                            `
 
 We visualize the sequentially estimated clustering probabilities for
 this respondent to indicate how cluster assignment varies when more
 information is available for this respondent.
 
-``` r
-
-sum_new <- summary(as_coda(mcmc_new))$quantiles
-fit <- matrix(sum_new[-c(1:2), "50%"], ncol = 3, byrow = FALSE)
-lwr <- matrix(sum_new[-c(1:2), "2.5%"], ncol = 3, byrow = FALSE)
-upr <- matrix(sum_new[-c(1:2), "97.5%"], ncol = 3, byrow = FALSE)
-
-par(mfrow = c(1, 1), mar = c(4, 4, 0.5, 0.5))
-matplot(x = newdata$age, y = fit, type = "l", col = COL, lwd = 3, lty = 1, 
-        xlab = "Age", ylab = "Clustering probability")
-matplot(x = newdata$age, y = lwr, type = "l", col = COL, lwd = 2, lty = 2, add = TRUE)
-matplot(x = newdata$age, y = upr, type = "l", col = COL, lwd = 2, lty = 2, add = TRUE)
-legend("topleft", legend = 1:3, title = "Cluster", col = COL, lwd = 3, lty = 1, bty = "n")
-```
+\
+`sum_new`` ``<-`` `[`summary`](https://rdrr.io/r/base/summary.html)`(`[`as_coda`](https://vavrajan.github.io/clustGLMM/reference/as_coda.md)`(``mcmc_new``)``)``$``quantiles`\
+`fit`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``sum_new``[``-`[`c`](https://rdrr.io/r/base/c.html)`(``1``:``2``)``, ``"50%"``]``, ncol ``=`` ``3``, byrow ``=`` ``FALSE``)`\
+`lwr`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``sum_new``[``-`[`c`](https://rdrr.io/r/base/c.html)`(``1``:``2``)``, ``"2.5%"``]``, ncol ``=`` ``3``, byrow ``=`` ``FALSE``)`\
+`upr`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``sum_new``[``-`[`c`](https://rdrr.io/r/base/c.html)`(``1``:``2``)``, ``"97.5%"``]``, ncol ``=`` ``3``, byrow ``=`` ``FALSE``)`\
+\
+[`par`](https://rdrr.io/r/graphics/par.html)`(``mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``)``, mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``4``, ``0.5``, ``0.5``)``)`\
+[`matplot`](https://rdrr.io/r/graphics/matplot.html)`(``x ``=`` ``newdata``$``age``, y ``=`` ``fit``, type ``=`` ``"l"``, col ``=`` ``COL``, lwd ``=`` ``3``, lty ``=`` ``1``, `\
+`        xlab ``=`` ``"Age"``, ylab ``=`` ``"Clustering probability"``, las ``=`` ``1``)`\
+[`matplot`](https://rdrr.io/r/graphics/matplot.html)`(``x ``=`` ``newdata``$``age``, y ``=`` ``lwr``, type ``=`` ``"l"``, col ``=`` ``COL``, lwd ``=`` ``2``, lty ``=`` ``2``, add ``=`` ``TRUE``)`\
+[`matplot`](https://rdrr.io/r/graphics/matplot.html)`(``x ``=`` ``newdata``$``age``, y ``=`` ``upr``, type ``=`` ``"l"``, col ``=`` ``COL``, lwd ``=`` ``2``, lty ``=`` ``2``, add ``=`` ``TRUE``)`\
+[`legend`](https://rdrr.io/r/graphics/legend.html)`(``"topleft"``, legend ``=`` ``1``:``3``, title ``=`` ``"Cluster"``, col ``=`` ``COL``, lwd ``=`` ``3``, lty ``=`` ``1``, bty ``=`` ``"n"``)`
 
 ![Posterior quantiles (2.5%, 50%, 97.5%) of clustering probabilities
 (dynamically in time) for newly observed
@@ -2335,13 +2329,12 @@ Posterior quantiles (2.5%, 50%, 97.5%) of clustering probabilities
 (dynamically in time) for newly observed respondent.
 
 As more and more observations for this new respondent are available the
-clustering probabilities evolve in time as depicted in Figure
-@ref(fig:psurvey-probability-new-data-plot). The high income at young
-age lead to rather high clustering probabilities for one custer, which
-shifts to another cluster due to the steady income growth and the high
-number of trips and level of satisfaction. These results also indicate
-how the clustering uncertainty decreases with more information being
-available for the individual.
+clustering probabilities evolve in time as depicted in the plot. The
+high income at young age lead to rather high clustering probabilities
+for one cluster, which shifts to another cluster due to the steady
+income growth and the high number of trips and level of satisfaction.
+These results also indicate how the clustering uncertainty decreases
+with more information being available for the individual.
 
 ## Summary
 
@@ -2365,11 +2358,16 @@ iterations, prediction and the clustering of new observations. We
 demonstrated the ease of usage as well as the broad range of
 functionality covered on an artificial dataset.
 
-## References
+The package was developed with a model-based clustering application in
+mind, assuming that distinctively different groups can be extracted from
+the data. We demonstrated the use of the package in such a situation. An
+alternative use case would be to fit mixtures of GLMMs to account for
+unobserved heterogeneity, while focusing inference on parameters which
+are constant across groups. In this case, no identification is required,
+but package **clustGLMM** is still useful to fit the model and perform
+posterior inference for parameters constant across groups.
 
-Bürkner, Paul-Christian. 2017. “brms: An R Package for Bayesian
-Multilevel Models Using Stan.” *Journal of Statistical Software* 80 (1):
-1–28. <https://doi.org/10.18637/jss.v080.i01>.
+## References
 
 Frühwirth-Schnatter, Sylvia. 2011. “Dealing with Label Switching Under
 Model Uncertainty.” Chap. 10 in *Mixtures: Estimation and Applications*,
@@ -2414,9 +2412,6 @@ Proust-Lima, Cécile, Viviane Philipps, and Benoit Liquet. 2017.
 “Estimation of Extended Mixed Models Using Latent Classes and Latent
 Processes: The R Package Lcmm.” *Journal of Statistical Software* 78
 (2): 1–56. <https://doi.org/10.18637/jss.v078.i02>.
-
-Stan Development Team. 2025. *RStan: The R Interface to Stan*.
-<https://mc-stan.org/>.
 
 Vávra, Jan, Arnošt Komárek, Bettina Grün, and Gertraud Malsiner-Walli.
 2024. “Clusterwise Multivariate Regression of Mixed-Type Panel Data.”

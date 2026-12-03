@@ -15,17 +15,17 @@
 
   Change the Output Formats of `clustGLMM`
 
-- [`clustering_probabilities_and_deviance()`](https://vavrajan.github.io/clustGLMM/reference/clustering_probabilities_and_deviance.md)
-  :
-
-  Evaluate Clustering Probabilities and Deviance of Output of
-  `clustGLMM`
-
 - [`clustGLMM-package`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM-package.md)
   : Model-Based Clustering of Mixed-Type Longitudinal Data
 
 - [`clustGLMM()`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)
   : Sample MCMC for a Mixture of GLMMs of Mixed-type
+
+- [`clustering_probabilities_and_deviance()`](https://vavrajan.github.io/clustGLMM/reference/clustering_probabilities_and_deviance.md)
+  :
+
+  Evaluate Clustering Probabilities and Deviance of Output of
+  `clustGLMM`
 
 - [`default_param()`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)
   [`default_save()`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)

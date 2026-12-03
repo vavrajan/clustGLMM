@@ -198,15 +198,15 @@ formula
 #> $ynum
 #> $ynum$fixed
 #> ~f
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ynum$group
 #> ~x
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ynum$random
 #> ~1
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ynum$offset
 #> [1] ""
@@ -215,15 +215,15 @@ formula
 #> $ypoi
 #> $ypoi$fixed
 #> ~f
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ypoi$group
 #> ~x
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ypoi$random
 #> ~1
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ypoi$offset
 #> [1] ""
@@ -232,15 +232,15 @@ formula
 #> $ybin
 #> $ybin$fixed
 #> ~f
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ybin$group
 #> ~x
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ybin$random
 #> ~1
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ybin$offset
 #> [1] ""
@@ -249,15 +249,15 @@ formula
 #> $yord
 #> $yord$fixed
 #> ~f
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $yord$group
 #> ~x
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $yord$random
 #> ~1
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $yord$offset
 #> [1] ""
@@ -266,15 +266,15 @@ formula
 #> $ycat
 #> $ycat$fixed
 #> ~f
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ycat$group
 #> ~x
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ycat$random
 #> ~1
-#> <environment: 0x000001cfd9667b30>
+#> <environment: 0x55b830836b10>
 #> 
 #> $ycat$offset
 #> [1] ""
@@ -305,14 +305,214 @@ mcmc <- clustGLMM(formula = formula, id = id, family = family,
 #> Inits for chain 1 are ready.
 #> Triggering C function.
 #> 
-#> Chain: 1, (1 %)Chain: 1, (2 %)Chain: 1, (3 %)Chain: 1, (4 %)Chain: 1, (5 %)Chain: 1, (6 %)Chain: 1, (7 %)Chain: 1, (8 %)Chain: 1, (9 %)Chain: 1, (10 %)Chain: 1, (11 %)Chain: 1, (12 %)Chain: 1, (13 %)Chain: 1, (14 %)Chain: 1, (15 %)Chain: 1, (16 %)Chain: 1, (17 %)Chain: 1, (18 %)Chain: 1, (19 %)Chain: 1, (20 %)Chain: 1, (21 %)Chain: 1, (22 %)Chain: 1, (23 %)Chain: 1, (24 %)Chain: 1, (25 %)Chain: 1, (26 %)Chain: 1, (27 %)Chain: 1, (28 %)Chain: 1, (29 %)Chain: 1, (30 %)Chain: 1, (31 %)Chain: 1, (32 %)Chain: 1, (33 %)Chain: 1, (34 %)Chain: 1, (35 %)Chain: 1, (36 %)Chain: 1, (37 %)Chain: 1, (38 %)Chain: 1, (39 %)Chain: 1, (40 %)Chain: 1, (41 %)Chain: 1, (42 %)Chain: 1, (43 %)Chain: 1, (44 %)Chain: 1, (45 %)Chain: 1, (46 %)Chain: 1, (47 %)Chain: 1, (48 %)Chain: 1, (49 %)Chain: 1, (50 %)Chain: 1, (51 %)Chain: 1, (52 %)Chain: 1, (53 %)Chain: 1, (54 %)Chain: 1, (55 %)Chain: 1, (56 %)Chain: 1, (57 %)Chain: 1, (58 %)Chain: 1, (59 %)Chain: 1, (60 %)Chain: 1, (61 %)Chain: 1, (62 %)Chain: 1, (63 %)Chain: 1, (64 %)Chain: 1, (65 %)Chain: 1, (66 %)Chain: 1, (67 %)Chain: 1, (68 %)Chain: 1, (69 %)Chain: 1, (70 %)Chain: 1, (71 %)Chain: 1, (72 %)Chain: 1, (73 %)Chain: 1, (74 %)Chain: 1, (75 %)Chain: 1, (76 %)Chain: 1, (77 %)Chain: 1, (78 %)Chain: 1, (79 %)Chain: 1, (80 %)Chain: 1, (81 %)Chain: 1, (82 %)Chain: 1, (83 %)Chain: 1, (84 %)Chain: 1, (85 %)Chain: 1, (86 %)Chain: 1, (87 %)Chain: 1, (88 %)Chain: 1, (89 %)Chain: 1, (90 %)Chain: 1, (91 %)Chain: 1, (92 %)Chain: 1, (93 %)Chain: 1, (94 %)Chain: 1, (95 %)Chain: 1, (96 %)Chain: 1, (97 %)Chain: 1, (98 %)Chain: 1, (99 %)Chain: 1, (100 %)
+#> Chain: 1, (1 %)
+Chain: 1, (2 %)
+Chain: 1, (3 %)
+Chain: 1, (4 %)
+Chain: 1, (5 %)
+Chain: 1, (6 %)
+Chain: 1, (7 %)
+Chain: 1, (8 %)
+Chain: 1, (9 %)
+Chain: 1, (10 %)
+Chain: 1, (11 %)
+Chain: 1, (12 %)
+Chain: 1, (13 %)
+Chain: 1, (14 %)
+Chain: 1, (15 %)
+Chain: 1, (16 %)
+Chain: 1, (17 %)
+Chain: 1, (18 %)
+Chain: 1, (19 %)
+Chain: 1, (20 %)
+Chain: 1, (21 %)
+Chain: 1, (22 %)
+Chain: 1, (23 %)
+Chain: 1, (24 %)
+Chain: 1, (25 %)
+Chain: 1, (26 %)
+Chain: 1, (27 %)
+Chain: 1, (28 %)
+Chain: 1, (29 %)
+Chain: 1, (30 %)
+Chain: 1, (31 %)
+Chain: 1, (32 %)
+Chain: 1, (33 %)
+Chain: 1, (34 %)
+Chain: 1, (35 %)
+Chain: 1, (36 %)
+Chain: 1, (37 %)
+Chain: 1, (38 %)
+Chain: 1, (39 %)
+Chain: 1, (40 %)
+Chain: 1, (41 %)
+Chain: 1, (42 %)
+Chain: 1, (43 %)
+Chain: 1, (44 %)
+Chain: 1, (45 %)
+Chain: 1, (46 %)
+Chain: 1, (47 %)
+Chain: 1, (48 %)
+Chain: 1, (49 %)
+Chain: 1, (50 %)
+Chain: 1, (51 %)
+Chain: 1, (52 %)
+Chain: 1, (53 %)
+Chain: 1, (54 %)
+Chain: 1, (55 %)
+Chain: 1, (56 %)
+Chain: 1, (57 %)
+Chain: 1, (58 %)
+Chain: 1, (59 %)
+Chain: 1, (60 %)
+Chain: 1, (61 %)
+Chain: 1, (62 %)
+Chain: 1, (63 %)
+Chain: 1, (64 %)
+Chain: 1, (65 %)
+Chain: 1, (66 %)
+Chain: 1, (67 %)
+Chain: 1, (68 %)
+Chain: 1, (69 %)
+Chain: 1, (70 %)
+Chain: 1, (71 %)
+Chain: 1, (72 %)
+Chain: 1, (73 %)
+Chain: 1, (74 %)
+Chain: 1, (75 %)
+Chain: 1, (76 %)
+Chain: 1, (77 %)
+Chain: 1, (78 %)
+Chain: 1, (79 %)
+Chain: 1, (80 %)
+Chain: 1, (81 %)
+Chain: 1, (82 %)
+Chain: 1, (83 %)
+Chain: 1, (84 %)
+Chain: 1, (85 %)
+Chain: 1, (86 %)
+Chain: 1, (87 %)
+Chain: 1, (88 %)
+Chain: 1, (89 %)
+Chain: 1, (90 %)
+Chain: 1, (91 %)
+Chain: 1, (92 %)
+Chain: 1, (93 %)
+Chain: 1, (94 %)
+Chain: 1, (95 %)
+Chain: 1, (96 %)
+Chain: 1, (97 %)
+Chain: 1, (98 %)
+Chain: 1, (99 %)
+Chain: 1, (100 %)
+
 #> Sampling of chain 1 is completed.
 #> Saving the last state of chain 1 is completed.
 #> Saving chain 1 is completed.
 #> Inits for chain 2 are ready.
 #> Triggering C function.
 #> 
-#> Chain: 2, (1 %)Chain: 2, (2 %)Chain: 2, (3 %)Chain: 2, (4 %)Chain: 2, (5 %)Chain: 2, (6 %)Chain: 2, (7 %)Chain: 2, (8 %)Chain: 2, (9 %)Chain: 2, (10 %)Chain: 2, (11 %)Chain: 2, (12 %)Chain: 2, (13 %)Chain: 2, (14 %)Chain: 2, (15 %)Chain: 2, (16 %)Chain: 2, (17 %)Chain: 2, (18 %)Chain: 2, (19 %)Chain: 2, (20 %)Chain: 2, (21 %)Chain: 2, (22 %)Chain: 2, (23 %)Chain: 2, (24 %)Chain: 2, (25 %)Chain: 2, (26 %)Chain: 2, (27 %)Chain: 2, (28 %)Chain: 2, (29 %)Chain: 2, (30 %)Chain: 2, (31 %)Chain: 2, (32 %)Chain: 2, (33 %)Chain: 2, (34 %)Chain: 2, (35 %)Chain: 2, (36 %)Chain: 2, (37 %)Chain: 2, (38 %)Chain: 2, (39 %)Chain: 2, (40 %)Chain: 2, (41 %)Chain: 2, (42 %)Chain: 2, (43 %)Chain: 2, (44 %)Chain: 2, (45 %)Chain: 2, (46 %)Chain: 2, (47 %)Chain: 2, (48 %)Chain: 2, (49 %)Chain: 2, (50 %)Chain: 2, (51 %)Chain: 2, (52 %)Chain: 2, (53 %)Chain: 2, (54 %)Chain: 2, (55 %)Chain: 2, (56 %)Chain: 2, (57 %)Chain: 2, (58 %)Chain: 2, (59 %)Chain: 2, (60 %)Chain: 2, (61 %)Chain: 2, (62 %)Chain: 2, (63 %)Chain: 2, (64 %)Chain: 2, (65 %)Chain: 2, (66 %)Chain: 2, (67 %)Chain: 2, (68 %)Chain: 2, (69 %)Chain: 2, (70 %)Chain: 2, (71 %)Chain: 2, (72 %)Chain: 2, (73 %)Chain: 2, (74 %)Chain: 2, (75 %)Chain: 2, (76 %)Chain: 2, (77 %)Chain: 2, (78 %)Chain: 2, (79 %)Chain: 2, (80 %)Chain: 2, (81 %)Chain: 2, (82 %)Chain: 2, (83 %)Chain: 2, (84 %)Chain: 2, (85 %)Chain: 2, (86 %)Chain: 2, (87 %)Chain: 2, (88 %)Chain: 2, (89 %)Chain: 2, (90 %)Chain: 2, (91 %)Chain: 2, (92 %)Chain: 2, (93 %)Chain: 2, (94 %)Chain: 2, (95 %)Chain: 2, (96 %)Chain: 2, (97 %)Chain: 2, (98 %)Chain: 2, (99 %)Chain: 2, (100 %)
+#> Chain: 2, (1 %)
+Chain: 2, (2 %)
+Chain: 2, (3 %)
+Chain: 2, (4 %)
+Chain: 2, (5 %)
+Chain: 2, (6 %)
+Chain: 2, (7 %)
+Chain: 2, (8 %)
+Chain: 2, (9 %)
+Chain: 2, (10 %)
+Chain: 2, (11 %)
+Chain: 2, (12 %)
+Chain: 2, (13 %)
+Chain: 2, (14 %)
+Chain: 2, (15 %)
+Chain: 2, (16 %)
+Chain: 2, (17 %)
+Chain: 2, (18 %)
+Chain: 2, (19 %)
+Chain: 2, (20 %)
+Chain: 2, (21 %)
+Chain: 2, (22 %)
+Chain: 2, (23 %)
+Chain: 2, (24 %)
+Chain: 2, (25 %)
+Chain: 2, (26 %)
+Chain: 2, (27 %)
+Chain: 2, (28 %)
+Chain: 2, (29 %)
+Chain: 2, (30 %)
+Chain: 2, (31 %)
+Chain: 2, (32 %)
+Chain: 2, (33 %)
+Chain: 2, (34 %)
+Chain: 2, (35 %)
+Chain: 2, (36 %)
+Chain: 2, (37 %)
+Chain: 2, (38 %)
+Chain: 2, (39 %)
+Chain: 2, (40 %)
+Chain: 2, (41 %)
+Chain: 2, (42 %)
+Chain: 2, (43 %)
+Chain: 2, (44 %)
+Chain: 2, (45 %)
+Chain: 2, (46 %)
+Chain: 2, (47 %)
+Chain: 2, (48 %)
+Chain: 2, (49 %)
+Chain: 2, (50 %)
+Chain: 2, (51 %)
+Chain: 2, (52 %)
+Chain: 2, (53 %)
+Chain: 2, (54 %)
+Chain: 2, (55 %)
+Chain: 2, (56 %)
+Chain: 2, (57 %)
+Chain: 2, (58 %)
+Chain: 2, (59 %)
+Chain: 2, (60 %)
+Chain: 2, (61 %)
+Chain: 2, (62 %)
+Chain: 2, (63 %)
+Chain: 2, (64 %)
+Chain: 2, (65 %)
+Chain: 2, (66 %)
+Chain: 2, (67 %)
+Chain: 2, (68 %)
+Chain: 2, (69 %)
+Chain: 2, (70 %)
+Chain: 2, (71 %)
+Chain: 2, (72 %)
+Chain: 2, (73 %)
+Chain: 2, (74 %)
+Chain: 2, (75 %)
+Chain: 2, (76 %)
+Chain: 2, (77 %)
+Chain: 2, (78 %)
+Chain: 2, (79 %)
+Chain: 2, (80 %)
+Chain: 2, (81 %)
+Chain: 2, (82 %)
+Chain: 2, (83 %)
+Chain: 2, (84 %)
+Chain: 2, (85 %)
+Chain: 2, (86 %)
+Chain: 2, (87 %)
+Chain: 2, (88 %)
+Chain: 2, (89 %)
+Chain: 2, (90 %)
+Chain: 2, (91 %)
+Chain: 2, (92 %)
+Chain: 2, (93 %)
+Chain: 2, (94 %)
+Chain: 2, (95 %)
+Chain: 2, (96 %)
+Chain: 2, (97 %)
+Chain: 2, (98 %)
+Chain: 2, (99 %)
+Chain: 2, (100 %)
+
 #> Sampling of chain 2 is completed.
 #> Saving the last state of chain 2 is completed.
 #> Saving chain 2 is completed.
@@ -394,7 +594,7 @@ summary(mcmc)
 #> InvSigma[1,2]          ynum_(Intercept)|ypoi_... -0.59577766  2.22835435
 #> InvSigma[2,2]          ypoi_(Intercept)|ypoi_...  3.66055735  6.50257077
 #> InvSigma[1,3]          ynum_(Intercept)|ybin_... -0.71155125 -0.20986042
-#> InvSigma[2,3]          ypoi_(Intercept)|ybin_... -1.25806666 -0.57041481
+#> InvSigma[2,3]          ypoi_(Intercept)|ybin_... -1.25806667 -0.57041481
 #> InvSigma[3,3]          ybin_(Intercept)|ybin_...  0.11050486  0.27460352
 #> InvSigma[1,4]          ynum_(Intercept)|yord_... -0.75446214 -0.06571313
 #> InvSigma[2,4]          ypoi_(Intercept)|yord_... -1.25272250 -0.57068565
@@ -437,56 +637,56 @@ summary(mcmc)
 #> corSigma[4,5]          yord_(Intercept)|ycat_... -0.20065234  0.03663521
 #>                                 50%         Mean           75%       97.5%
 #> beta_num_fix_ynum[1]   -0.014752214 -0.002152128  0.0721967884  0.22853116
-#> beta_poi_fix_ypoi[1]   -0.059993836 -0.056447015  0.0007314667  0.15833715
-#> beta_bin_fix_ybin[1]   -0.705138103 -0.701338938 -0.4862846718 -0.19009277
+#> beta_poi_fix_ypoi[1]   -0.059993836 -0.056447015  0.0007314666  0.15833715
+#> beta_bin_fix_ybin[1]   -0.705138104 -0.701338939 -0.4862846719 -0.19009277
 #> beta_ord_fix_yord[1]    0.439547400  0.438669695  0.4395473995  0.43954740
-#> beta_cat_fix_ycat[1,1]  0.333084707  0.425319505  0.6521057910  1.30513190
-#> beta_cat_fix_ycat[1,2]  0.807219403  0.892662138  1.0911168694  1.79079560
-#> beta_cat_fix_ycat[1,3]  0.291238796  0.265192972  0.5159236822  0.95200727
-#> InvSigma[1,1]           7.145602052  8.807772723 13.9638376683 19.74062596
-#> InvSigma[1,2]           4.099476730  4.153068160  6.3056780966 10.32234364
-#> InvSigma[2,2]           8.327749617  8.171150353  9.8433786219 12.80273118
-#> InvSigma[1,3]          -0.036868507  1.030816398  2.1258482546  5.66104352
-#> InvSigma[2,3]          -0.139453127 -0.183212606  0.0755741730  1.24361049
-#> InvSigma[3,3]           0.551301527  1.150978231  1.9139616926  4.21726961
-#> InvSigma[1,4]           0.276666406  0.636495902  0.9817104716  3.54768619
+#> beta_cat_fix_ycat[1,1]  0.333084705  0.425319503  0.6521057889  1.30513190
+#> beta_cat_fix_ycat[1,2]  0.807219403  0.892662138  1.0911168697  1.79079560
+#> beta_cat_fix_ycat[1,3]  0.291238794  0.265192972  0.5159236814  0.95200727
+#> InvSigma[1,1]           7.145602053  8.807772726 13.9638376723 19.74062599
+#> InvSigma[1,2]           4.099476730  4.153068160  6.3056780963 10.32234365
+#> InvSigma[2,2]           8.327749619  8.171150353  9.8433786242 12.80273119
+#> InvSigma[1,3]          -0.036868507  1.030816399  2.1258482550  5.66104354
+#> InvSigma[2,3]          -0.139453127 -0.183212607  0.0755741724  1.24361049
+#> InvSigma[3,3]           0.551301527  1.150978232  1.9139616942  4.21726962
+#> InvSigma[1,4]           0.276666406  0.636495902  0.9817104717  3.54768619
 #> InvSigma[2,4]          -0.058660776  0.106398485  0.5105776857  2.45477197
-#> InvSigma[3,4]          -0.084807111 -0.092794284  0.0387706542  0.44939535
-#> InvSigma[4,4]           1.615183346  1.641312000  1.8889025414  2.30910602
+#> InvSigma[3,4]          -0.084807111 -0.092794284  0.0387706541  0.44939535
+#> InvSigma[4,4]           1.615183346  1.641312000  1.8889025413  2.30910602
 #> InvSigma[1,5]          -0.194434009 -0.662139980 -0.0260599926  0.34422917
 #> InvSigma[2,5]          -0.420091247 -0.572026523 -0.0273819041  0.22103033
-#> InvSigma[3,5]          -0.073211594 -0.213725832 -0.0161180555  0.06656336
+#> InvSigma[3,5]          -0.073211594 -0.213725832 -0.0161180555  0.06656337
 #> InvSigma[4,5]          -0.190961213 -0.236989872  0.0054733123  0.13585613
-#> InvSigma[5,5]           0.637457856  0.681359008  0.9764749033  1.66448605
-#> Sigma[1,1]              0.244808030  0.269013993  0.3264562371  0.46960413
+#> InvSigma[5,5]           0.637457856  0.681359008  0.9764749030  1.66448605
+#> Sigma[1,1]              0.244808030  0.269013993  0.3264562370  0.46960413
 #> Sigma[1,2]             -0.113343767 -0.100570354 -0.0761459538  0.05078926
 #> Sigma[2,2]              0.229654637  0.229392186  0.2754164108  0.34612039
-#> Sigma[1,3]             -0.094115636 -0.045251377  0.0814372405  0.52122556
-#> Sigma[2,3]              0.179990399  0.166270301  0.2563736889  0.40421085
-#> Sigma[3,3]              2.417993769  3.135654092  4.4526941678  9.46617338
+#> Sigma[1,3]             -0.094115636 -0.045251377  0.0814372404  0.52122556
+#> Sigma[2,3]              0.179990400  0.166270301  0.2563736891  0.40421085
+#> Sigma[3,3]              2.417993770  3.135654092  4.4526941685  9.46617338
 #> Sigma[1,4]             -0.063062382 -0.062583408 -0.0115533973  0.11625645
 #> Sigma[2,4]              0.056196853  0.065655463  0.1138751295  0.22681121
-#> Sigma[3,4]              0.246670066  0.271218923  0.3662202204  0.89014943
-#> Sigma[4,4]              0.805433608  0.823421967  0.9192156158  1.20472194
+#> Sigma[3,4]              0.246670066  0.271218923  0.3662202203  0.89014943
+#> Sigma[4,4]              0.805433608  0.823421967  0.9192156158  1.20472195
 #> Sigma[1,5]             -0.007764895  0.010754120  0.0904229526  0.39978495
 #> Sigma[2,5]              0.126444681  0.134437667  0.2221984269  0.44663221
-#> Sigma[3,5]              0.384688545  0.573518251  0.7306975409  2.05380004
+#> Sigma[3,5]              0.384688544  0.573518251  0.7306975400  2.05380004
 #> Sigma[4,5]              0.302845533  0.248429026  0.4792866922  0.72238256
 #> Sigma[5,5]              2.241191280  3.087860775  4.4020267360  8.21392462
-#> sdSigma[1]              0.494778587  0.512413860  0.5713633603  0.68527427
+#> sdSigma[1]              0.494778587  0.512413860  0.5713633602  0.68527427
 #> sdSigma[2]              0.479222408  0.474406749  0.5248013039  0.58821313
-#> sdSigma[3]              1.554985763  1.636906661  2.1101394564  3.07657745
+#> sdSigma[3]              1.554985763  1.636906661  2.1101394565  3.07657745
 #> sdSigma[4]              0.897458043  0.902285404  0.9587573246  1.09759663
-#> sdSigma[5]              1.497060382  1.669872970  2.0980998089  2.86592277
+#> sdSigma[5]              1.497060382  1.669872969  2.0980998089  2.86592277
 #> corSigma[1,2]          -0.528610307 -0.443105694 -0.3717433471  0.16877781
-#> corSigma[1,3]          -0.126660708 -0.200955412  0.0680457264  0.31561051
-#> corSigma[2,3]           0.317887613  0.277009256  0.4395473005  0.55617320
-#> corSigma[1,4]          -0.131769408 -0.137620260 -0.0236216073  0.23259629
-#> corSigma[2,4]           0.143847816  0.151835761  0.2789439635  0.43764606
-#> corSigma[3,4]           0.191940432  0.189762141  0.2946568456  0.49800368
+#> corSigma[1,3]          -0.126660708 -0.200955412  0.0680457265  0.31561051
+#> corSigma[2,3]           0.317887613  0.277009256  0.4395473007  0.55617320
+#> corSigma[1,4]          -0.131769408 -0.137620260 -0.0236216074  0.23259629
+#> corSigma[2,4]           0.143847816  0.151835761  0.2789439636  0.43764606
+#> corSigma[3,4]           0.191940432  0.189762141  0.2946568454  0.49800368
 #> corSigma[1,5]          -0.009905088 -0.014310388  0.0949956301  0.30091215
-#> corSigma[2,5]           0.194085226  0.190906030  0.3302111133  0.54443515
-#> corSigma[3,5]           0.208628953  0.203288211  0.3029248848  0.44071189
+#> corSigma[2,5]           0.194085225  0.190906030  0.3302111132  0.54443515
+#> corSigma[3,5]           0.208628953  0.203288211  0.3029248846  0.44071189
 #> corSigma[4,5]           0.229289005  0.193190931  0.3499822792  0.48809723
 #> 
 #> Clustering-related parameters:

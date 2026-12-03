@@ -64,17 +64,22 @@ artificial data in a vignette.
 ## Examples
 
 ``` r
-### Generate psurvey data
+### Lower n=100 to lower computational time in example for CRAN
 set.seed(31415)
-n <- 500
+n <- 100 
 ldata <- generate_psurvey_data(n)
-psurvey1 <- ldata$data[,c("i", "j", "age", "income", "ntrips", "satisfaction")]
-psurvey_latent1 <- ldata$data[,c("i", "j", "g", "b_num", "b_poi", "b_ord")]
+psurvey <- ldata$data[,c("i", "j", "age", "income", "ntrips", "satisfaction")]
+psurvey_latent <- ldata$data[,c("i", "j", "g", "b_num", "b_poi", "b_ord")]
 
-data("psurvey", package = "clustGLMM")
-data("psurvey_latent", package = "clustGLMM")
-all.equal(psurvey, psurvey1)
-#> [1] TRUE
-all.equal(psurvey_latent, psurvey_latent1)
-#> [1] TRUE
+### Generate psurvey data of n=500
+# set.seed(31415)
+# n <- 500 
+# ldata <- generate_psurvey_data(n)
+# psurvey1 <- ldata$data[,c("i", "j", "age", "income", "ntrips", "satisfaction")]
+# psurvey_latent1 <- ldata$data[,c("i", "j", "g", "b_num", "b_poi", "b_ord")]
+
+# data("psurvey", package = "clustGLMM")
+# data("psurvey_latent", package = "clustGLMM")
+# all.equal(psurvey, psurvey1)
+# all.equal(psurvey_latent, psurvey_latent1)
 ```

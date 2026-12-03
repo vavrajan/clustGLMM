@@ -1,4 +1,26 @@
 url: https://vavrajan.github.io/clustGLMM/
 template:
   bootstrap: 5
-  
+navbar:
+  structure:
+    left: [reference, articles]
+    right: [search, info, github]
+  components:
+    info:
+      text: Info
+      menu:
+        - text: Links
+          href: index.html#links
+        - text: License
+          href: LICENSE-text.html
+        - text: Citation
+          href: authors.html#citation
+        - text: Developers
+          href: authors.html
+    articles:
+      text: Articles
+      menu:
+        - text: The R package clustGLMM 
+          href: articles/clustGLMM.html
+        - text: PBC analysis using clustGLMM
+          href: articles/pbc.html

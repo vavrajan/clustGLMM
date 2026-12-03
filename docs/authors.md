@@ -14,17 +14,20 @@
 
 ## Citation
 
+Source:
+[`inst/CITATION`](https://github.com/vavrajan/clustGLMM/blob/HEAD/inst/CITATION)
+
 Vávra J, Komárek A, Grün B, Malsiner-Walli G (2024). “Clusterwise
 multivariate regression of mixed-type panel data.” *Statistics and
 Computing*, **34**(46).
 [doi:10.1007/s11222-023-10304-5](https://doi.org/10.1007/s11222-023-10304-5).
 
-    @Article{,
-      title = {Clusterwise multivariate regression of mixed-type panel data},
-      author = {Jan Vávra and Arnošt Komárek and Bettina Grün and Gertraud Malsiner-Walli},
-      journal = {Statistics and Computing},
-      year = {2024},
-      volume = {34},
-      number = {46},
-      doi = {10.1007/s11222-023-10304-5},
-    }
+@Article{,\
+  title = {Clusterwise multivariate regression of mixed-type panel data},\
+  author = {Jan Vávra and Arnošt Komárek and Bettina Grün and Gertraud Malsiner-Walli},\
+  journal = {Statistics and Computing},\
+  year = {2024},\
+  volume = {34},\
+  number = {46},\
+  doi = {10.1007/s11222-023-10304-5},\
+}
