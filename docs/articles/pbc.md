@@ -16,12 +16,13 @@ The list of packages required for this analysis is:
 
 ### PBC910
 
-The sequential PBC data can be found as `pbcseq` in package `survival`.
-We restrict ourselves only to patients who survived the first 910 days
-(2.5 years). This subset was also considered in Komárek and Komárková
-(2014) and is contained in the dataset `PBC910` in package `mixAK`.
-Because we need more columns than `PBC910` provides we create our data
-from object `pbcseq` but take only the same rows as `PBC910`.
+The sequential PBC data can be found as `pbcseq` in package
+**survival**. We restrict the analysis to patients who survived the
+first 910 days (2.5 years). This subset was also considered in Komárek
+and Komárková (2014) and is contained in the dataset `PBC910` in package
+**mixAK**. Because we need more columns than `PBC910` provides we create
+our data from object `pbcseq` but retain only the patients included in
+`PBC910`.
 
 \
 [`data`](https://rdrr.io/r/utils/data.html)`(``"PBC910"``, package ``=`` ``"mixAK"``)`\
@@ -104,7 +105,7 @@ We see that some of the outcome values are missing. However, for
 `clustGLMM` there is no need to omit these rows from the analysis as
 long as the missing values are only among the modelled outcomes.
 
-Now we examine how does the outcomes evolve in time:
+Before analysis, we examine how the outcomes evolve in time:
 
 \
 [`layout`](https://rdrr.io/r/graphics/layout.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``1``, ``2``, ``2``, ``2``, `\
@@ -122,8 +123,8 @@ Now we examine how does the outcomes evolve in time:
 
 Some of the key inputs for `clustGLMM` are already prepared (`family`,
 `formula`), but there are still some key settings to be specified. Other
-than the regression coefficient parameters of the model may also be set
-to be group-specific. The default setting is provided by
+parameters than the regression coefficient parameters of the model may
+also be set to be group-specific. The default setting is provided by
 
 \
 `(``varying`` ``<-`` `[`default_varying`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``)``)`\
@@ -131,17 +132,17 @@ to be group-specific. The default setting is provided by
 `#>     TRUE     TRUE    FALSE    FALSE    FALSE`
 
 Only the precision of the errors of numeric outcomes and ordered
-intercepts are considered to be group-specific parameters by default. We
-set the precision matrix (`InvSigma`) of the vector of random intercepts
-to be group-specific as well, but keep its Wishart prior scale matrix
+intercepts are considered group-specific parameters by default. We set
+the precision matrix (`InvSigma`) of the vector of random intercepts to
+be group-specific as well, but keep its Wishart prior scale matrix
 `InvQ` common to all groups. Missing outcome values will be always
 predicted for the current cluster the individual is assigned to.
 
 \
 `varying``[``"InvSigma"``]`` ``<-`` ``TRUE`
 
-Next, we can choose which parameters are returned. We make just one
-change compared to the default setting and that is to save the predicted
+Next, we specify which parameters are returned. We make just one change
+compared to the default setting and that is to save the predicted
 missing values.
 
 \
@@ -151,27 +152,26 @@ missing values.
 For `tuning` we will use the default settings using `experience = TRUE`
 and for `param` the default setting when the number of clusters is
 assumed known and thus no sparsity inducing priors are required for the
-weights, except that we change the rate parameter of the precision for
-the noise term in the linear regression:
+weights. We only change the rate parameter of the precision for the
+noise term in the linear regression:
 
 \
 `tuning`` ``<-`` `[`default_tuning`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``experience ``=`` ``TRUE``)`\
 `param`` ``<-`` `[`default_param`](https://vavrajan.github.io/clustGLMM/reference/default_varying.md)`(``sparse ``=`` ``FALSE``)`\
 `param``[[``"prec_num_rte"``]``]`` ``<-`` ``1`
 
-We assume that we want to extract 2 clusters. We also apply
-standardization of covariates and outcomes to ensure that priors are
-truly non-informative. We run three randomly initialized chains for
-initial 1000 iterations.
+We specify the extraction of two clusters. We also apply standardization
+of covariates and outcomes to ensure that priors are non-informative. We
+run three randomly initialized chains for initial 1000 iterations.
 
 \
 `G`` ``<-`` ``2`\
 `nchains`` ``<-`` ``3`\
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345678``)`\
-`mcmc_burnin`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula ``=`` ``formula``, id ``=`` ``"id"``, family ``=`` ``family``, data ``=`` ``data``,`\
-`                         G ``=`` ``G``, nchains ``=`` ``nchains``, iter ``=`` ``1000``, `\
-`                         varying ``=`` ``varying``, save ``=`` ``save``, tuning ``=`` ``tuning``, param ``=`` ``param``,`\
-`                         standardize ``=`` ``TRUE``)`\
+`mcmc_burnin`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula ``=`` ``formula``, id ``=`` ``"id"``, family ``=`` ``family``,`\
+`                         data ``=`` ``data``, G ``=`` ``G``, nchains ``=`` ``nchains``, iter ``=`` ``1000``, `\
+`                         varying ``=`` ``varying``, save ``=`` ``save``, tuning ``=`` ``tuning``,`\
+`                         param ``=`` ``param``, standardize ``=`` ``TRUE``)`\
 `#> `\
 `#> Chain: 1, (1 %)Chain: 1, (2 %)Chain: 1, (3 %)Chain: 1, (4 %)Chain: 1, (5 %)Chain: 1, (6 %)Chain: 1, (7 %)Chain: 1, (8 %)Chain: 1, (9 %)Chain: 1, (10 %)Chain: 1, (11 %)Chain: 1, (12 %)Chain: 1, (13 %)Chain: 1, (14 %)Chain: 1, (15 %)Chain: 1, (16 %)Chain: 1, (17 %)Chain: 1, (18 %)Chain: 1, (19 %)Chain: 1, (20 %)Chain: 1, (21 %)Chain: 1, (22 %)Chain: 1, (23 %)Chain: 1, (24 %)Chain: 1, (25 %)Chain: 1, (26 %)Chain: 1, (27 %)Chain: 1, (28 %)Chain: 1, (29 %)Chain: 1, (30 %)Chain: 1, (31 %)Chain: 1, (32 %)Chain: 1, (33 %)Chain: 1, (34 %)Chain: 1, (35 %)Chain: 1, (36 %)Chain: 1, (37 %)Chain: 1, (38 %)Chain: 1, (39 %)Chain: 1, (40 %)Chain: 1, (41 %)Chain: 1, (42 %)Chain: 1, (43 %)Chain: 1, (44 %)Chain: 1, (45 %)Chain: 1, (46 %)Chain: 1, (47 %)Chain: 1, (48 %)Chain: 1, (49 %)Chain: 1, (50 %)Chain: 1, (51 %)Chain: 1, (52 %)Chain: 1, (53 %)Chain: 1, (54 %)Chain: 1, (55 %)Chain: 1, (56 %)Chain: 1, (57 %)Chain: 1, (58 %)Chain: 1, (59 %)Chain: 1, (60 %)Chain: 1, (61 %)Chain: 1, (62 %)Chain: 1, (63 %)Chain: 1, (64 %)Chain: 1, (65 %)Chain: 1, (66 %)Chain: 1, (67 %)Chain: 1, (68 %)Chain: 1, (69 %)Chain: 1, (70 %)Chain: 1, (71 %)Chain: 1, (72 %)Chain: 1, (73 %)Chain: 1, (74 %)Chain: 1, (75 %)Chain: 1, (76 %)Chain: 1, (77 %)Chain: 1, (78 %)Chain: 1, (79 %)Chain: 1, (80 %)Chain: 1, (81 %)Chain: 1, (82 %)Chain: 1, (83 %)Chain: 1, (84 %)Chain: 1, (85 %)Chain: 1, (86 %)Chain: 1, (87 %)Chain: 1, (88 %)Chain: 1, (89 %)Chain: 1, (90 %)Chain: 1, (91 %)Chain: 1, (92 %)Chain: 1, (93 %)Chain: 1, (94 %)Chain: 1, (95 %)Chain: 1, (96 %)Chain: 1, (97 %)Chain: 1, (98 %)Chain: 1, (99 %)Chain: 1, (100 %)`\
 `#> `\
@@ -227,10 +227,10 @@ and sample $`2\,000`$ iterations using the new tuning setting.
 
 \
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345678``)`\
-`mcmc_burnin2`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula ``=`` ``formula``, id ``=`` ``"id"``, family ``=`` ``family``, data ``=`` ``data``,`\
-`                          G ``=`` ``G``, nchains ``=`` ``nchains``, iter ``=`` ``2000``, `\
-`                          inits ``=`` ``mcmc_burnin``$``last``,`\
-`                          varying ``=`` ``varying``, save ``=`` ``save``, tuning ``=`` ``tuning``, param ``=`` ``param``,`\
+`mcmc_burnin2`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula ``=`` ``formula``, id ``=`` ``"id"``, family ``=`` ``family``,`\
+`                          data ``=`` ``data``, G ``=`` ``G``, nchains ``=`` ``nchains``, iter ``=`` ``2000``, `\
+`                          inits ``=`` ``mcmc_burnin``$``last``, varying ``=`` ``varying``,`\
+`                          save ``=`` ``save``, tuning ``=`` ``tuning``, param ``=`` ``param``,`\
 `                          standardize ``=`` ``TRUE``)`\
 `#> `\
 `#> Chain: 1, (1 %)Chain: 1, (2 %)Chain: 1, (3 %)Chain: 1, (4 %)Chain: 1, (5 %)Chain: 1, (6 %)Chain: 1, (7 %)Chain: 1, (8 %)Chain: 1, (9 %)Chain: 1, (10 %)Chain: 1, (11 %)Chain: 1, (12 %)Chain: 1, (13 %)Chain: 1, (14 %)Chain: 1, (15 %)Chain: 1, (16 %)Chain: 1, (17 %)Chain: 1, (18 %)Chain: 1, (19 %)Chain: 1, (20 %)Chain: 1, (21 %)Chain: 1, (22 %)Chain: 1, (23 %)Chain: 1, (24 %)Chain: 1, (25 %)Chain: 1, (26 %)Chain: 1, (27 %)Chain: 1, (28 %)Chain: 1, (29 %)Chain: 1, (30 %)Chain: 1, (31 %)Chain: 1, (32 %)Chain: 1, (33 %)Chain: 1, (34 %)Chain: 1, (35 %)Chain: 1, (36 %)Chain: 1, (37 %)Chain: 1, (38 %)Chain: 1, (39 %)Chain: 1, (40 %)Chain: 1, (41 %)Chain: 1, (42 %)Chain: 1, (43 %)Chain: 1, (44 %)Chain: 1, (45 %)Chain: 1, (46 %)Chain: 1, (47 %)Chain: 1, (48 %)Chain: 1, (49 %)Chain: 1, (50 %)Chain: 1, (51 %)Chain: 1, (52 %)Chain: 1, (53 %)Chain: 1, (54 %)Chain: 1, (55 %)Chain: 1, (56 %)Chain: 1, (57 %)Chain: 1, (58 %)Chain: 1, (59 %)Chain: 1, (60 %)Chain: 1, (61 %)Chain: 1, (62 %)Chain: 1, (63 %)Chain: 1, (64 %)Chain: 1, (65 %)Chain: 1, (66 %)Chain: 1, (67 %)Chain: 1, (68 %)Chain: 1, (69 %)Chain: 1, (70 %)Chain: 1, (71 %)Chain: 1, (72 %)Chain: 1, (73 %)Chain: 1, (74 %)Chain: 1, (75 %)Chain: 1, (76 %)Chain: 1, (77 %)Chain: 1, (78 %)Chain: 1, (79 %)Chain: 1, (80 %)Chain: 1, (81 %)Chain: 1, (82 %)Chain: 1, (83 %)Chain: 1, (84 %)Chain: 1, (85 %)Chain: 1, (86 %)Chain: 1, (87 %)Chain: 1, (88 %)Chain: 1, (89 %)Chain: 1, (90 %)Chain: 1, (91 %)Chain: 1, (92 %)Chain: 1, (93 %)Chain: 1, (94 %)Chain: 1, (95 %)Chain: 1, (96 %)Chain: 1, (97 %)Chain: 1, (98 %)Chain: 1, (99 %)Chain: 1, (100 %)`\
@@ -269,10 +269,11 @@ We continue to sample further $`10\,000`$ iterations starting from the
 last draw.
 
 \
-`mcmc`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula ``=`` ``formula``, id ``=`` ``"id"``, family ``=`` ``family``, data ``=`` ``data``,`\
-`                  G ``=`` ``G``, nchains ``=`` ``nchains``, iter ``=`` ``10000``, `\
-`                  inits ``=`` ``mcmc_burnin2``$``last``,`\
-`                  varying ``=`` ``varying``, save ``=`` ``save``, tuning ``=`` ``tuning``, param ``=`` ``param``, `\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``12345678``)`\
+`mcmc`` ``<-`` `[`clustGLMM`](https://vavrajan.github.io/clustGLMM/reference/clustGLMM.md)`(``formula ``=`` ``formula``, id ``=`` ``"id"``, family ``=`` ``family``,`\
+`                  data ``=`` ``data``, G ``=`` ``G``, nchains ``=`` ``nchains``, iter ``=`` ``10000``, `\
+`                  inits ``=`` ``mcmc_burnin2``$``last``, varying ``=`` ``varying``,`\
+`                  save ``=`` ``save``, tuning ``=`` ``tuning``, param ``=`` ``param``, `\
 `                  standardize ``=`` ``TRUE``)`\
 `#> `\
 `#> Chain: 1, (1 %)Chain: 1, (2 %)Chain: 1, (3 %)Chain: 1, (4 %)Chain: 1, (5 %)Chain: 1, (6 %)Chain: 1, (7 %)Chain: 1, (8 %)Chain: 1, (9 %)Chain: 1, (10 %)Chain: 1, (11 %)Chain: 1, (12 %)Chain: 1, (13 %)Chain: 1, (14 %)Chain: 1, (15 %)Chain: 1, (16 %)Chain: 1, (17 %)Chain: 1, (18 %)Chain: 1, (19 %)Chain: 1, (20 %)Chain: 1, (21 %)Chain: 1, (22 %)Chain: 1, (23 %)Chain: 1, (24 %)Chain: 1, (25 %)Chain: 1, (26 %)Chain: 1, (27 %)Chain: 1, (28 %)Chain: 1, (29 %)Chain: 1, (30 %)Chain: 1, (31 %)Chain: 1, (32 %)Chain: 1, (33 %)Chain: 1, (34 %)Chain: 1, (35 %)Chain: 1, (36 %)Chain: 1, (37 %)Chain: 1, (38 %)Chain: 1, (39 %)Chain: 1, (40 %)Chain: 1, (41 %)Chain: 1, (42 %)Chain: 1, (43 %)Chain: 1, (44 %)Chain: 1, (45 %)Chain: 1, (46 %)Chain: 1, (47 %)Chain: 1, (48 %)Chain: 1, (49 %)Chain: 1, (50 %)Chain: 1, (51 %)Chain: 1, (52 %)Chain: 1, (53 %)Chain: 1, (54 %)Chain: 1, (55 %)Chain: 1, (56 %)Chain: 1, (57 %)Chain: 1, (58 %)Chain: 1, (59 %)Chain: 1, (60 %)Chain: 1, (61 %)Chain: 1, (62 %)Chain: 1, (63 %)Chain: 1, (64 %)Chain: 1, (65 %)Chain: 1, (66 %)Chain: 1, (67 %)Chain: 1, (68 %)Chain: 1, (69 %)Chain: 1, (70 %)Chain: 1, (71 %)Chain: 1, (72 %)Chain: 1, (73 %)Chain: 1, (74 %)Chain: 1, (75 %)Chain: 1, (76 %)Chain: 1, (77 %)Chain: 1, (78 %)Chain: 1, (79 %)Chain: 1, (80 %)Chain: 1, (81 %)Chain: 1, (82 %)Chain: 1, (83 %)Chain: 1, (84 %)Chain: 1, (85 %)Chain: 1, (86 %)Chain: 1, (87 %)Chain: 1, (88 %)Chain: 1, (89 %)Chain: 1, (90 %)Chain: 1, (91 %)Chain: 1, (92 %)Chain: 1, (93 %)Chain: 1, (94 %)Chain: 1, (95 %)Chain: 1, (96 %)Chain: 1, (97 %)Chain: 1, (98 %)Chain: 1, (99 %)Chain: 1, (100 %)`\
@@ -340,63 +341,65 @@ three chains. We post-process the chains to resolve this issue:
 `#> analysis.`
 
 The output indicates that label switching could be successfully
-resolved. However, we still need to align the meaning across chains:
+resolved. However, we still need to align the meaning across chains
+using the automatically determined permutations:
 
 \
-`mcmc_pp`` ``<-`` `[`permute_cluster_labels`](https://vavrajan.github.io/clustGLMM/reference/post_processing.md)`(``mcmc_pp``)`` ``# automatically determined permutations`
+`mcmc_pp`` ``<-`` `[`permute_cluster_labels`](https://vavrajan.github.io/clustGLMM/reference/post_processing.md)`(``mcmc_pp``)`` `
 
-Now we can check some diagnostic tools for convergence provided by
-`coda` package:
+Now we can apply some diagnostic tools for convergence provided by the
+**coda** package for cluster-specific parameters:
 
 \
 `codamcmc`` ``<-`` `[`as_coda`](https://vavrajan.github.io/clustGLMM/reference/as_coda.md)`(``mcmc_pp``)`\
-`codamcmc_beta`` ``<-`` ``codamcmc``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^beta"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``codamcmc``[[``1``]``]``)``)``, drop``=``F``]`\
+`codamcmc_beta`` ``<-`` ``codamcmc``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^beta"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``codamcmc``[[``1``]``]``)``)``,`\
+`                          drop ``=`` ``FALSE``]`\
 `(``gel`` ``<-`` ``coda``::`[`gelman.diag`](https://rdrr.io/pkg/coda/man/gelman.diag.html)`(``codamcmc_beta``)``)`\
 `#> Potential scale reduction factors:`\
 `#> `\
 `#>                          Point est. Upper C.I.`\
-`#> beta_num_lbili(1)[1]           1.10       1.30`\
-`#> beta_num_lbili(1)[2]           1.00       1.00`\
-`#> beta_num_lbili(1)[3]           1.03       1.11`\
-`#> beta_num_lbili(1)[4]           1.18       1.52`\
-`#> beta_num_lalbumin(1)[1]        1.01       1.02`\
-`#> beta_num_lalbumin(1)[2]        1.04       1.14`\
+`#> beta_num_lbili(1)[1]           1.06       1.20`\
+`#> beta_num_lbili(1)[2]           1.01       1.02`\
+`#> beta_num_lbili(1)[3]           1.01       1.04`\
+`#> beta_num_lbili(1)[4]           1.08       1.26`\
+`#> beta_num_lalbumin(1)[1]        1.02       1.06`\
+`#> beta_num_lalbumin(1)[2]        1.00       1.00`\
 `#> beta_num_lalbumin(1)[3]        1.02       1.05`\
 `#> beta_num_lalbumin(1)[4]        1.04       1.13`\
-`#> beta_num_lbili(2)[1]           1.09       1.29`\
-`#> beta_num_lbili(2)[2]           1.10       1.32`\
-`#> beta_num_lbili(2)[3]           1.09       1.29`\
-`#> beta_num_lbili(2)[4]           1.01       1.04`\
-`#> beta_num_lalbumin(2)[1]        1.07       1.24`\
-`#> beta_num_lalbumin(2)[2]        1.05       1.15`\
-`#> beta_num_lalbumin(2)[3]        1.01       1.02`\
-`#> beta_num_lalbumin(2)[4]        1.09       1.26`\
-`#> beta_bin_spiders(1)[1]         1.04       1.14`\
-`#> beta_bin_spiders(1)[2]         1.00       1.01`\
-`#> beta_bin_spiders(1)[3]         1.09       1.29`\
-`#> beta_bin_spiders(1)[4]         1.07       1.18`\
-`#> beta_bin_hepato(1)[1]          1.03       1.09`\
-`#> beta_bin_hepato(1)[2]          1.02       1.07`\
-`#> beta_bin_hepato(1)[3]          1.02       1.04`\
-`#> beta_bin_hepato(1)[4]          1.09       1.26`\
-`#> beta_bin_spiders(2)[1]         1.04       1.12`\
-`#> beta_bin_spiders(2)[2]         1.02       1.05`\
-`#> beta_bin_spiders(2)[3]         1.04       1.15`\
-`#> beta_bin_spiders(2)[4]         1.01       1.03`\
-`#> beta_bin_hepato(2)[1]          1.10       1.30`\
-`#> beta_bin_hepato(2)[2]          1.02       1.06`\
-`#> beta_bin_hepato(2)[3]          1.08       1.24`\
-`#> beta_bin_hepato(2)[4]          1.04       1.13`\
-`#> beta_ord_ord_edema(1)[1]       1.00       1.01`\
-`#> beta_ord_ord_edema(1)[2]       1.02       1.07`\
-`#> beta_ord_ord_edema(1)[3]       1.12       1.35`\
-`#> beta_ord_ord_edema(2)[1]       1.01       1.02`\
-`#> beta_ord_ord_edema(2)[2]       1.06       1.19`\
-`#> beta_ord_ord_edema(2)[3]       1.06       1.20`\
+`#> beta_num_lbili(2)[1]           1.08       1.27`\
+`#> beta_num_lbili(2)[2]           1.01       1.04`\
+`#> beta_num_lbili(2)[3]           1.06       1.21`\
+`#> beta_num_lbili(2)[4]           1.14       1.40`\
+`#> beta_num_lalbumin(2)[1]        1.05       1.15`\
+`#> beta_num_lalbumin(2)[2]        1.00       1.00`\
+`#> beta_num_lalbumin(2)[3]        1.04       1.14`\
+`#> beta_num_lalbumin(2)[4]        1.00       1.01`\
+`#> beta_bin_spiders(1)[1]         1.06       1.20`\
+`#> beta_bin_spiders(1)[2]         1.03       1.10`\
+`#> beta_bin_spiders(1)[3]         1.02       1.06`\
+`#> beta_bin_spiders(1)[4]         1.11       1.36`\
+`#> beta_bin_hepato(1)[1]          1.01       1.03`\
+`#> beta_bin_hepato(1)[2]          1.00       1.00`\
+`#> beta_bin_hepato(1)[3]          1.03       1.08`\
+`#> beta_bin_hepato(1)[4]          1.02       1.06`\
+`#> beta_bin_spiders(2)[1]         1.05       1.18`\
+`#> beta_bin_spiders(2)[2]         1.02       1.08`\
+`#> beta_bin_spiders(2)[3]         1.06       1.20`\
+`#> beta_bin_spiders(2)[4]         1.01       1.01`\
+`#> beta_bin_hepato(2)[1]          1.05       1.16`\
+`#> beta_bin_hepato(2)[2]          1.01       1.01`\
+`#> beta_bin_hepato(2)[3]          1.08       1.23`\
+`#> beta_bin_hepato(2)[4]          1.02       1.06`\
+`#> beta_ord_ord_edema(1)[1]       1.01       1.03`\
+`#> beta_ord_ord_edema(1)[2]       1.04       1.12`\
+`#> beta_ord_ord_edema(1)[3]       1.01       1.02`\
+`#> beta_ord_ord_edema(2)[1]       1.01       1.03`\
+`#> beta_ord_ord_edema(2)[2]       1.03       1.09`\
+`#> beta_ord_ord_edema(2)[3]       1.05       1.15`\
 `#> `\
 `#> Multivariate psrf`\
 `#> `\
-`#> 1.65`\
+`#> 1.45`\
 `(``gew`` ``<-`` ``coda``::`[`geweke.diag`](https://rdrr.io/pkg/coda/man/geweke.diag.html)`(``codamcmc_beta``)``)`\
 `#> [[1]]`\
 `#> `\
@@ -404,25 +407,25 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#>     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] `\
-`#>                -1.423335                -1.096792                 1.365676                 0.832595 `\
+`#>                  1.54643                  4.22609                 -0.98294                 -1.18804 `\
 `#>  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] `\
-`#>                -3.536974                 1.693716                -0.540518                 9.588236 `\
+`#>                 -2.83865                  1.11916                  1.35885                  2.73983 `\
 `#>     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] `\
-`#>                 3.978702                 0.819678                -3.454032                -3.188135 `\
+`#>                 -0.18206                  1.79629                  0.66035                  0.04074 `\
 `#>  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] `\
-`#>                -0.427295                -1.576000                 0.225882                 0.542061 `\
+`#>                  0.42584                 -4.40514                  0.05716                 -2.41626 `\
 `#>   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] `\
-`#>                 1.227166                -0.989695                -0.085269                -1.914122 `\
+`#>                  2.28373                 -0.58447                  0.10983                 -2.94271 `\
 `#>    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] `\
-`#>                 0.787905                -2.203146                 0.073336                -1.662088 `\
+`#>                  4.34281                  0.51644                 -4.12248                 -1.22752 `\
 `#>   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] `\
-`#>                 0.007307                 0.866728                -0.482921                 1.374401 `\
+`#>                  1.04089                  1.29000                 -1.50495                  1.15887 `\
 `#>    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] `\
-`#>                 0.719130                -0.391738                -0.032901                -1.443279 `\
+`#>                 -0.56869                 -1.71616                  1.52401                 -0.68416 `\
 `#> beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] `\
-`#>                 3.777760                 0.453422                -4.466317                -4.493546 `\
+`#>                  6.09056                 -1.14677                 -0.63666                  2.61722 `\
 `#> beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] `\
-`#>                 0.107754                 0.589141 `\
+`#>                 -0.91393                  1.55277 `\
 `#> `\
 `#> `\
 `#> [[2]]`\
@@ -431,25 +434,25 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#>     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] `\
-`#>                  -0.4866                  -6.7711                   0.3888                   1.7339 `\
+`#>                 -4.68085                 -1.04296                  1.61316                  4.66744 `\
 `#>  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] `\
-`#>                  -1.3723                  -1.4057                   0.3495                   2.3184 `\
+`#>                  1.54555                  0.40162                 -0.04944                 -3.30786 `\
 `#>     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] `\
-`#>                   0.9175                   9.8008                   0.3253                  -1.6098 `\
+`#>                 -2.40838                 -3.28833                  1.90729                  1.15757 `\
 `#>  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] `\
-`#>                  -2.8137                  -0.5303                   0.6828                   2.5642 `\
+`#>                  3.94756                 -0.24560                 -3.17276                 -1.87398 `\
 `#>   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] `\
-`#>                   2.9175                  -0.2921                  -3.7003                  -1.4002 `\
+`#>                 -3.47351                 -1.71892                  1.45207                  2.28860 `\
 `#>    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] `\
-`#>                   0.9534                   0.2287                  -2.0403                   0.2492 `\
+`#>                 -3.57474                 -0.58737                  1.06587                  4.77407 `\
 `#>   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] `\
-`#>                   0.4916                   1.7043                  -1.8711                   1.3933 `\
+`#>                 -0.44283                  2.71193                  1.04489                  0.75209 `\
 `#>    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] `\
-`#>                   0.9939                   0.3023                  -0.3230                  -0.8089 `\
+`#>                 -0.99515                  2.66496                  0.93843                  1.19427 `\
 `#> beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] `\
-`#>                   2.7295                  -1.4452                  -0.8162                  -0.3803 `\
+`#>                  1.79500                  1.10606                  0.50806                 -2.24887 `\
 `#> beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] `\
-`#>                  -0.8450                   0.9627 `\
+`#>                  2.56343                  1.65940 `\
 `#> `\
 `#> `\
 `#> [[3]]`\
@@ -458,38 +461,39 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#>     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] `\
-`#>                  0.53911                  2.50185                 -0.40208                 -0.95815 `\
+`#>                  0.06012                 12.00158                  0.91017                 -2.33981 `\
 `#>  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] `\
-`#>                  2.11374                 -5.59391                  1.08114                 -5.61361 `\
+`#>                  2.18690                 -2.55192                  1.10199                 -5.68566 `\
 `#>     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] `\
-`#>                 -1.41809                 -2.18130                  0.36345                  2.09245 `\
+`#>                 -1.32810                -10.96840                 -3.42841                  5.30673 `\
 `#>  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] `\
-`#>                 -2.14862                  3.94957                  0.77051                  3.39680 `\
+`#>                 -4.78293                  0.43130                  2.83280                  5.14660 `\
 `#>   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] `\
-`#>                 -3.88478                  1.33437                  4.03513                  2.00620 `\
+`#>                 -0.55491                  0.74992                  1.11537                  0.82747 `\
 `#>    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] `\
-`#>                 -1.22969                  4.22796                  0.25924                  0.69954 `\
+`#>                 -0.59971                 -1.67528                  1.52365                 -1.55546 `\
 `#>   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] `\
-`#>                  2.39954                 -0.84407                 -2.08190                 -2.15929 `\
+`#>                  1.64997                 -0.31031                 -2.15452                 -0.09070 `\
 `#>    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] `\
-`#>                  3.13146                 -2.13124                 -1.66727                 -3.10458 `\
+`#>                  1.23996                 -0.68321                 -1.98961                  1.82908 `\
 `#> beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] `\
-`#>                  0.86878                 -0.18474                  1.94926                 -0.04662 `\
+`#>                  3.24717                  1.90328                  6.39000                  1.38235 `\
 `#> beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] `\
-`#>                 -2.16684                 -3.60072`\
-`codamcmc_ord`` ``<-`` ``codamcmc``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^c_ord"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``codamcmc``[[``1``]``]``)``)``, drop``=``F``]`\
+`#>                 -0.99133                 -3.40276`\
+`codamcmc_ord`` ``<-`` ``codamcmc``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^c_ord"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``codamcmc``[[``1``]``]``)``)``,`\
+`                         drop ``=`` ``FALSE``]`\
 `(``gel`` ``<-`` ``coda``::`[`gelman.diag`](https://rdrr.io/pkg/coda/man/gelman.diag.html)`(``codamcmc_ord``)``)`\
 `#> Potential scale reduction factors:`\
 `#> `\
 `#>                       Point est. Upper C.I.`\
-`#> c_ord_ord_edema(1)[1]       1.09       1.26`\
-`#> c_ord_ord_edema(1)[2]       1.08       1.25`\
-`#> c_ord_ord_edema(2)[1]       1.09       1.29`\
-`#> c_ord_ord_edema(2)[2]       1.09       1.29`\
+`#> c_ord_ord_edema(1)[1]       1.04       1.10`\
+`#> c_ord_ord_edema(1)[2]       1.03       1.10`\
+`#> c_ord_ord_edema(2)[1]       1.01       1.03`\
+`#> c_ord_ord_edema(2)[2]       1.01       1.03`\
 `#> `\
 `#> Multivariate psrf`\
 `#> `\
-`#> 1.13`\
+`#> 1.02`\
 `(``gew`` ``<-`` ``coda``::`[`geweke.diag`](https://rdrr.io/pkg/coda/man/geweke.diag.html)`(``codamcmc_ord``)``)`\
 `#> [[1]]`\
 `#> `\
@@ -497,7 +501,7 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>               -0.9209               -0.4620                1.0213                0.9492 `\
+`#>               -0.5954               -0.3629                0.6505                0.8830 `\
 `#> `\
 `#> `\
 `#> [[2]]`\
@@ -506,7 +510,7 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>               -1.6819               -2.1405               -0.4446               -0.4704 `\
+`#>                 1.650                 1.819                 3.351                 3.525 `\
 `#> `\
 `#> `\
 `#> [[3]]`\
@@ -515,20 +519,21 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>                 1.042                 1.370                -3.727                -3.761`\
-`codamcmc_sdSigma`` ``<-`` ``codamcmc``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^sdSigma"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``codamcmc``[[``1``]``]``)``)``, drop``=``F``]`\
+`#>                 3.753                 4.167                -1.945                -1.645`\
+`codamcmc_sdSigma`` ``<-`` ``codamcmc``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^sdSigma"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``codamcmc``[[``1``]``]``)``)``,`\
+`                             drop ``=`` ``FALSE``]`\
 `(``gel`` ``<-`` ``coda``::`[`gelman.diag`](https://rdrr.io/pkg/coda/man/gelman.diag.html)`(``codamcmc_ord``)``)`\
 `#> Potential scale reduction factors:`\
 `#> `\
 `#>                       Point est. Upper C.I.`\
-`#> c_ord_ord_edema(1)[1]       1.09       1.26`\
-`#> c_ord_ord_edema(1)[2]       1.08       1.25`\
-`#> c_ord_ord_edema(2)[1]       1.09       1.29`\
-`#> c_ord_ord_edema(2)[2]       1.09       1.29`\
+`#> c_ord_ord_edema(1)[1]       1.04       1.10`\
+`#> c_ord_ord_edema(1)[2]       1.03       1.10`\
+`#> c_ord_ord_edema(2)[1]       1.01       1.03`\
+`#> c_ord_ord_edema(2)[2]       1.01       1.03`\
 `#> `\
 `#> Multivariate psrf`\
 `#> `\
-`#> 1.13`\
+`#> 1.02`\
 `(``gew`` ``<-`` ``coda``::`[`geweke.diag`](https://rdrr.io/pkg/coda/man/geweke.diag.html)`(``codamcmc_ord``)``)`\
 `#> [[1]]`\
 `#> `\
@@ -536,7 +541,7 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>               -0.9209               -0.4620                1.0213                0.9492 `\
+`#>               -0.5954               -0.3629                0.6505                0.8830 `\
 `#> `\
 `#> `\
 `#> [[2]]`\
@@ -545,7 +550,7 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>               -1.6819               -2.1405               -0.4446               -0.4704 `\
+`#>                 1.650                 1.819                 3.351                 3.525 `\
 `#> `\
 `#> `\
 `#> [[3]]`\
@@ -554,20 +559,21 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>                 1.042                 1.370                -3.727                -3.761`\
-`codamcmc_corSigma`` ``<-`` ``codamcmc``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^corSigma"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``codamcmc``[[``1``]``]``)``)``, drop``=``F``]`\
+`#>                 3.753                 4.167                -1.945                -1.645`\
+`codamcmc_corSigma`` ``<-`` ``codamcmc``[``, `[`grep`](https://rdrr.io/r/base/grep.html)`(``"^corSigma"``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``codamcmc``[[``1``]``]``)``)``,`\
+`                              drop ``=`` ``FALSE``]`\
 `(``gel`` ``<-`` ``coda``::`[`gelman.diag`](https://rdrr.io/pkg/coda/man/gelman.diag.html)`(``codamcmc_ord``)``)`\
 `#> Potential scale reduction factors:`\
 `#> `\
 `#>                       Point est. Upper C.I.`\
-`#> c_ord_ord_edema(1)[1]       1.09       1.26`\
-`#> c_ord_ord_edema(1)[2]       1.08       1.25`\
-`#> c_ord_ord_edema(2)[1]       1.09       1.29`\
-`#> c_ord_ord_edema(2)[2]       1.09       1.29`\
+`#> c_ord_ord_edema(1)[1]       1.04       1.10`\
+`#> c_ord_ord_edema(1)[2]       1.03       1.10`\
+`#> c_ord_ord_edema(2)[1]       1.01       1.03`\
+`#> c_ord_ord_edema(2)[2]       1.01       1.03`\
 `#> `\
 `#> Multivariate psrf`\
 `#> `\
-`#> 1.13`\
+`#> 1.02`\
 `(``gew`` ``<-`` ``coda``::`[`geweke.diag`](https://rdrr.io/pkg/coda/man/geweke.diag.html)`(``codamcmc_ord``)``)`\
 `#> [[1]]`\
 `#> `\
@@ -575,7 +581,7 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>               -0.9209               -0.4620                1.0213                0.9492 `\
+`#>               -0.5954               -0.3629                0.6505                0.8830 `\
 `#> `\
 `#> `\
 `#> [[2]]`\
@@ -584,7 +590,7 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>               -1.6819               -2.1405               -0.4446               -0.4704 `\
+`#>                 1.650                 1.819                 3.351                 3.525 `\
 `#> `\
 `#> `\
 `#> [[3]]`\
@@ -593,9 +599,9 @@ Now we can check some diagnostic tools for convergence provided by
 `#> Fraction in 2nd window = 0.5 `\
 `#> `\
 `#> c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] `\
-`#>                 1.042                 1.370                -3.727                -3.761`
+`#>                 3.753                 4.167                -1.945                -1.645`
 
-We then continue to assess convergence and inspect some trace plots:
+We also inspect some trace plots:
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc_pp``, ng_trace_chain_split ``=`` ``FALSE``)`
@@ -622,8 +628,8 @@ We then continue to assess convergence and inspect some trace plots:
 
 ![](figure-pbc/plot-mcmc_pp-traceplots-5.png)
 
-We can also perform further diagnostics and inspect the auto-correlation
-in the MCMC draws of a parameter:
+Further possible diagnostic checks could also inspect the
+auto-correlation in the MCMC draws of a parameter:
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mcmc_pp``, ``"beta_ord"``, which ``=`` ``"ACF"``, thin ``=`` ``1``)`
@@ -635,8 +641,8 @@ in the MCMC draws of a parameter:
 
 ![](figure-pbc/plot-mcmc_pp-ACF-2.png)
 
-Also the cluster-specific distribution of parameters can be summarized
-chain-specific using kernel density plot:
+We also summarize the cluster-specific distribution of a parameter in a
+chain-specific kernel density plot:
 
 \
 `ch`` ``<-`` ``1`\
@@ -644,7 +650,9 @@ chain-specific using kernel density plot:
 
 ![](figure-pbc/plot-mcmc_pp-clusters-kde-1.png)![](figure-pbc/plot-mcmc_pp-clusters-kde-2.png)
 
-We also inspect the summary of the fitted model based on the MCMC draws:
+In addition to using the visual tools, we can also inspect the fitted
+model through its `summary` method which in particular provides a
+summary of the MCMC draws:
 
 \
 `mcmc_pp_summary`` ``<-`` `[`summary`](https://rdrr.io/r/base/summary.html)`(``mcmc_pp``, thin ``=`` ``5``)`\
@@ -657,17 +665,17 @@ We also inspect the summary of the fitted model based on the MCMC draws:
 `#> -----------------------------------------------------------------------`\
 `#> Latent variables:`\
 `#>                Observation 2.5% 25% 50%   Mean 75% 97.5%`\
-`#> naY_spiders[1]  52, id=113    0   1   1 0.9360   1     1`\
-`#> naY_spiders[2] 188, id=152    0   0   0 0.1485   0     1`\
-`#> naY_spiders[3] 399, id=215    0   0   1 0.5970   1     1`\
-`#> naY_spiders[4] 683, id=311    0   0   0 0.0915   0     1`\
-`#> naY_spiders[5]  771, id=53    0   0   1 0.5800   1     1`\
-`#> naY_hepato[1]   52, id=113    0   1   1 0.8940   1     1`\
-`#> naY_hepato[2]  188, id=152    0   1   1 0.8945   1     1`\
-`#> naY_hepato[3]  399, id=215    0   1   1 0.8425   1     1`\
-`#> naY_hepato[4]  641, id=298    0   1   1 0.8365   1     1`\
-`#> naY_hepato[5]  683, id=311    0   0   0 0.1885   0     1`\
-`#> naY_hepato[6]   771, id=53    0   1   1 0.9735   1     1`\
+`#> naY_spiders[1]  52, id=113    0   1   1 0.9390   1     1`\
+`#> naY_spiders[2] 188, id=152    0   0   0 0.1640   0     1`\
+`#> naY_spiders[3] 399, id=215    0   0   1 0.5430   1     1`\
+`#> naY_spiders[4] 683, id=311    0   0   0 0.0870   0     1`\
+`#> naY_spiders[5]  771, id=53    0   0   1 0.5470   1     1`\
+`#> naY_hepato[1]   52, id=113    0   1   1 0.9010   1     1`\
+`#> naY_hepato[2]  188, id=152    0   1   1 0.8775   1     1`\
+`#> naY_hepato[3]  399, id=215    0   1   1 0.8630   1     1`\
+`#> naY_hepato[4]  641, id=298    0   1   1 0.8580   1     1`\
+`#> naY_hepato[5]  683, id=311    0   0   0 0.1915   0     1`\
+`#> naY_hepato[6]   771, id=53    0   1   1 0.9515   1     1`\
 [`print`](https://rdrr.io/r/base/print.html)`(``mcmc_pp_summary``, which ``=`` ``"clust_param"``, chain ``=`` ``1``:``nchains``)`\
 `#> -----------------------------------------------------------------------`\
 `#> Chain 1`\
@@ -676,11 +684,11 @@ We also inspect the summary of the fitted model based on the MCMC draws:
 `#> Summary of the parameter estimates`\
 `#> -----------------------------------------------------------------------`\
 `#> Clustering-related parameters:`\
-`#>         2.5%    25%   50%   Mean    75%  97.5%`\
-`#> Gplus 2.0000 2.0000 2.000 2.0000 2.0000 2.0000`\
-`#> e0    1.3893 2.8338 4.012 4.3177 5.3620 9.0986`\
-`#> w(1)  0.3069 0.3515 0.377 0.3762 0.3999 0.4447`\
-`#> w(2)  0.5553 0.6001 0.623 0.6238 0.6485 0.6931`\
+`#>         2.5%    25%    50%   Mean    75%  97.5%`\
+`#> Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000`\
+`#> e0    1.2886 2.7310 3.8309 4.1249 5.2292 8.3649`\
+`#> w(1)  0.2837 0.3353 0.3619 0.3614 0.3879 0.4372`\
+`#> w(2)  0.5628 0.6121 0.6381 0.6386 0.6647 0.7163`\
 `#> `\
 `#> -----------------------------------------------------------------------`\
 `#> Chain 2`\
@@ -691,9 +699,9 @@ We also inspect the summary of the fitted model based on the MCMC draws:
 `#> Clustering-related parameters:`\
 `#>         2.5%    25%    50%   Mean    75%  97.5%`\
 `#> Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000`\
-`#> e0    1.2020 2.7877 3.9920 4.2779 5.3551 8.9828`\
-`#> w(1)  0.3474 0.3937 0.4192 0.4186 0.4423 0.4922`\
-`#> w(2)  0.5078 0.5577 0.5808 0.5814 0.6063 0.6526`\
+`#> e0    1.2787 2.7206 3.7471 4.1250 5.2203 9.0496`\
+`#> w(1)  0.2832 0.3285 0.3522 0.3531 0.3773 0.4273`\
+`#> w(2)  0.5727 0.6227 0.6478 0.6469 0.6715 0.7168`\
 `#> `\
 `#> -----------------------------------------------------------------------`\
 `#> Chain 3`\
@@ -704,9 +712,9 @@ We also inspect the summary of the fitted model based on the MCMC draws:
 `#> Clustering-related parameters:`\
 `#>         2.5%    25%    50%   Mean    75%  97.5%`\
 `#> Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000`\
-`#> e0    1.2724 2.9352 4.1910 4.3952 5.5291 8.8245`\
-`#> w(1)  0.3341 0.3733 0.3962 0.3969 0.4201 0.4632`\
-`#> w(2)  0.5368 0.5799 0.6038 0.6031 0.6267 0.6659`\
+`#> e0    1.2955 2.8952 4.0415 4.3560 5.4999 9.1259`\
+`#> w(1)  0.3184 0.3640 0.3883 0.3881 0.4123 0.4583`\
+`#> w(2)  0.5417 0.5877 0.6117 0.6119 0.6360 0.6816`\
 [`print`](https://rdrr.io/r/base/print.html)`(``mcmc_pp_summary``, which ``=`` ``"group_param"``,`\
 `      pattern ``=`` ``"beta_num_.*2]$"``, chains ``=`` ``1``:``nchains``)`\
 `#> -----------------------------------------------------------------------`\
@@ -716,14 +724,14 @@ We also inspect the summary of the fitted model based on the MCMC draws:
 `#> Summary of the parameter estimates`\
 `#> -----------------------------------------------------------------------`\
 `#> Parameters specific for cluster g=1:`\
-`#>                         Effect     2.5%      25%     50%     Mean     75%    97.5%`\
-`#> beta_num_lbili(1)[2]      time  0.11515  0.16803  0.1950  0.19482  0.2210  0.27011`\
-`#> beta_num_lalbumin(1)[2]   time -0.04785 -0.03607 -0.0291 -0.02913 -0.0222 -0.01007`\
+`#>                         Effect     2.5%      25%      50%     Mean      75%     97.5%`\
+`#> beta_num_lbili(1)[2]      time  0.11370  0.16377  0.19300  0.19219  0.21996  0.270078`\
+`#> beta_num_lalbumin(1)[2]   time -0.04724 -0.03457 -0.02807 -0.02802 -0.02149 -0.009062`\
 `#> `\
 `#> Parameters specific for cluster g=2:`\
-`#>                         Effect      2.5%      25%      50%     Mean      75%     97.5%`\
-`#> beta_num_lbili(2)[2]      time  0.006981  0.02743  0.03771  0.03771  0.04784  0.068460`\
-`#> beta_num_lalbumin(2)[2]   time -0.023497 -0.01800 -0.01502 -0.01495 -0.01216 -0.005759`\
+`#>                         Effect     2.5%      25%      50%     Mean      75%     97.5%`\
+`#> beta_num_lbili(2)[2]      time  0.01298  0.03340  0.04426  0.04386  0.05466  0.075195`\
+`#> beta_num_lalbumin(2)[2]   time -0.02443 -0.01902 -0.01619 -0.01616 -0.01333 -0.008126`\
 `#> `\
 `#> -----------------------------------------------------------------------`\
 `#> Chain 2`\
@@ -732,14 +740,14 @@ We also inspect the summary of the fitted model based on the MCMC draws:
 `#> Summary of the parameter estimates`\
 `#> -----------------------------------------------------------------------`\
 `#> Parameters specific for cluster g=1:`\
-`#>                         Effect     2.5%      25%      50%     Mean      75%     97.5%`\
-`#> beta_num_lbili(1)[2]      time  0.11482  0.16498  0.18978  0.18952  0.21311  0.262306`\
-`#> beta_num_lalbumin(1)[2]   time -0.04186 -0.03092 -0.02463 -0.02485 -0.01901 -0.007888`\
+`#>                         Effect     2.5%      25%      50%     Mean     75%     97.5%`\
+`#> beta_num_lbili(1)[2]      time  0.10962  0.16512  0.19532  0.19476  0.2228  0.281049`\
+`#> beta_num_lalbumin(1)[2]   time -0.04674 -0.03362 -0.02628 -0.02653 -0.0196 -0.006855`\
 `#> `\
 `#> Parameters specific for cluster g=2:`\
-`#>                         Effect       2.5%      25%      50%     Mean      75%     97.5%`\
-`#> beta_num_lbili(2)[2]      time  0.0006242  0.01992  0.03094  0.03142  0.04231  0.064916`\
-`#> beta_num_lalbumin(2)[2]   time -0.0256294 -0.01998 -0.01700 -0.01695 -0.01404 -0.008089`\
+`#>                         Effect     2.5%      25%      50%     Mean      75%     97.5%`\
+`#> beta_num_lbili(2)[2]      time  0.01382  0.03344  0.04368  0.04422  0.05459  0.075443`\
+`#> beta_num_lalbumin(2)[2]   time -0.02514 -0.01939 -0.01646 -0.01660 -0.01385 -0.008452`\
 `#> `\
 `#> -----------------------------------------------------------------------`\
 `#> Chain 3`\
@@ -748,14 +756,14 @@ We also inspect the summary of the fitted model based on the MCMC draws:
 `#> Summary of the parameter estimates`\
 `#> -----------------------------------------------------------------------`\
 `#> Parameters specific for cluster g=1:`\
-`#>                         Effect     2.5%     25%      50%     Mean      75%    97.5%`\
-`#> beta_num_lbili(1)[2]      time  0.11319  0.1671  0.19124  0.19211  0.21721  0.26947`\
-`#> beta_num_lalbumin(1)[2]   time -0.04459 -0.0326 -0.02628 -0.02636 -0.02001 -0.00877`\
+`#>                         Effect    2.5%      25%      50%     Mean      75%     97.5%`\
+`#> beta_num_lbili(1)[2]      time  0.1208  0.17267  0.19887  0.19794  0.22259  0.271641`\
+`#> beta_num_lalbumin(1)[2]   time -0.0466 -0.03409 -0.02782 -0.02774 -0.02145 -0.009462`\
 `#> `\
 `#> Parameters specific for cluster g=2:`\
 `#>                         Effect      2.5%      25%      50%     Mean      75%     97.5%`\
-`#> beta_num_lbili(2)[2]      time  0.004098  0.02417  0.03530  0.03506  0.04578  0.065554`\
-`#> beta_num_lalbumin(2)[2]   time -0.025324 -0.01951 -0.01663 -0.01657 -0.01363 -0.007989`
+`#> beta_num_lbili(2)[2]      time -0.001513  0.02147  0.03280  0.03282  0.04484  0.064703`\
+`#> beta_num_lalbumin(2)[2]   time -0.025522 -0.01919 -0.01598 -0.01601 -0.01286 -0.007109`
 
 We classify subjects based on chain `ch =` 1 of the fitted model:
 
@@ -768,11 +776,16 @@ We visualize the data and include the classification information:
 [`layout`](https://rdrr.io/r/graphics/layout.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``1``, ``2``, ``2``, ``2``, `\
 `                ``3``, ``3``, ``4``, ``4``, ``5``, ``5``)``, nrow ``=`` ``2``, byrow ``=`` ``TRUE``)``)`\
 [`par`](https://rdrr.io/r/graphics/par.html)`(``mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``4``, ``1``, ``0.5``)``)`\
-[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"lbili"``, x ``=`` ``"time"``, group ``=`` ``"Uclustering"``, id ``=`` ``"id"``)`\
-[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"lalbumin"``, x ``=`` ``"time"``, group ``=`` ``"Uclustering"``, id ``=`` ``"id"``)`\
-[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"spiders"``, x ``=`` ``"time"``, group ``=`` ``"Uclustering"``, main ``=`` ``"spiders"``)`\
-[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"hepato"``, x ``=`` ``"time"``, group ``=`` ``"Uclustering"``, main ``=`` ``"hepato"``)`\
-[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"ord_edema"``, x ``=`` ``"time"``, group ``=`` ``"Uclustering"``, main ``=`` ``"ord_edema"``)`
+[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"lbili"``, x ``=`` ``"time"``,`\
+`                      group ``=`` ``"Uclustering"``, id ``=`` ``"id"``)`\
+[`plot_num_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"lalbumin"``, x ``=`` ``"time"``,`\
+`                      group ``=`` ``"Uclustering"``, id ``=`` ``"id"``)`\
+[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"spiders"``, x ``=`` ``"time"``,`\
+`                      group ``=`` ``"Uclustering"``, main ``=`` ``"spiders"``)`\
+[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"hepato"``, x ``=`` ``"time"``,`\
+`                      group ``=`` ``"Uclustering"``, main ``=`` ``"hepato"``)`\
+[`plot_cat_vs_x_grouped`](https://vavrajan.github.io/clustGLMM/reference/plot_cat_vs_x_grouped.md)`(``data``, y ``=`` ``"ord_edema"``, x ``=`` ``"time"``,`\
+`                      group ``=`` ``"Uclustering"``, main ``=`` ``"ord_edema"``)`
 
 ![](figure-pbc/plot-pbc-vs-time-clustered-1.png)
 
@@ -785,11 +798,11 @@ between the two groups based on the subject classifications:
 `clustering_counts`\
 `#> `\
 `#>   1   2 `\
-`#>  92 168`\
+`#>  90 170`\
 [`prop.table`](https://rdrr.io/r/base/proportions.html)`(``clustering_counts``)`\
 `#> `\
 `#>      1      2 `\
-`#> 0.3538 0.6462`\
+`#> 0.3462 0.6538`\
 \
 `fit`` ``<-`` `[`survfit`](https://rdrr.io/pkg/survival/man/survfit.html)`(`[`Surv`](https://rdrr.io/pkg/survival/man/Surv.html)`(``(``fu.days`` ``-`` ``910``)`` ``/`` ``365.24``, ``status`` ``==`` ``2``)`` ``~`` ``Uclustering``,`\
 `               data ``=`` ``clustering``)`\

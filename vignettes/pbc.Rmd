@@ -36,12 +36,12 @@ library("clustGLMM")
 ## PBC910
 
 The sequential PBC data can be found as `pbcseq` in package
-`survival`.  We restrict ourselves only to patients who survived the
+**survival**.  We restrict the analysis to patients who survived the
 first 910 days (2.5 years). This subset was also considered in
 @KomarekKomarkovaJSS14mixAK and is contained in the dataset `PBC910`
-in package `mixAK`.  Because we need more columns than `PBC910`
-provides we create our data from object `pbcseq` but take only the same
-rows as `PBC910`.
+in package **mixAK**.  Because we need more columns than `PBC910`
+provides we create our data from object `pbcseq` but retain only the
+patients included in `PBC910`.
 
 ```{r pbc-data}
 data("PBC910", package = "mixAK")
@@ -110,7 +110,7 @@ We see that some of the outcome values are missing.  However, for
 `clustGLMM` there is no need to omit these rows from the analysis as
 long as the missing values are only among the modelled outcomes.
 
-Now we examine how does the outcomes evolve in time:
+Before analysis, we examine how the outcomes evolve in time:
 
 ```{r plot-pbc-vs-time}
 layout(matrix(c(1, 1, 1, 2, 2, 2, 
@@ -127,16 +127,17 @@ plot_cat_vs_x_grouped(data, y = "ord_edema", x = "time", main = "ord_edema")
 
 Some of the key inputs for `clustGLMM` are already prepared (`family`,
 `formula`), but there are still some key settings to be specified.
-Other than the regression coefficient parameters of the model may also
-be set to be group-specific.  The default setting is provided by
+Other parameters than the regression coefficient parameters of the
+model may also be set to be group-specific.  The default setting is
+provided by
 
 ```{r varying}
 (varying <- default_varying())
 ```
 
 Only the precision of the errors of numeric outcomes and ordered
-intercepts are considered to be group-specific parameters by default.
-We set the precision matrix (`InvSigma`) of the vector of random
+intercepts are considered group-specific parameters by default.  We
+set the precision matrix (`InvSigma`) of the vector of random
 intercepts to be group-specific as well, but keep its Wishart prior
 scale matrix `InvQ` common to all groups.  Missing outcome values will
 be always predicted for the current cluster the individual is assigned
@@ -146,7 +147,7 @@ to.
 varying["InvSigma"] <- TRUE
 ```
 
-Next, we can choose which parameters are returned.  We make just one
+Next, we specify which parameters are returned.  We make just one
 change compared to the default setting and that is to save the
 predicted missing values.
 
@@ -158,8 +159,8 @@ save["naY"] <- TRUE
 For `tuning` we will use the default settings using `experience =
 TRUE` and for `param` the default setting when the number of clusters
 is assumed known and thus no sparsity inducing priors are required for
-the weights, except that we change the rate parameter of the precision
-for the noise term in the linear regression:
+the weights. We only change the rate parameter of the precision for
+the noise term in the linear regression:
 
 ```{r tuning}
 tuning <- default_tuning(experience = TRUE)
@@ -167,33 +168,32 @@ param <- default_param(sparse = FALSE)
 param[["prec_num_rte"]] <- 1
 ```
 
-We assume that we want to extract 2 clusters.  We also apply
+We specify the extraction of two clusters.  We also apply
 standardization of covariates and outcomes to ensure that priors are
-truly non-informative.  We run three randomly initialized chains for
-initial 1000 iterations.
+non-informative.  We run three randomly initialized chains for initial
+1000 iterations.
 
 ```{r clustGLMM-burnin, echo = TRUE, eval = TRUE}
 G <- 2
 nchains <- 3
 set.seed(12345678)
-mcmc_burnin <- clustGLMM(formula = formula, id = "id", family = family, data = data,
-                         G = G, nchains = nchains, iter = 1000, 
-                         varying = varying, save = save, tuning = tuning, param = param,
-                         standardize = TRUE)
+mcmc_burnin <- clustGLMM(formula = formula, id = "id", family = family,
+                         data = data, G = G, nchains = nchains, iter = 1000, 
+                         varying = varying, save = save, tuning = tuning,
+                         param = param, standardize = TRUE)
 ```
 
 ```{r clustGLMM-burnin-loadsave, echo = FALSE, eval = FALSE}
 G <- 2
 nchains <- 3
-
-if(file.exists("pbc_burnin.rda")){
+if (file.exists("pbc_burnin.rda")) {
   load(file = "pbc_burnin.rda")
-}else{
+} else {
   set.seed(12345678)
-  mcmc_burnin <- clustGLMM(formula = formula, id = "id", family = family, data = data,
-                           G = G, nchains = nchains, iter = 1000, 
-                           varying = varying, save = save, tuning = tuning, param = param,
-                           standardize = TRUE)
+  mcmc_burnin <- clustGLMM(formula = formula, id = "id", family = family,
+                           data = data, G = G, nchains = nchains, iter = 1000, 
+                           varying = varying, save = save, tuning = tuning,
+                           param = param, standardize = TRUE)
   save(mcmc_burnin, file = "pbc_burnin.rda")
 }
 ```
@@ -234,22 +234,22 @@ setting.
 
 ```{r clustGLMM-burnin2, echo = TRUE, eval = TRUE}
 set.seed(12345678)
-mcmc_burnin2 <- clustGLMM(formula = formula, id = "id", family = family, data = data,
-                          G = G, nchains = nchains, iter = 2000, 
-                          inits = mcmc_burnin$last,
-                          varying = varying, save = save, tuning = tuning, param = param,
+mcmc_burnin2 <- clustGLMM(formula = formula, id = "id", family = family,
+                          data = data, G = G, nchains = nchains, iter = 2000, 
+                          inits = mcmc_burnin$last, varying = varying,
+                          save = save, tuning = tuning, param = param,
                           standardize = TRUE)
 ```
 
 ```{r clustGLMM-burnin2-loadsave, echo = FALSE, eval = FALSE}
-if(file.exists("pbc_burnin2.rda")){
+if (file.exists("pbc_burnin2.rda")) {
   load(file = "pbc_burnin2.rda")
-}else{
+} else {
   set.seed(12345678)
-  mcmc_burnin2 <- clustGLMM(formula = formula, id = "id", family = family, data = data,
-                            G = G, nchains = nchains, iter = 2000, 
-                            inits = mcmc_burnin$last,
-                            varying = varying, save = save, tuning = tuning, param = param,
+  mcmc_burnin2 <- clustGLMM(formula = formula, id = "id", family = family,
+                            data = data, G = G, nchains = nchains, iter = 2000, 
+                            inits = mcmc_burnin$last, varying = varying,
+                            save = save, tuning = tuning, param = param,
                             standardize = TRUE)
   save(mcmc_burnin2, file = "pbc_burnin2.rda")
 }
@@ -272,23 +272,24 @@ We continue to sample further $10\,000$ iterations starting from the
 last draw.
 
 ```{r clustGLMM, echo = TRUE, eval = TRUE}
-mcmc <- clustGLMM(formula = formula, id = "id", family = family, data = data,
-                  G = G, nchains = nchains, iter = 10000, 
-                  inits = mcmc_burnin2$last,
-                  varying = varying, save = save, tuning = tuning, param = param, 
+set.seed(12345678)
+mcmc <- clustGLMM(formula = formula, id = "id", family = family,
+                  data = data, G = G, nchains = nchains, iter = 10000, 
+                  inits = mcmc_burnin2$last, varying = varying,
+                  save = save, tuning = tuning, param = param, 
                   standardize = TRUE)
 ```
 
 ```{r clustGLMM-loadsave, echo = FALSE, eval = FALSE}
-if(file.exists("pbc_mcmc.rda")){
+if (file.exists("pbc_mcmc.rda")) {
   load(file = "pbc_mcmc.rda")
-}else{
+} else {
   set.seed(12345678)
-  mcmc <- clustGLMM(formula = formula, id = "id", family = family, data = data,
-                  G = G, nchains = nchains, iter = 10000, 
-                  inits = mcmc_burnin2$last,
-                  varying = varying, save = save, tuning = tuning, param = param, 
-                  standardize = TRUE)
+  mcmc <- clustGLMM(formula = formula, id = "id", family = family,
+                    data = data, G = G, nchains = nchains, iter = 10000, 
+                    inits = mcmc_burnin2$last, varying = varying,
+                    save = save, tuning = tuning, param = param, 
+                    standardize = TRUE)
   save(mcmc, file = "pbc_mcmc.rda")
 }
 ```
@@ -315,32 +316,38 @@ mcmc_pp <- post_processing(mcmc)
 mcmc_pp
 ```
 
-The output indicates that label switching could be successfully resolved. 
-However, we still need to align the meaning across chains:
+The output indicates that label switching could be successfully
+resolved.  However, we still need to align the meaning across chains
+using the automatically determined permutations:
+
 ```{r permute-mcmc-labels}
-mcmc_pp <- permute_cluster_labels(mcmc_pp) # automatically determined permutations
+mcmc_pp <- permute_cluster_labels(mcmc_pp) 
 ```
 
-Now we can check some diagnostic tools for convergence provided by `coda` package:
+Now we can apply some diagnostic tools for convergence provided by the
+**coda** package for cluster-specific parameters:
+
 ```{r gelman-geweke-diagnostics}
 codamcmc <- as_coda(mcmc_pp)
-codamcmc_beta <- codamcmc[, grep("^beta", colnames(codamcmc[[1]])), drop=F]
+codamcmc_beta <- codamcmc[, grep("^beta", colnames(codamcmc[[1]])),
+                          drop = FALSE]
 (gel <- coda::gelman.diag(codamcmc_beta))
 (gew <- coda::geweke.diag(codamcmc_beta))
-codamcmc_ord <- codamcmc[, grep("^c_ord", colnames(codamcmc[[1]])), drop=F]
+codamcmc_ord <- codamcmc[, grep("^c_ord", colnames(codamcmc[[1]])),
+                         drop = FALSE]
 (gel <- coda::gelman.diag(codamcmc_ord))
 (gew <- coda::geweke.diag(codamcmc_ord))
-codamcmc_sdSigma <- codamcmc[, grep("^sdSigma", colnames(codamcmc[[1]])), drop=F]
+codamcmc_sdSigma <- codamcmc[, grep("^sdSigma", colnames(codamcmc[[1]])),
+                             drop = FALSE]
 (gel <- coda::gelman.diag(codamcmc_ord))
 (gew <- coda::geweke.diag(codamcmc_ord))
-codamcmc_corSigma <- codamcmc[, grep("^corSigma", colnames(codamcmc[[1]])), drop=F]
+codamcmc_corSigma <- codamcmc[, grep("^corSigma", colnames(codamcmc[[1]])),
+                              drop = FALSE]
 (gel <- coda::gelman.diag(codamcmc_ord))
 (gew <- coda::geweke.diag(codamcmc_ord))
 ```
 
-
-We then continue to assess convergence and inspect some
-trace plots:
+We also inspect some trace plots:
 
 ```{r plot-mcmc_pp-traceplots}
 plot(mcmc_pp, ng_trace_chain_split = FALSE)
@@ -350,23 +357,25 @@ plot(mcmc_pp, "c_ord")
 plot(mcmc_pp, "w")
 ```
 
-We can also perform further diagnostics and inspect the
-auto-correlation in the MCMC draws of a  parameter:
+Further possible diagnostic checks could also inspect the
+auto-correlation in the MCMC draws of a parameter:
 
 ```{r plot-mcmc_pp-ACF}
 plot(mcmc_pp, "beta_ord", which = "ACF", thin = 1)
 plot(mcmc_pp, "beta_ord", which = "ACF", thin = 10)
 ```
 
-Also the cluster-specific distribution of parameters can be summarized
-chain-specific using kernel density plot:
+We also summarize the cluster-specific distribution of a parameter in a
+chain-specific kernel density plot:
 
 ```{r plot-mcmc_pp-clusters-kde}
 ch <- 1
 plot(mcmc_pp, "beta_bin", "clusters_kerneldensity", chain = ch)
 ```
 
-We also inspect the summary of the fitted model based on the MCMC draws:
+In addition to using the visual tools, we can also inspect the fitted
+model through its `summary` method which in particular provides a
+summary of the MCMC draws:
 
 ```{r summary}
 mcmc_pp_summary <- summary(mcmc_pp, thin = 5)
@@ -376,7 +385,9 @@ print(mcmc_pp_summary, which = "group_param",
       pattern = "beta_num_.*2]$", chains = 1:nchains)
 ```
 
-We classify subjects based on chain `ch = ` `r ch` of the fitted model:
+We classify subjects based on chain `ch = ` `r ch` of the fitted
+model:
+
 ```{r Uclustering}
 data[, "Uclustering"] <- mcmc_pp$clustering[as.character(data$id), ch]
 ```
@@ -387,11 +398,16 @@ We visualize the data and include the classification information:
 layout(matrix(c(1, 1, 1, 2, 2, 2, 
                 3, 3, 4, 4, 5, 5), nrow = 2, byrow = TRUE))
 par(mar = c(4, 4, 1, 0.5))
-plot_num_vs_x_grouped(data, y = "lbili", x = "time", group = "Uclustering", id = "id")
-plot_num_vs_x_grouped(data, y = "lalbumin", x = "time", group = "Uclustering", id = "id")
-plot_cat_vs_x_grouped(data, y = "spiders", x = "time", group = "Uclustering", main = "spiders")
-plot_cat_vs_x_grouped(data, y = "hepato", x = "time", group = "Uclustering", main = "hepato")
-plot_cat_vs_x_grouped(data, y = "ord_edema", x = "time", group = "Uclustering", main = "ord_edema")
+plot_num_vs_x_grouped(data, y = "lbili", x = "time",
+                      group = "Uclustering", id = "id")
+plot_num_vs_x_grouped(data, y = "lalbumin", x = "time",
+                      group = "Uclustering", id = "id")
+plot_cat_vs_x_grouped(data, y = "spiders", x = "time",
+                      group = "Uclustering", main = "spiders")
+plot_cat_vs_x_grouped(data, y = "hepato", x = "time",
+                      group = "Uclustering", main = "hepato")
+plot_cat_vs_x_grouped(data, y = "ord_edema", x = "time",
+                      group = "Uclustering", main = "ord_edema")
 ```
 
 Finally, we evaluate how the survival curves (beyond 910 days) 
