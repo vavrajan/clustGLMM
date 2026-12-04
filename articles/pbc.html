@@ -72,7 +72,7 @@
                         <h4 data-toc-skip class="author">Jan Vávra,
 Bettina Grün, Gertraud Malsiner-Walli, Arnošt Komárek</h4>
             
-            <h4 data-toc-skip class="date">2026-12-03</h4>
+            <h4 data-toc-skip class="date">2026-12-04</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/vavrajan/clustGLMM/blob/main/vignettes/pbc.Rmd" class="external-link"><code>vignettes/pbc.Rmd</code></a></small>
       <div class="d-none name"><code>pbc.Rmd</code></div>
@@ -96,13 +96,13 @@ also in <span class="citation">Vávra et al. (2024)</span>.</p>
 <h3 id="pbc910">PBC910<a class="anchor" aria-label="anchor" href="#pbc910"></a>
 </h3>
 <p>The sequential PBC data can be found as <code>pbcseq</code> in
-package <code>survival</code>. We restrict ourselves only to patients
+package <strong>survival</strong>. We restrict the analysis to patients
 who survived the first 910 days (2.5 years). This subset was also
 considered in <span class="citation">Komárek and Komárková (2014)</span>
 and is contained in the dataset <code>PBC910</code> in package
-<code>mixAK</code>. Because we need more columns than
+<strong>mixAK</strong>. Because we need more columns than
 <code>PBC910</code> provides we create our data from object
-<code>pbcseq</code> but take only the same rows as
+<code>pbcseq</code> but retain only the patients included in
 <code>PBC910</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"PBC910"</span>, package <span class="op">=</span> <span class="st">"mixAK"</span><span class="op">)</span></span>
@@ -175,7 +175,7 @@ analysis:</p>
 <code>clustGLMM</code> there is no need to omit these rows from the
 analysis as long as the missing values are only among the modelled
 outcomes.</p>
-<p>Now we examine how does the outcomes evolve in time:</p>
+<p>Before analysis, we examine how the outcomes evolve in time:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, </span>
 <span>                <span class="fl">3</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">5</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
@@ -192,23 +192,23 @@ outcomes.</p>
 </h3>
 <p>Some of the key inputs for <code>clustGLMM</code> are already
 prepared (<code>family</code>, <code>formula</code>), but there are
-still some key settings to be specified. Other than the regression
-coefficient parameters of the model may also be set to be
+still some key settings to be specified. Other parameters than the
+regression coefficient parameters of the model may also be set to be
 group-specific. The default setting is provided by</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">varying</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/default_varying.html">default_varying</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; prec_num    c_ord InvSigma     InvQ      naY </span></span>
 <span><span class="co">#&gt;     TRUE     TRUE    FALSE    FALSE    FALSE</span></span></code></pre></div>
 <p>Only the precision of the errors of numeric outcomes and ordered
-intercepts are considered to be group-specific parameters by default. We
-set the precision matrix (<code>InvSigma</code>) of the vector of random
+intercepts are considered group-specific parameters by default. We set
+the precision matrix (<code>InvSigma</code>) of the vector of random
 intercepts to be group-specific as well, but keep its Wishart prior
 scale matrix <code>InvQ</code> common to all groups. Missing outcome
 values will be always predicted for the current cluster the individual
 is assigned to.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">varying</span><span class="op">[</span><span class="st">"InvSigma"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div>
-<p>Next, we can choose which parameters are returned. We make just one
+<p>Next, we specify which parameters are returned. We make just one
 change compared to the default setting and that is to save the predicted
 missing values.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -217,25 +217,25 @@ missing values.</p>
 <p>For <code>tuning</code> we will use the default settings using
 <code>experience = TRUE</code> and for <code>param</code> the default
 setting when the number of clusters is assumed known and thus no
-sparsity inducing priors are required for the weights, except that we
-change the rate parameter of the precision for the noise term in the
-linear regression:</p>
+sparsity inducing priors are required for the weights. We only change
+the rate parameter of the precision for the noise term in the linear
+regression:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tuning</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/default_varying.html">default_tuning</a></span><span class="op">(</span>experience <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">param</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/default_varying.html">default_param</a></span><span class="op">(</span>sparse <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">param</span><span class="op">[[</span><span class="st">"prec_num_rte"</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1</span></span></code></pre></div>
-<p>We assume that we want to extract 2 clusters. We also apply
+<p>We specify the extraction of two clusters. We also apply
 standardization of covariates and outcomes to ensure that priors are
-truly non-informative. We run three randomly initialized chains for
-initial 1000 iterations.</p>
+non-informative. We run three randomly initialized chains for initial
+1000 iterations.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">G</span> <span class="op">&lt;-</span> <span class="fl">2</span></span>
 <span><span class="va">nchains</span> <span class="op">&lt;-</span> <span class="fl">3</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345678</span><span class="op">)</span></span>
-<span><span class="va">mcmc_burnin</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clustGLMM.html">clustGLMM</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="va">formula</span>, id <span class="op">=</span> <span class="st">"id"</span>, family <span class="op">=</span> <span class="va">family</span>, data <span class="op">=</span> <span class="va">data</span>,</span>
-<span>                         G <span class="op">=</span> <span class="va">G</span>, nchains <span class="op">=</span> <span class="va">nchains</span>, iter <span class="op">=</span> <span class="fl">1000</span>, </span>
-<span>                         varying <span class="op">=</span> <span class="va">varying</span>, save <span class="op">=</span> <span class="va">save</span>, tuning <span class="op">=</span> <span class="va">tuning</span>, param <span class="op">=</span> <span class="va">param</span>,</span>
-<span>                         standardize <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">mcmc_burnin</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clustGLMM.html">clustGLMM</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="va">formula</span>, id <span class="op">=</span> <span class="st">"id"</span>, family <span class="op">=</span> <span class="va">family</span>,</span>
+<span>                         data <span class="op">=</span> <span class="va">data</span>, G <span class="op">=</span> <span class="va">G</span>, nchains <span class="op">=</span> <span class="va">nchains</span>, iter <span class="op">=</span> <span class="fl">1000</span>, </span>
+<span>                         varying <span class="op">=</span> <span class="va">varying</span>, save <span class="op">=</span> <span class="va">save</span>, tuning <span class="op">=</span> <span class="va">tuning</span>,</span>
+<span>                         param <span class="op">=</span> <span class="va">param</span>, standardize <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Chain: 1, (1 %)Chain: 1, (2 %)Chain: 1, (3 %)Chain: 1, (4 %)Chain: 1, (5 %)Chain: 1, (6 %)Chain: 1, (7 %)Chain: 1, (8 %)Chain: 1, (9 %)Chain: 1, (10 %)Chain: 1, (11 %)Chain: 1, (12 %)Chain: 1, (13 %)Chain: 1, (14 %)Chain: 1, (15 %)Chain: 1, (16 %)Chain: 1, (17 %)Chain: 1, (18 %)Chain: 1, (19 %)Chain: 1, (20 %)Chain: 1, (21 %)Chain: 1, (22 %)Chain: 1, (23 %)Chain: 1, (24 %)Chain: 1, (25 %)Chain: 1, (26 %)Chain: 1, (27 %)Chain: 1, (28 %)Chain: 1, (29 %)Chain: 1, (30 %)Chain: 1, (31 %)Chain: 1, (32 %)Chain: 1, (33 %)Chain: 1, (34 %)Chain: 1, (35 %)Chain: 1, (36 %)Chain: 1, (37 %)Chain: 1, (38 %)Chain: 1, (39 %)Chain: 1, (40 %)Chain: 1, (41 %)Chain: 1, (42 %)Chain: 1, (43 %)Chain: 1, (44 %)Chain: 1, (45 %)Chain: 1, (46 %)Chain: 1, (47 %)Chain: 1, (48 %)Chain: 1, (49 %)Chain: 1, (50 %)Chain: 1, (51 %)Chain: 1, (52 %)Chain: 1, (53 %)Chain: 1, (54 %)Chain: 1, (55 %)Chain: 1, (56 %)Chain: 1, (57 %)Chain: 1, (58 %)Chain: 1, (59 %)Chain: 1, (60 %)Chain: 1, (61 %)Chain: 1, (62 %)Chain: 1, (63 %)Chain: 1, (64 %)Chain: 1, (65 %)Chain: 1, (66 %)Chain: 1, (67 %)Chain: 1, (68 %)Chain: 1, (69 %)Chain: 1, (70 %)Chain: 1, (71 %)Chain: 1, (72 %)Chain: 1, (73 %)Chain: 1, (74 %)Chain: 1, (75 %)Chain: 1, (76 %)Chain: 1, (77 %)Chain: 1, (78 %)Chain: 1, (79 %)Chain: 1, (80 %)Chain: 1, (81 %)Chain: 1, (82 %)Chain: 1, (83 %)Chain: 1, (84 %)Chain: 1, (85 %)Chain: 1, (86 %)Chain: 1, (87 %)Chain: 1, (88 %)Chain: 1, (89 %)Chain: 1, (90 %)Chain: 1, (91 %)Chain: 1, (92 %)Chain: 1, (93 %)Chain: 1, (94 %)Chain: 1, (95 %)Chain: 1, (96 %)Chain: 1, (97 %)Chain: 1, (98 %)Chain: 1, (99 %)Chain: 1, (100 %)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -282,10 +282,10 @@ chains:</p>
 iterations using the new tuning setting.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345678</span><span class="op">)</span></span>
-<span><span class="va">mcmc_burnin2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clustGLMM.html">clustGLMM</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="va">formula</span>, id <span class="op">=</span> <span class="st">"id"</span>, family <span class="op">=</span> <span class="va">family</span>, data <span class="op">=</span> <span class="va">data</span>,</span>
-<span>                          G <span class="op">=</span> <span class="va">G</span>, nchains <span class="op">=</span> <span class="va">nchains</span>, iter <span class="op">=</span> <span class="fl">2000</span>, </span>
-<span>                          inits <span class="op">=</span> <span class="va">mcmc_burnin</span><span class="op">$</span><span class="va">last</span>,</span>
-<span>                          varying <span class="op">=</span> <span class="va">varying</span>, save <span class="op">=</span> <span class="va">save</span>, tuning <span class="op">=</span> <span class="va">tuning</span>, param <span class="op">=</span> <span class="va">param</span>,</span>
+<span><span class="va">mcmc_burnin2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clustGLMM.html">clustGLMM</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="va">formula</span>, id <span class="op">=</span> <span class="st">"id"</span>, family <span class="op">=</span> <span class="va">family</span>,</span>
+<span>                          data <span class="op">=</span> <span class="va">data</span>, G <span class="op">=</span> <span class="va">G</span>, nchains <span class="op">=</span> <span class="va">nchains</span>, iter <span class="op">=</span> <span class="fl">2000</span>, </span>
+<span>                          inits <span class="op">=</span> <span class="va">mcmc_burnin</span><span class="op">$</span><span class="va">last</span>, varying <span class="op">=</span> <span class="va">varying</span>,</span>
+<span>                          save <span class="op">=</span> <span class="va">save</span>, tuning <span class="op">=</span> <span class="va">tuning</span>, param <span class="op">=</span> <span class="va">param</span>,</span>
 <span>                          standardize <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Chain: 1, (1 %)Chain: 1, (2 %)Chain: 1, (3 %)Chain: 1, (4 %)Chain: 1, (5 %)Chain: 1, (6 %)Chain: 1, (7 %)Chain: 1, (8 %)Chain: 1, (9 %)Chain: 1, (10 %)Chain: 1, (11 %)Chain: 1, (12 %)Chain: 1, (13 %)Chain: 1, (14 %)Chain: 1, (15 %)Chain: 1, (16 %)Chain: 1, (17 %)Chain: 1, (18 %)Chain: 1, (19 %)Chain: 1, (20 %)Chain: 1, (21 %)Chain: 1, (22 %)Chain: 1, (23 %)Chain: 1, (24 %)Chain: 1, (25 %)Chain: 1, (26 %)Chain: 1, (27 %)Chain: 1, (28 %)Chain: 1, (29 %)Chain: 1, (30 %)Chain: 1, (31 %)Chain: 1, (32 %)Chain: 1, (33 %)Chain: 1, (34 %)Chain: 1, (35 %)Chain: 1, (36 %)Chain: 1, (37 %)Chain: 1, (38 %)Chain: 1, (39 %)Chain: 1, (40 %)Chain: 1, (41 %)Chain: 1, (42 %)Chain: 1, (43 %)Chain: 1, (44 %)Chain: 1, (45 %)Chain: 1, (46 %)Chain: 1, (47 %)Chain: 1, (48 %)Chain: 1, (49 %)Chain: 1, (50 %)Chain: 1, (51 %)Chain: 1, (52 %)Chain: 1, (53 %)Chain: 1, (54 %)Chain: 1, (55 %)Chain: 1, (56 %)Chain: 1, (57 %)Chain: 1, (58 %)Chain: 1, (59 %)Chain: 1, (60 %)Chain: 1, (61 %)Chain: 1, (62 %)Chain: 1, (63 %)Chain: 1, (64 %)Chain: 1, (65 %)Chain: 1, (66 %)Chain: 1, (67 %)Chain: 1, (68 %)Chain: 1, (69 %)Chain: 1, (70 %)Chain: 1, (71 %)Chain: 1, (72 %)Chain: 1, (73 %)Chain: 1, (74 %)Chain: 1, (75 %)Chain: 1, (76 %)Chain: 1, (77 %)Chain: 1, (78 %)Chain: 1, (79 %)Chain: 1, (80 %)Chain: 1, (81 %)Chain: 1, (82 %)Chain: 1, (83 %)Chain: 1, (84 %)Chain: 1, (85 %)Chain: 1, (86 %)Chain: 1, (87 %)Chain: 1, (88 %)Chain: 1, (89 %)Chain: 1, (90 %)Chain: 1, (91 %)Chain: 1, (92 %)Chain: 1, (93 %)Chain: 1, (94 %)Chain: 1, (95 %)Chain: 1, (96 %)Chain: 1, (97 %)Chain: 1, (98 %)Chain: 1, (99 %)Chain: 1, (100 %)</span></span>
@@ -318,10 +318,11 @@ tuning parameters:</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">10\,000</annotation></semantics></math>
 iterations starting from the last draw.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcmc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clustGLMM.html">clustGLMM</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="va">formula</span>, id <span class="op">=</span> <span class="st">"id"</span>, family <span class="op">=</span> <span class="va">family</span>, data <span class="op">=</span> <span class="va">data</span>,</span>
-<span>                  G <span class="op">=</span> <span class="va">G</span>, nchains <span class="op">=</span> <span class="va">nchains</span>, iter <span class="op">=</span> <span class="fl">10000</span>, </span>
-<span>                  inits <span class="op">=</span> <span class="va">mcmc_burnin2</span><span class="op">$</span><span class="va">last</span>,</span>
-<span>                  varying <span class="op">=</span> <span class="va">varying</span>, save <span class="op">=</span> <span class="va">save</span>, tuning <span class="op">=</span> <span class="va">tuning</span>, param <span class="op">=</span> <span class="va">param</span>, </span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345678</span><span class="op">)</span></span>
+<span><span class="va">mcmc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clustGLMM.html">clustGLMM</a></span><span class="op">(</span>formula <span class="op">=</span> <span class="va">formula</span>, id <span class="op">=</span> <span class="st">"id"</span>, family <span class="op">=</span> <span class="va">family</span>,</span>
+<span>                  data <span class="op">=</span> <span class="va">data</span>, G <span class="op">=</span> <span class="va">G</span>, nchains <span class="op">=</span> <span class="va">nchains</span>, iter <span class="op">=</span> <span class="fl">10000</span>, </span>
+<span>                  inits <span class="op">=</span> <span class="va">mcmc_burnin2</span><span class="op">$</span><span class="va">last</span>, varying <span class="op">=</span> <span class="va">varying</span>,</span>
+<span>                  save <span class="op">=</span> <span class="va">save</span>, tuning <span class="op">=</span> <span class="va">tuning</span>, param <span class="op">=</span> <span class="va">param</span>, </span>
 <span>                  standardize <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Chain: 1, (1 %)Chain: 1, (2 %)Chain: 1, (3 %)Chain: 1, (4 %)Chain: 1, (5 %)Chain: 1, (6 %)Chain: 1, (7 %)Chain: 1, (8 %)Chain: 1, (9 %)Chain: 1, (10 %)Chain: 1, (11 %)Chain: 1, (12 %)Chain: 1, (13 %)Chain: 1, (14 %)Chain: 1, (15 %)Chain: 1, (16 %)Chain: 1, (17 %)Chain: 1, (18 %)Chain: 1, (19 %)Chain: 1, (20 %)Chain: 1, (21 %)Chain: 1, (22 %)Chain: 1, (23 %)Chain: 1, (24 %)Chain: 1, (25 %)Chain: 1, (26 %)Chain: 1, (27 %)Chain: 1, (28 %)Chain: 1, (29 %)Chain: 1, (30 %)Chain: 1, (31 %)Chain: 1, (32 %)Chain: 1, (33 %)Chain: 1, (34 %)Chain: 1, (35 %)Chain: 1, (36 %)Chain: 1, (37 %)Chain: 1, (38 %)Chain: 1, (39 %)Chain: 1, (40 %)Chain: 1, (41 %)Chain: 1, (42 %)Chain: 1, (43 %)Chain: 1, (44 %)Chain: 1, (45 %)Chain: 1, (46 %)Chain: 1, (47 %)Chain: 1, (48 %)Chain: 1, (49 %)Chain: 1, (50 %)Chain: 1, (51 %)Chain: 1, (52 %)Chain: 1, (53 %)Chain: 1, (54 %)Chain: 1, (55 %)Chain: 1, (56 %)Chain: 1, (57 %)Chain: 1, (58 %)Chain: 1, (59 %)Chain: 1, (60 %)Chain: 1, (61 %)Chain: 1, (62 %)Chain: 1, (63 %)Chain: 1, (64 %)Chain: 1, (65 %)Chain: 1, (66 %)Chain: 1, (67 %)Chain: 1, (68 %)Chain: 1, (69 %)Chain: 1, (70 %)Chain: 1, (71 %)Chain: 1, (72 %)Chain: 1, (73 %)Chain: 1, (74 %)Chain: 1, (75 %)Chain: 1, (76 %)Chain: 1, (77 %)Chain: 1, (78 %)Chain: 1, (79 %)Chain: 1, (80 %)Chain: 1, (81 %)Chain: 1, (82 %)Chain: 1, (83 %)Chain: 1, (84 %)Chain: 1, (85 %)Chain: 1, (86 %)Chain: 1, (87 %)Chain: 1, (88 %)Chain: 1, (89 %)Chain: 1, (90 %)Chain: 1, (91 %)Chain: 1, (92 %)Chain: 1, (93 %)Chain: 1, (94 %)Chain: 1, (95 %)Chain: 1, (96 %)Chain: 1, (97 %)Chain: 1, (98 %)Chain: 1, (99 %)Chain: 1, (100 %)</span></span>
@@ -380,60 +381,62 @@ three chains. We post-process the chains to resolve this issue:</p>
 <span><span class="co">#&gt; Therefore, 10000 (100.00 %) iterations have been permuted and aligned. These are now eligible for the</span></span>
 <span><span class="co">#&gt; analysis.</span></span></code></pre></div>
 <p>The output indicates that label switching could be successfully
-resolved. However, we still need to align the meaning across chains:</p>
+resolved. However, we still need to align the meaning across chains
+using the automatically determined permutations:</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mcmc_pp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/post_processing.html">permute_cluster_labels</a></span><span class="op">(</span><span class="va">mcmc_pp</span><span class="op">)</span> <span class="co"># automatically determined permutations</span></span></code></pre></div>
-<p>Now we can check some diagnostic tools for convergence provided by
-<code>coda</code> package:</p>
+<code class="sourceCode R"><span><span class="va">mcmc_pp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/post_processing.html">permute_cluster_labels</a></span><span class="op">(</span><span class="va">mcmc_pp</span><span class="op">)</span> </span></code></pre></div>
+<p>Now we can apply some diagnostic tools for convergence provided by
+the <strong>coda</strong> package for cluster-specific parameters:</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">codamcmc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/as_coda.html">as_coda</a></span><span class="op">(</span><span class="va">mcmc_pp</span><span class="op">)</span></span>
-<span><span class="va">codamcmc_beta</span> <span class="op">&lt;-</span> <span class="va">codamcmc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^beta"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">codamcmc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, drop<span class="op">=</span><span class="cn">F</span><span class="op">]</span></span>
+<span><span class="va">codamcmc_beta</span> <span class="op">&lt;-</span> <span class="va">codamcmc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^beta"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">codamcmc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                          drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
 <span><span class="op">(</span><span class="va">gel</span> <span class="op">&lt;-</span> <span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/gelman.diag.html" class="external-link">gelman.diag</a></span><span class="op">(</span><span class="va">codamcmc_beta</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Potential scale reduction factors:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                          Point est. Upper C.I.</span></span>
-<span><span class="co">#&gt; beta_num_lbili(1)[1]           1.07       1.20</span></span>
-<span><span class="co">#&gt; beta_num_lbili(1)[2]           1.02       1.07</span></span>
-<span><span class="co">#&gt; beta_num_lbili(1)[3]           1.07       1.20</span></span>
-<span><span class="co">#&gt; beta_num_lbili(1)[4]           1.09       1.30</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(1)[1]        1.04       1.13</span></span>
+<span><span class="co">#&gt; beta_num_lbili(1)[1]           1.04       1.14</span></span>
+<span><span class="co">#&gt; beta_num_lbili(1)[2]           1.01       1.04</span></span>
+<span><span class="co">#&gt; beta_num_lbili(1)[3]           1.07       1.21</span></span>
+<span><span class="co">#&gt; beta_num_lbili(1)[4]           1.04       1.13</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(1)[1]        1.01       1.05</span></span>
 <span><span class="co">#&gt; beta_num_lalbumin(1)[2]        1.02       1.06</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(1)[3]        1.01       1.02</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(1)[4]        1.10       1.29</span></span>
-<span><span class="co">#&gt; beta_num_lbili(2)[1]           1.11       1.30</span></span>
-<span><span class="co">#&gt; beta_num_lbili(2)[2]           1.06       1.20</span></span>
-<span><span class="co">#&gt; beta_num_lbili(2)[3]           1.07       1.16</span></span>
-<span><span class="co">#&gt; beta_num_lbili(2)[4]           1.38       2.05</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(2)[1]        1.02       1.07</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(2)[2]        1.03       1.09</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(2)[3]        1.02       1.05</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(2)[4]        1.06       1.20</span></span>
-<span><span class="co">#&gt; beta_bin_spiders(1)[1]         1.02       1.05</span></span>
-<span><span class="co">#&gt; beta_bin_spiders(1)[2]         1.01       1.04</span></span>
-<span><span class="co">#&gt; beta_bin_spiders(1)[3]         1.01       1.03</span></span>
-<span><span class="co">#&gt; beta_bin_spiders(1)[4]         1.02       1.03</span></span>
-<span><span class="co">#&gt; beta_bin_hepato(1)[1]          1.03       1.07</span></span>
-<span><span class="co">#&gt; beta_bin_hepato(1)[2]          1.15       1.43</span></span>
-<span><span class="co">#&gt; beta_bin_hepato(1)[3]          1.06       1.19</span></span>
-<span><span class="co">#&gt; beta_bin_hepato(1)[4]          1.04       1.13</span></span>
-<span><span class="co">#&gt; beta_bin_spiders(2)[1]         1.04       1.12</span></span>
-<span><span class="co">#&gt; beta_bin_spiders(2)[2]         1.00       1.00</span></span>
-<span><span class="co">#&gt; beta_bin_spiders(2)[3]         1.07       1.20</span></span>
-<span><span class="co">#&gt; beta_bin_spiders(2)[4]         1.08       1.25</span></span>
-<span><span class="co">#&gt; beta_bin_hepato(2)[1]          1.06       1.16</span></span>
-<span><span class="co">#&gt; beta_bin_hepato(2)[2]          1.07       1.21</span></span>
-<span><span class="co">#&gt; beta_bin_hepato(2)[3]          1.01       1.02</span></span>
-<span><span class="co">#&gt; beta_bin_hepato(2)[4]          1.18       1.52</span></span>
-<span><span class="co">#&gt; beta_ord_ord_edema(1)[1]       1.02       1.05</span></span>
-<span><span class="co">#&gt; beta_ord_ord_edema(1)[2]       1.05       1.17</span></span>
-<span><span class="co">#&gt; beta_ord_ord_edema(1)[3]       1.08       1.25</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(1)[3]        1.02       1.05</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(1)[4]        1.01       1.02</span></span>
+<span><span class="co">#&gt; beta_num_lbili(2)[1]           1.10       1.31</span></span>
+<span><span class="co">#&gt; beta_num_lbili(2)[2]           1.03       1.12</span></span>
+<span><span class="co">#&gt; beta_num_lbili(2)[3]           1.09       1.28</span></span>
+<span><span class="co">#&gt; beta_num_lbili(2)[4]           1.04       1.11</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(2)[1]        1.01       1.02</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(2)[2]        1.04       1.13</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(2)[3]        1.01       1.02</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(2)[4]        1.01       1.02</span></span>
+<span><span class="co">#&gt; beta_bin_spiders(1)[1]         1.01       1.04</span></span>
+<span><span class="co">#&gt; beta_bin_spiders(1)[2]         1.07       1.23</span></span>
+<span><span class="co">#&gt; beta_bin_spiders(1)[3]         1.04       1.13</span></span>
+<span><span class="co">#&gt; beta_bin_spiders(1)[4]         1.02       1.07</span></span>
+<span><span class="co">#&gt; beta_bin_hepato(1)[1]          1.14       1.43</span></span>
+<span><span class="co">#&gt; beta_bin_hepato(1)[2]          1.01       1.05</span></span>
+<span><span class="co">#&gt; beta_bin_hepato(1)[3]          1.12       1.37</span></span>
+<span><span class="co">#&gt; beta_bin_hepato(1)[4]          1.08       1.26</span></span>
+<span><span class="co">#&gt; beta_bin_spiders(2)[1]         1.02       1.06</span></span>
+<span><span class="co">#&gt; beta_bin_spiders(2)[2]         1.05       1.17</span></span>
+<span><span class="co">#&gt; beta_bin_spiders(2)[3]         1.05       1.15</span></span>
+<span><span class="co">#&gt; beta_bin_spiders(2)[4]         1.11       1.35</span></span>
+<span><span class="co">#&gt; beta_bin_hepato(2)[1]          1.02       1.06</span></span>
+<span><span class="co">#&gt; beta_bin_hepato(2)[2]          1.01       1.03</span></span>
+<span><span class="co">#&gt; beta_bin_hepato(2)[3]          1.00       1.01</span></span>
+<span><span class="co">#&gt; beta_bin_hepato(2)[4]          1.08       1.27</span></span>
+<span><span class="co">#&gt; beta_ord_ord_edema(1)[1]       1.02       1.07</span></span>
+<span><span class="co">#&gt; beta_ord_ord_edema(1)[2]       1.01       1.05</span></span>
+<span><span class="co">#&gt; beta_ord_ord_edema(1)[3]       1.02       1.06</span></span>
 <span><span class="co">#&gt; beta_ord_ord_edema(2)[1]       1.00       1.01</span></span>
-<span><span class="co">#&gt; beta_ord_ord_edema(2)[2]       1.05       1.15</span></span>
-<span><span class="co">#&gt; beta_ord_ord_edema(2)[3]       1.03       1.08</span></span>
+<span><span class="co">#&gt; beta_ord_ord_edema(2)[2]       1.02       1.03</span></span>
+<span><span class="co">#&gt; beta_ord_ord_edema(2)[3]       1.01       1.03</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Multivariate psrf</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; 1.72</span></span>
+<span><span class="co">#&gt; 1.64</span></span>
 <span><span class="op">(</span><span class="va">gew</span> <span class="op">&lt;-</span> <span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/geweke.diag.html" class="external-link">geweke.diag</a></span><span class="op">(</span><span class="va">codamcmc_beta</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [[1]]</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -441,25 +444,25 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] </span></span>
-<span><span class="co">#&gt;                 -0.74816                  1.21783                  1.43395                 -0.64216 </span></span>
+<span><span class="co">#&gt;                 0.163530                -0.245648                -0.482283                 1.540112 </span></span>
 <span><span class="co">#&gt;  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] </span></span>
-<span><span class="co">#&gt;                 -2.08956                  0.96954                 -1.06313                  5.66773 </span></span>
+<span><span class="co">#&gt;                -1.132033                 0.873291                 0.062052                 1.183076 </span></span>
 <span><span class="co">#&gt;     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] </span></span>
-<span><span class="co">#&gt;                  3.19946                 -0.08769                 -4.56840                 -0.47202 </span></span>
+<span><span class="co">#&gt;                 0.542137                 3.986245                -0.402745                -0.119827 </span></span>
 <span><span class="co">#&gt;  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] </span></span>
-<span><span class="co">#&gt;                  0.14288                 -1.78744                  0.64530                 -1.06085 </span></span>
+<span><span class="co">#&gt;                 1.224402                -4.252143                -0.540508                -2.196133 </span></span>
 <span><span class="co">#&gt;   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] </span></span>
-<span><span class="co">#&gt;                  0.94765                  0.94490                 -0.26575                 -1.22650 </span></span>
+<span><span class="co">#&gt;                 1.025224                -2.240651                 0.736986                -1.288193 </span></span>
 <span><span class="co">#&gt;    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] </span></span>
-<span><span class="co">#&gt;                  0.14255                 -6.80028                  1.51793                 -2.16402 </span></span>
+<span><span class="co">#&gt;                 1.219742                 1.034909                -2.450880                 1.480080 </span></span>
 <span><span class="co">#&gt;   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] </span></span>
-<span><span class="co">#&gt;                  0.72586                 -0.85949                 -1.30534                  0.38798 </span></span>
+<span><span class="co">#&gt;                 0.359623                 2.169518                -0.255215                -0.586026 </span></span>
 <span><span class="co">#&gt;    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] </span></span>
-<span><span class="co">#&gt;                 -0.37382                  3.33769                  0.05123                  0.56009 </span></span>
+<span><span class="co">#&gt;                 0.004332                -1.334554                 1.466664                -2.020949 </span></span>
 <span><span class="co">#&gt; beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] </span></span>
-<span><span class="co">#&gt;                  5.54968                  0.54764                 -3.77233                 -4.98656 </span></span>
+<span><span class="co">#&gt;                 3.068553                -1.636300                 0.204479                 4.177875 </span></span>
 <span><span class="co">#&gt; beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] </span></span>
-<span><span class="co">#&gt;                  1.24238                  1.11444 </span></span>
+<span><span class="co">#&gt;                 0.364603                 0.034468 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[2]]</span></span>
@@ -468,25 +471,25 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] </span></span>
-<span><span class="co">#&gt;                  1.09267                 -7.97444                 -0.76897                 -1.53901 </span></span>
+<span><span class="co">#&gt;                 -1.34334                  5.47596                  1.07175                  0.61566 </span></span>
 <span><span class="co">#&gt;  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] </span></span>
-<span><span class="co">#&gt;                 -1.59264                  3.13121                  1.18264                  1.94663 </span></span>
+<span><span class="co">#&gt;                 -0.34753                  2.83901                  1.33023                 -1.37991 </span></span>
 <span><span class="co">#&gt;     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] </span></span>
-<span><span class="co">#&gt;                 -0.03172                  7.11601                  1.42083                 -3.68070 </span></span>
+<span><span class="co">#&gt;                  2.31598                 -2.10785                 -3.27874                 -0.30794 </span></span>
 <span><span class="co">#&gt;  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] </span></span>
-<span><span class="co">#&gt;                  0.95608                 -2.40947                 -5.04087                  3.05738 </span></span>
+<span><span class="co">#&gt;                  0.53239                 -4.20706                  0.15458                 -1.16735 </span></span>
 <span><span class="co">#&gt;   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] </span></span>
-<span><span class="co">#&gt;                  0.21746                  1.83026                 -0.60600                 -0.31169 </span></span>
+<span><span class="co">#&gt;                 -1.22174                 -1.11884                  0.29692                  0.60607 </span></span>
 <span><span class="co">#&gt;    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] </span></span>
-<span><span class="co">#&gt;                  0.83138                  0.84695                 -0.97275                 -1.35089 </span></span>
+<span><span class="co">#&gt;                  0.79987                 -0.96997                 -1.22938                  0.02016 </span></span>
 <span><span class="co">#&gt;   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] </span></span>
-<span><span class="co">#&gt;                  0.07635                  0.88188                  1.05116                 -3.38710 </span></span>
+<span><span class="co">#&gt;                  1.15504                  1.77195                 -0.34459                 -2.60898 </span></span>
 <span><span class="co">#&gt;    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] </span></span>
-<span><span class="co">#&gt;                  3.26742                 -1.50049                 -0.24540                 -2.44569 </span></span>
+<span><span class="co">#&gt;                  0.77279                 -0.32086                 -1.76920                  1.27104 </span></span>
 <span><span class="co">#&gt; beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] </span></span>
-<span><span class="co">#&gt;                 -0.11416                 -0.91559                 -3.20781                  1.43832 </span></span>
+<span><span class="co">#&gt;                  4.10665                 -1.45740                  0.80237                 -4.04463 </span></span>
 <span><span class="co">#&gt; beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] </span></span>
-<span><span class="co">#&gt;                  1.07921                 -0.43506 </span></span>
+<span><span class="co">#&gt;                 -0.02372                  0.40684 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[3]]</span></span>
@@ -495,38 +498,39 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     beta_num_lbili(1)[1]     beta_num_lbili(1)[2]     beta_num_lbili(1)[3]     beta_num_lbili(1)[4] </span></span>
-<span><span class="co">#&gt;                  -3.8099                  12.1602                   1.9100                   6.2279 </span></span>
+<span><span class="co">#&gt;                  0.03228                 12.94265                 -0.41023                 -0.04893 </span></span>
 <span><span class="co">#&gt;  beta_num_lalbumin(1)[1]  beta_num_lalbumin(1)[2]  beta_num_lalbumin(1)[3]  beta_num_lalbumin(1)[4] </span></span>
-<span><span class="co">#&gt;                   1.2763                  -5.3476                   1.3471                  -2.3916 </span></span>
+<span><span class="co">#&gt;                  2.57288                 -5.58431                  3.63071                 -9.95000 </span></span>
 <span><span class="co">#&gt;     beta_num_lbili(2)[1]     beta_num_lbili(2)[2]     beta_num_lbili(2)[3]     beta_num_lbili(2)[4] </span></span>
-<span><span class="co">#&gt;                   0.3231                  -7.4111                   0.0340                  -0.8762 </span></span>
+<span><span class="co">#&gt;                  1.24688                -13.34446                 -5.01367                  7.43799 </span></span>
 <span><span class="co">#&gt;  beta_num_lalbumin(2)[1]  beta_num_lalbumin(2)[2]  beta_num_lalbumin(2)[3]  beta_num_lalbumin(2)[4] </span></span>
-<span><span class="co">#&gt;                  -1.5065                   4.4411                   0.5939                   1.4153 </span></span>
+<span><span class="co">#&gt;                 -3.42835                  2.16391                  1.29573                  2.99370 </span></span>
 <span><span class="co">#&gt;   beta_bin_spiders(1)[1]   beta_bin_spiders(1)[2]   beta_bin_spiders(1)[3]   beta_bin_spiders(1)[4] </span></span>
-<span><span class="co">#&gt;                   0.7127                  -0.3596                  -0.9106                   0.1012 </span></span>
+<span><span class="co">#&gt;                 -3.88964                  7.76147                  1.43474                  1.03151 </span></span>
 <span><span class="co">#&gt;    beta_bin_hepato(1)[1]    beta_bin_hepato(1)[2]    beta_bin_hepato(1)[3]    beta_bin_hepato(1)[4] </span></span>
-<span><span class="co">#&gt;                  -1.7113                   0.7156                  -0.3397                   2.8805 </span></span>
+<span><span class="co">#&gt;                 -1.22336                  2.80980                 -0.22340                  1.37139 </span></span>
 <span><span class="co">#&gt;   beta_bin_spiders(2)[1]   beta_bin_spiders(2)[2]   beta_bin_spiders(2)[3]   beta_bin_spiders(2)[4] </span></span>
-<span><span class="co">#&gt;                   0.9241                   0.7487                  -1.1045                   0.9890 </span></span>
+<span><span class="co">#&gt;                  4.02174                 -7.00703                 -5.48857                  6.14888 </span></span>
 <span><span class="co">#&gt;    beta_bin_hepato(2)[1]    beta_bin_hepato(2)[2]    beta_bin_hepato(2)[3]    beta_bin_hepato(2)[4] </span></span>
-<span><span class="co">#&gt;                   2.1960                  -2.8911                  -2.9795                   1.2203 </span></span>
+<span><span class="co">#&gt;                  3.11113                 -2.12459                 -4.45068                  2.06046 </span></span>
 <span><span class="co">#&gt; beta_ord_ord_edema(1)[1] beta_ord_ord_edema(1)[2] beta_ord_ord_edema(1)[3] beta_ord_ord_edema(2)[1] </span></span>
-<span><span class="co">#&gt;                  -3.6255                  -0.5772                   1.6739                   3.4561 </span></span>
+<span><span class="co">#&gt;                  4.71109                  0.84152                  7.94646                 -4.52820 </span></span>
 <span><span class="co">#&gt; beta_ord_ord_edema(2)[2] beta_ord_ord_edema(2)[3] </span></span>
-<span><span class="co">#&gt;                   0.5530                  -1.4280</span></span>
-<span><span class="va">codamcmc_ord</span> <span class="op">&lt;-</span> <span class="va">codamcmc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^c_ord"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">codamcmc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, drop<span class="op">=</span><span class="cn">F</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                  0.51579                 -5.03529</span></span>
+<span><span class="va">codamcmc_ord</span> <span class="op">&lt;-</span> <span class="va">codamcmc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^c_ord"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">codamcmc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                         drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
 <span><span class="op">(</span><span class="va">gel</span> <span class="op">&lt;-</span> <span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/gelman.diag.html" class="external-link">gelman.diag</a></span><span class="op">(</span><span class="va">codamcmc_ord</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Potential scale reduction factors:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                       Point est. Upper C.I.</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(1)[1]       1.10       1.31</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(1)[2]       1.10       1.30</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(2)[1]       1.04       1.14</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(2)[2]       1.06       1.18</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(1)[1]       1.02       1.06</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(1)[2]       1.02       1.06</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(2)[1]       1.03       1.10</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(2)[2]       1.03       1.11</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Multivariate psrf</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; 1.09</span></span>
+<span><span class="co">#&gt; 1.04</span></span>
 <span><span class="op">(</span><span class="va">gew</span> <span class="op">&lt;-</span> <span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/geweke.diag.html" class="external-link">geweke.diag</a></span><span class="op">(</span><span class="va">codamcmc_ord</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [[1]]</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -534,7 +538,7 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               -0.3923               -0.1194                1.9702                2.0777 </span></span>
+<span><span class="co">#&gt;               -1.1274               -0.8579                1.6869                1.7574 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[2]]</span></span>
@@ -543,7 +547,7 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               -1.4495               -1.7217                0.7064                1.0178 </span></span>
+<span><span class="co">#&gt;               -0.7786               -0.7309                0.6946                1.7347 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[3]]</span></span>
@@ -552,20 +556,21 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               0.77507               0.71795               0.02035              -0.42014</span></span>
-<span><span class="va">codamcmc_sdSigma</span> <span class="op">&lt;-</span> <span class="va">codamcmc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^sdSigma"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">codamcmc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, drop<span class="op">=</span><span class="cn">F</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                 5.250                 4.807                -2.369                -2.134</span></span>
+<span><span class="va">codamcmc_sdSigma</span> <span class="op">&lt;-</span> <span class="va">codamcmc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^sdSigma"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">codamcmc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                             drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
 <span><span class="op">(</span><span class="va">gel</span> <span class="op">&lt;-</span> <span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/gelman.diag.html" class="external-link">gelman.diag</a></span><span class="op">(</span><span class="va">codamcmc_ord</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Potential scale reduction factors:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                       Point est. Upper C.I.</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(1)[1]       1.10       1.31</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(1)[2]       1.10       1.30</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(2)[1]       1.04       1.14</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(2)[2]       1.06       1.18</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(1)[1]       1.02       1.06</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(1)[2]       1.02       1.06</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(2)[1]       1.03       1.10</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(2)[2]       1.03       1.11</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Multivariate psrf</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; 1.09</span></span>
+<span><span class="co">#&gt; 1.04</span></span>
 <span><span class="op">(</span><span class="va">gew</span> <span class="op">&lt;-</span> <span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/geweke.diag.html" class="external-link">geweke.diag</a></span><span class="op">(</span><span class="va">codamcmc_ord</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [[1]]</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -573,7 +578,7 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               -0.3923               -0.1194                1.9702                2.0777 </span></span>
+<span><span class="co">#&gt;               -1.1274               -0.8579                1.6869                1.7574 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[2]]</span></span>
@@ -582,7 +587,7 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               -1.4495               -1.7217                0.7064                1.0178 </span></span>
+<span><span class="co">#&gt;               -0.7786               -0.7309                0.6946                1.7347 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[3]]</span></span>
@@ -591,20 +596,21 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               0.77507               0.71795               0.02035              -0.42014</span></span>
-<span><span class="va">codamcmc_corSigma</span> <span class="op">&lt;-</span> <span class="va">codamcmc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^corSigma"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">codamcmc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, drop<span class="op">=</span><span class="cn">F</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                 5.250                 4.807                -2.369                -2.134</span></span>
+<span><span class="va">codamcmc_corSigma</span> <span class="op">&lt;-</span> <span class="va">codamcmc</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^corSigma"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">codamcmc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                              drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
 <span><span class="op">(</span><span class="va">gel</span> <span class="op">&lt;-</span> <span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/gelman.diag.html" class="external-link">gelman.diag</a></span><span class="op">(</span><span class="va">codamcmc_ord</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Potential scale reduction factors:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                       Point est. Upper C.I.</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(1)[1]       1.10       1.31</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(1)[2]       1.10       1.30</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(2)[1]       1.04       1.14</span></span>
-<span><span class="co">#&gt; c_ord_ord_edema(2)[2]       1.06       1.18</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(1)[1]       1.02       1.06</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(1)[2]       1.02       1.06</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(2)[1]       1.03       1.10</span></span>
+<span><span class="co">#&gt; c_ord_ord_edema(2)[2]       1.03       1.11</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Multivariate psrf</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; 1.09</span></span>
+<span><span class="co">#&gt; 1.04</span></span>
 <span><span class="op">(</span><span class="va">gew</span> <span class="op">&lt;-</span> <span class="fu">coda</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/coda/man/geweke.diag.html" class="external-link">geweke.diag</a></span><span class="op">(</span><span class="va">codamcmc_ord</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [[1]]</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -612,7 +618,7 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               -0.3923               -0.1194                1.9702                2.0777 </span></span>
+<span><span class="co">#&gt;               -1.1274               -0.8579                1.6869                1.7574 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[2]]</span></span>
@@ -621,7 +627,7 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               -1.4495               -1.7217                0.7064                1.0178 </span></span>
+<span><span class="co">#&gt;               -0.7786               -0.7309                0.6946                1.7347 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[3]]</span></span>
@@ -630,9 +636,8 @@ resolved. However, we still need to align the meaning across chains:</p>
 <span><span class="co">#&gt; Fraction in 2nd window = 0.5 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; c_ord_ord_edema(1)[1] c_ord_ord_edema(1)[2] c_ord_ord_edema(2)[1] c_ord_ord_edema(2)[2] </span></span>
-<span><span class="co">#&gt;               0.77507               0.71795               0.02035              -0.42014</span></span></code></pre></div>
-<p>We then continue to assess convergence and inspect some trace
-plots:</p>
+<span><span class="co">#&gt;                 5.250                 4.807                -2.369                -2.134</span></span></code></pre></div>
+<p>We also inspect some trace plots:</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcmc_pp</span>, ng_trace_chain_split <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="figure-pbc/plot-mcmc_pp-traceplots-1.png" class="r-plt" alt="" width="672" style="display: block; margin: auto;"></p>
@@ -648,7 +653,7 @@ plots:</p>
 <div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcmc_pp</span>, <span class="st">"w"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="figure-pbc/plot-mcmc_pp-traceplots-5.png" class="r-plt" alt="" width="672" style="display: block; margin: auto;"></p>
-<p>We can also perform further diagnostics and inspect the
+<p>Further possible diagnostic checks could also inspect the
 auto-correlation in the MCMC draws of a parameter:</p>
 <div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcmc_pp</span>, <span class="st">"beta_ord"</span>, which <span class="op">=</span> <span class="st">"ACF"</span>, thin <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
@@ -656,14 +661,15 @@ auto-correlation in the MCMC draws of a parameter:</p>
 <div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcmc_pp</span>, <span class="st">"beta_ord"</span>, which <span class="op">=</span> <span class="st">"ACF"</span>, thin <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
 <p><img src="figure-pbc/plot-mcmc_pp-ACF-2.png" class="r-plt" alt="" width="672" style="display: block; margin: auto;"></p>
-<p>Also the cluster-specific distribution of parameters can be
-summarized chain-specific using kernel density plot:</p>
+<p>We also summarize the cluster-specific distribution of a parameter in
+a chain-specific kernel density plot:</p>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ch</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mcmc_pp</span>, <span class="st">"beta_bin"</span>, <span class="st">"clusters_kerneldensity"</span>, chain <span class="op">=</span> <span class="va">ch</span><span class="op">)</span></span></code></pre></div>
 <p><img src="figure-pbc/plot-mcmc_pp-clusters-kde-1.png" class="r-plt" alt="" width="672" style="display: block; margin: auto;"><img src="figure-pbc/plot-mcmc_pp-clusters-kde-2.png" class="r-plt" alt="" width="672" style="display: block; margin: auto;"></p>
-<p>We also inspect the summary of the fitted model based on the MCMC
-draws:</p>
+<p>In addition to using the visual tools, we can also inspect the fitted
+model through its <code>summary</code> method which in particular
+provides a summary of the MCMC draws:</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mcmc_pp_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">mcmc_pp</span>, thin <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">mcmc_pp_summary</span>, which <span class="op">=</span> <span class="st">"latent_param"</span>, pattern <span class="op">=</span> <span class="st">"^naY"</span><span class="op">)</span></span>
@@ -675,17 +681,17 @@ draws:</p>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Latent variables:</span></span>
 <span><span class="co">#&gt;                Observation 2.5% 25% 50%   Mean 75% 97.5%</span></span>
-<span><span class="co">#&gt; naY_spiders[1]  52, id=113    0   1   1 0.9305   1     1</span></span>
-<span><span class="co">#&gt; naY_spiders[2] 188, id=152    0   0   0 0.1735   0     1</span></span>
-<span><span class="co">#&gt; naY_spiders[3] 399, id=215    0   0   1 0.5815   1     1</span></span>
-<span><span class="co">#&gt; naY_spiders[4] 683, id=311    0   0   0 0.1010   0     1</span></span>
-<span><span class="co">#&gt; naY_spiders[5]  771, id=53    0   0   1 0.5490   1     1</span></span>
-<span><span class="co">#&gt; naY_hepato[1]   52, id=113    0   1   1 0.9000   1     1</span></span>
-<span><span class="co">#&gt; naY_hepato[2]  188, id=152    0   1   1 0.8845   1     1</span></span>
-<span><span class="co">#&gt; naY_hepato[3]  399, id=215    0   1   1 0.8680   1     1</span></span>
-<span><span class="co">#&gt; naY_hepato[4]  641, id=298    0   1   1 0.8155   1     1</span></span>
-<span><span class="co">#&gt; naY_hepato[5]  683, id=311    0   0   0 0.1775   0     1</span></span>
-<span><span class="co">#&gt; naY_hepato[6]   771, id=53    0   1   1 0.9610   1     1</span></span>
+<span><span class="co">#&gt; naY_spiders[1]  52, id=113    0   1   1 0.9235   1     1</span></span>
+<span><span class="co">#&gt; naY_spiders[2] 188, id=152    0   0   0 0.1745   0     1</span></span>
+<span><span class="co">#&gt; naY_spiders[3] 399, id=215    0   0   1 0.5685   1     1</span></span>
+<span><span class="co">#&gt; naY_spiders[4] 683, id=311    0   0   0 0.0855   0     1</span></span>
+<span><span class="co">#&gt; naY_spiders[5]  771, id=53    0   0   1 0.5810   1     1</span></span>
+<span><span class="co">#&gt; naY_hepato[1]   52, id=113    0   1   1 0.8895   1     1</span></span>
+<span><span class="co">#&gt; naY_hepato[2]  188, id=152    0   1   1 0.8715   1     1</span></span>
+<span><span class="co">#&gt; naY_hepato[3]  399, id=215    0   1   1 0.8685   1     1</span></span>
+<span><span class="co">#&gt; naY_hepato[4]  641, id=298    0   1   1 0.8405   1     1</span></span>
+<span><span class="co">#&gt; naY_hepato[5]  683, id=311    0   0   0 0.1950   0     1</span></span>
+<span><span class="co">#&gt; naY_hepato[6]   771, id=53    0   1   1 0.9685   1     1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">mcmc_pp_summary</span>, which <span class="op">=</span> <span class="st">"clust_param"</span>, chain <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">nchains</span><span class="op">)</span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Chain 1</span></span>
@@ -696,9 +702,9 @@ draws:</p>
 <span><span class="co">#&gt; Clustering-related parameters:</span></span>
 <span><span class="co">#&gt;         2.5%    25%    50%   Mean    75%  97.5%</span></span>
 <span><span class="co">#&gt; Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000</span></span>
-<span><span class="co">#&gt; e0    1.3397 2.8735 3.9930 4.3098 5.3546 9.3426</span></span>
-<span><span class="co">#&gt; w(1)  0.3028 0.3521 0.3766 0.3772 0.4037 0.4503</span></span>
-<span><span class="co">#&gt; w(2)  0.5497 0.5963 0.6234 0.6228 0.6479 0.6972</span></span>
+<span><span class="co">#&gt; e0    1.2969 2.7635 3.8002 4.1641 5.2791 8.5209</span></span>
+<span><span class="co">#&gt; w(1)  0.2727 0.3232 0.3537 0.3582 0.3877 0.4602</span></span>
+<span><span class="co">#&gt; w(2)  0.5398 0.6123 0.6463 0.6418 0.6768 0.7273</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Chain 2</span></span>
@@ -709,9 +715,9 @@ draws:</p>
 <span><span class="co">#&gt; Clustering-related parameters:</span></span>
 <span><span class="co">#&gt;         2.5%    25%    50%   Mean    75%  97.5%</span></span>
 <span><span class="co">#&gt; Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000</span></span>
-<span><span class="co">#&gt; e0    1.2379 2.7693 3.9165 4.2272 5.2129 9.3741</span></span>
-<span><span class="co">#&gt; w(1)  0.3184 0.3589 0.3815 0.3832 0.4071 0.4597</span></span>
-<span><span class="co">#&gt; w(2)  0.5403 0.5929 0.6185 0.6168 0.6411 0.6816</span></span>
+<span><span class="co">#&gt; e0    1.3441 2.7473 3.9887 4.2791 5.4284 9.4138</span></span>
+<span><span class="co">#&gt; w(1)  0.2913 0.3413 0.3691 0.3676 0.3945 0.4416</span></span>
+<span><span class="co">#&gt; w(2)  0.5584 0.6055 0.6309 0.6324 0.6587 0.7087</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Chain 3</span></span>
@@ -722,9 +728,9 @@ draws:</p>
 <span><span class="co">#&gt; Clustering-related parameters:</span></span>
 <span><span class="co">#&gt;         2.5%    25%    50%   Mean    75%  97.5%</span></span>
 <span><span class="co">#&gt; Gplus 2.0000 2.0000 2.0000 2.0000 2.0000 2.0000</span></span>
-<span><span class="co">#&gt; e0    1.2908 2.8326 4.0023 4.3330 5.4359 9.2678</span></span>
-<span><span class="co">#&gt; w(1)  0.3421 0.3819 0.4061 0.4069 0.4315 0.4766</span></span>
-<span><span class="co">#&gt; w(2)  0.5234 0.5685 0.5939 0.5931 0.6181 0.6579</span></span>
+<span><span class="co">#&gt; e0    1.4303 2.8632 3.9988 4.3453 5.4676 9.1744</span></span>
+<span><span class="co">#&gt; w(1)  0.3357 0.3783 0.4009 0.4012 0.4245 0.4672</span></span>
+<span><span class="co">#&gt; w(2)  0.5328 0.5755 0.5991 0.5988 0.6217 0.6643</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">mcmc_pp_summary</span>, which <span class="op">=</span> <span class="st">"group_param"</span>,</span>
 <span>      pattern <span class="op">=</span> <span class="st">"beta_num_.*2]$"</span>, chains <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">nchains</span><span class="op">)</span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
@@ -734,14 +740,14 @@ draws:</p>
 <span><span class="co">#&gt; Summary of the parameter estimates</span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Parameters specific for cluster g=1:</span></span>
-<span><span class="co">#&gt;                         Effect     2.5%      25%      50%     Mean      75%    97.5%</span></span>
-<span><span class="co">#&gt; beta_num_lbili(1)[2]      time  0.11375  0.16410  0.19139  0.19235  0.22051  0.27171</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(1)[2]   time -0.04589 -0.03447 -0.02803 -0.02787 -0.02164 -0.00933</span></span>
+<span><span class="co">#&gt;                         Effect     2.5%      25%      50%    Mean     75%     97.5%</span></span>
+<span><span class="co">#&gt; beta_num_lbili(1)[2]      time  0.11107  0.16576  0.19400  0.1944  0.2231  0.277195</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(1)[2]   time -0.04655 -0.03369 -0.02682 -0.0268 -0.0198 -0.006357</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Parameters specific for cluster g=2:</span></span>
 <span><span class="co">#&gt;                         Effect      2.5%      25%      50%     Mean      75%     97.5%</span></span>
-<span><span class="co">#&gt; beta_num_lbili(2)[2]      time  0.008018  0.02846  0.03935  0.03972  0.05101  0.071338</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(2)[2]   time -0.023836 -0.01833 -0.01541 -0.01547 -0.01251 -0.007576</span></span>
+<span><span class="co">#&gt; beta_num_lbili(2)[2]      time  0.006823  0.03086  0.04310  0.04291  0.05487  0.077270</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(2)[2]   time -0.024782 -0.01962 -0.01681 -0.01671 -0.01389 -0.008134</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Chain 2</span></span>
@@ -751,13 +757,13 @@ draws:</p>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Parameters specific for cluster g=1:</span></span>
 <span><span class="co">#&gt;                         Effect     2.5%      25%      50%     Mean      75%    97.5%</span></span>
-<span><span class="co">#&gt; beta_num_lbili(1)[2]      time  0.11743  0.16842  0.19308  0.19394  0.21979  0.27468</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(1)[2]   time -0.04791 -0.03467 -0.02832 -0.02839 -0.02196 -0.01041</span></span>
+<span><span class="co">#&gt; beta_num_lbili(1)[2]      time  0.11579  0.16479  0.19247  0.19297  0.21940  0.27144</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(1)[2]   time -0.04819 -0.03606 -0.02946 -0.02943 -0.02309 -0.01005</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Parameters specific for cluster g=2:</span></span>
-<span><span class="co">#&gt;                         Effect      2.5%      25%      50%     Mean      75%     97.5%</span></span>
-<span><span class="co">#&gt; beta_num_lbili(2)[2]      time  0.007254  0.02645  0.03719  0.03712  0.04744  0.066523</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(2)[2]   time -0.023797 -0.01825 -0.01529 -0.01520 -0.01220 -0.006373</span></span>
+<span><span class="co">#&gt;                         Effect     2.5%      25%      50%     Mean      75%     97.5%</span></span>
+<span><span class="co">#&gt; beta_num_lbili(2)[2]      time  0.01264  0.03160  0.04237  0.04207  0.05238  0.070659</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(2)[2]   time -0.02362 -0.01789 -0.01481 -0.01485 -0.01177 -0.006601</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Chain 3</span></span>
@@ -766,14 +772,14 @@ draws:</p>
 <span><span class="co">#&gt; Summary of the parameter estimates</span></span>
 <span><span class="co">#&gt; -----------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Parameters specific for cluster g=1:</span></span>
-<span><span class="co">#&gt;                         Effect     2.5%      25%      50%     Mean      75%     97.5%</span></span>
-<span><span class="co">#&gt; beta_num_lbili(1)[2]      time  0.12370  0.17244  0.19958  0.19830  0.22342  0.272403</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(1)[2]   time -0.04396 -0.03274 -0.02656 -0.02653 -0.02037 -0.008896</span></span>
+<span><span class="co">#&gt;                         Effect     2.5%      25%      50%     Mean     75%     97.5%</span></span>
+<span><span class="co">#&gt; beta_num_lbili(1)[2]      time  0.12111  0.17106  0.19785  0.19813  0.2253  0.278712</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(1)[2]   time -0.04528 -0.03339 -0.02656 -0.02695 -0.0204 -0.009198</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Parameters specific for cluster g=2:</span></span>
-<span><span class="co">#&gt;                         Effect      2.5%      25%      50%     Mean      75%     97.5%</span></span>
-<span><span class="co">#&gt; beta_num_lbili(2)[2]      time -0.003862  0.01997  0.03084  0.03039  0.04172  0.062995</span></span>
-<span><span class="co">#&gt; beta_num_lalbumin(2)[2]   time -0.025127 -0.01938 -0.01623 -0.01636 -0.01326 -0.007937</span></span></code></pre></div>
+<span><span class="co">#&gt;                         Effect      2.5%      25%      50%     Mean      75%    97.5%</span></span>
+<span><span class="co">#&gt; beta_num_lbili(2)[2]      time -0.003911  0.01778  0.02973  0.02893  0.04022  0.05953</span></span>
+<span><span class="co">#&gt; beta_num_lalbumin(2)[2]   time -0.024347 -0.01891 -0.01606 -0.01598 -0.01302 -0.00703</span></span></code></pre></div>
 <p>We classify subjects based on chain <code>ch =</code> 1 of the fitted
 model:</p>
 <div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
@@ -783,11 +789,16 @@ model:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, </span>
 <span>                <span class="fl">3</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">5</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_num_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"lbili"</span>, x <span class="op">=</span> <span class="st">"time"</span>, group <span class="op">=</span> <span class="st">"Uclustering"</span>, id <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_num_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"lalbumin"</span>, x <span class="op">=</span> <span class="st">"time"</span>, group <span class="op">=</span> <span class="st">"Uclustering"</span>, id <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_cat_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"spiders"</span>, x <span class="op">=</span> <span class="st">"time"</span>, group <span class="op">=</span> <span class="st">"Uclustering"</span>, main <span class="op">=</span> <span class="st">"spiders"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_cat_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"hepato"</span>, x <span class="op">=</span> <span class="st">"time"</span>, group <span class="op">=</span> <span class="st">"Uclustering"</span>, main <span class="op">=</span> <span class="st">"hepato"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_cat_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"ord_edema"</span>, x <span class="op">=</span> <span class="st">"time"</span>, group <span class="op">=</span> <span class="st">"Uclustering"</span>, main <span class="op">=</span> <span class="st">"ord_edema"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_num_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"lbili"</span>, x <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>                      group <span class="op">=</span> <span class="st">"Uclustering"</span>, id <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_num_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"lalbumin"</span>, x <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>                      group <span class="op">=</span> <span class="st">"Uclustering"</span>, id <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_cat_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"spiders"</span>, x <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>                      group <span class="op">=</span> <span class="st">"Uclustering"</span>, main <span class="op">=</span> <span class="st">"spiders"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_cat_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"hepato"</span>, x <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>                      group <span class="op">=</span> <span class="st">"Uclustering"</span>, main <span class="op">=</span> <span class="st">"hepato"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/plot_cat_vs_x_grouped.html">plot_cat_vs_x_grouped</a></span><span class="op">(</span><span class="va">data</span>, y <span class="op">=</span> <span class="st">"ord_edema"</span>, x <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>                      group <span class="op">=</span> <span class="st">"Uclustering"</span>, main <span class="op">=</span> <span class="st">"ord_edema"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="figure-pbc/plot-pbc-vs-time-clustered-1.png" class="r-plt" alt="" width="672" style="display: block; margin: auto;"></p>
 <p>Finally, we evaluate how the survival curves (beyond 910 days) differ
 between the two groups based on the subject classifications:</p>
@@ -797,11 +808,11 @@ between the two groups based on the subject classifications:</p>
 <span><span class="va">clustering_counts</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   1   2 </span></span>
-<span><span class="co">#&gt;  93 167</span></span>
+<span><span class="co">#&gt;  87 173</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/proportions.html" class="external-link">prop.table</a></span><span class="op">(</span><span class="va">clustering_counts</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;      1      2 </span></span>
-<span><span class="co">#&gt; 0.3577 0.6423</span></span>
+<span><span class="co">#&gt; 0.3346 0.6654</span></span>
 <span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html" class="external-link">survfit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="op">(</span><span class="va">fu.days</span> <span class="op">-</span> <span class="fl">910</span><span class="op">)</span> <span class="op">/</span> <span class="fl">365.24</span>, <span class="va">status</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span> <span class="op">~</span> <span class="va">Uclustering</span>,</span>
 <span>               data <span class="op">=</span> <span class="va">clustering</span><span class="op">)</span></span>
